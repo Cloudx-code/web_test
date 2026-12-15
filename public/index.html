@@ -93,6 +93,19 @@
       width: fit-content;
       margin-top: 14px;
     }
+    .wallet {
+      display: inline-block;
+      background: #0d2730;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      color: var(--sub);
+      margin-bottom: 6px;
+    }
+    .wallet b { color: #ffd84a; font-size: 20px; margin-left: 4px; }
+    .wallet em { font-style: normal; font-size: 12px; margin-left: 8px; }
+    .wallet-sub { font-size: 12px; margin-top: 2px; }
     .section {
       font-size: 18px;
       font-weight: 700;
@@ -110,6 +123,10 @@
   <div class="container">
     <div class="title">Cloudx 应用主页</div>
     <div class="desc">统一入口：音乐工具，加上一个持续更新的游戏板块。</div>
+    <div class="wallet" id="ppWallet" style="display:none">
+      <div>🪙 我的金币<b id="ppCoins">0</b><em id="ppBeta"></em></div>
+      <div class="wallet-sub">全站游戏通用：在任意小游戏里赚，在任意小游戏里花</div>
+    </div>
 
     <div class="section">🎵 音乐</div>
     <div class="grid">
@@ -135,7 +152,7 @@
       <div class="card">
         <div>
           <div class="name">🧪 9锅割草 · 测试版</div>
-          <div class="summary">新版本抢先玩：三关主线（草原 → 墓园 → 冰城）、营地圣物、6 个 Boss、卡通新画风。独立存档，可能还不稳定。</div>
+          <div class="summary">新版本抢先玩：爽玩 8 分钟的三关主线（草原 → 墓园 → 冰城）、营地圣物、6 个 Boss，赚的金币进全站钱包。独立存档，可能还不稳定。</div>
         </div>
         <a class="btn" href="/jiuguo-beta.html">进入测试版</a>
       </div>
@@ -151,5 +168,21 @@
 
     <div class="footer">v2 · 音乐 + 游戏</div>
   </div>
+  <script src="/pp-wallet.js"></script>
+  <script>
+    (function () {
+      var box = document.getElementById('ppWallet'), el = document.getElementById('ppCoins'), betaEl = document.getElementById('ppBeta');
+      function show(c) {
+        var beta = 0;
+        try { beta = (JSON.parse(localStorage.getItem('pp9yy.wallet.beta')) || {}).coins | 0; } catch (e) { }
+        el.textContent = c;
+        betaEl.textContent = beta > 0 ? '测试版另有 ' + beta : '';
+        box.style.display = c > 0 || beta > 0 ? '' : 'none';
+      }
+      show(PPWallet.coins());
+      PPWallet.onChange(show);
+      addEventListener('storage', function (e) { if (e.key === 'pp9yy.wallet.beta') show(PPWallet.coins()); });
+    })();
+  </script>
 </body>
 </html>
