@@ -1,6 +1,6 @@
 # AGENTS.md：pp9yy.cn 网站协作指引（写给协作者的 AI Agent）
 
-这个仓库就是 **https://www.pp9yy.cn** 的源码。现在由两个人（站长 yunxiong 和一位朋友）各自带着 agent 一起维护。动手前请完整读完本文件，尤其是「上线规则」和「协作规则」。
+这个仓库就是 **https://www.pp9yy.cn** 的源码。现在由两个人（站长 yunxiong 和一位朋友）各自带着 agent 一起维护。动手前请完整读完本文件，尤其是第 4 节「上线规则」、第 5 节「性能要求」和第 6 节「非破坏性改动红线」。
 
 ## 1. 部署链路（一句话：push master = 公网上线）
 
@@ -29,7 +29,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 
 | 页面 | 状态 | 负责人 / 注意 |
 |---|---|---|
-| `public/index.html` | 首页，两个板块：🎵 音乐、🎮 游戏 | **共享文件**，只在对应板块里增删自己的卡片（见第 5 节） |
+| `public/index.html` | 首页，两个板块：🎵 音乐、🎮 游戏 | **共享文件**，只在对应板块里增删自己的卡片（见 7.2） |
 | `public/music.html` | 音乐工具，依赖 `api/search`、`api/play`、`api/download` | yunxiong |
 | `public/jiuguo.html` | 小游戏「9锅割草」**正式版**（单文件构建产物） | yunxiong。**不要手改**，源码不在本仓库 |
 | `public/jiuguo-beta.html` + `public/jiuguo-assets/beta/` | 「9锅割草」**测试版**（轻量网页构建：页面 + 素材包 + 分曲音乐，文件名带内容哈希） | yunxiong。**不要手改**，有需求请告诉 yunxiong |
@@ -42,17 +42,57 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 1. **推 master 前必须得到你的用户（人类）明确同意**，因为推上去就是公网上线。
 2. **新东西先上测试版**：新页面先以 `public/<slug>-beta.html` 上线，首页卡片标注「测试版」；人类确认没问题后再「转正」成 `public/<slug>.html`。**正式版不要频繁改。**
 3. 只改自己负责的文件。动到共享文件（`index.html`、`vercel.json`、`go.mod`）时，改动越小越好，不要整文件重写或重新格式化。
-4. 每次上线后都要按第 7 节做验证，并把验证结果告诉你的用户。
+4. 上线前对照第 5、6 节自查；上线后按第 9 节做验证，并把验证结果（包括体积和加载时间的数字）告诉你的用户。
 
-## 5. 常见任务怎么做
+## 5. 性能要求（硬指标）
 
-### 5.1 新增一个页面 / 小游戏
-- 静态页面放 `public/<slug>.html`，`slug` 用英文小写加连字符，比如 `snake-game`。
-- 体积大的资源（图片、音频、数据）放 `public/<slug>-assets/`，**文件名带内容哈希**（如 `art.e08e444b.json`），这样浏览器能放心缓存，更新时换新文件名，再删掉旧文件。
-- **首屏要轻**：这个站在国内部分网络下很慢（见第 8 节）。目标是首屏传输 < 1 MB。不要把大图片、音频 base64 内嵌进 HTML；音乐、后续关卡资源懒加载。可以参考 `jiuguo-beta.html`：页面 128 KB、素材包 630 KB，音乐边玩边下。
-- 手机竖屏优先，单手能玩；页面里加错误兜底提示，出错时屏幕上显示错误信息，方便用户截图反馈。
+这个站在国内很多网络下很慢（见第 10 节），性能问题会直接把用户劝退。下面是硬指标，不达标就不要上线。
 
-### 5.2 在首页加入口卡片
+### 5.1 加载体积与速度
+| 指标 | 要求 |
+|---|---|
+| 单个 HTML 页面（压缩后传输） | ≤ 300 KB |
+| 首屏总传输量（能开始使用前必须下载的全部内容） | ≤ 1 MB |
+| 模拟 4G 弱网（约 190 KB/s、延迟 150 ms）下到「可以开始用」 | ≤ 8 秒 |
+| 单个图片 / 音频文件 | ≤ 500 KB；音频一律懒加载（用到哪首下哪首） |
+
+- **不要把大图片、音频 base64 内嵌进 HTML**。资源放 `public/<slug>-assets/`，文件名带内容哈希（如 `art.e08e444b.json`），方便长期缓存。
+- 图片先压缩（调色板 PNG / WebP），能合并就合并，不要发几十个零碎小请求。
+- **不要依赖外部 CDN**（Google Fonts、jsDelivr、unpkg 等在国内又慢又不稳定），字体用系统字体，第三方库下载下来自己托管。
+- 加载期间要有进度或占位提示，不能白屏；资源加载失败要有「点我重试」，不能卡死在「加载中」。
+- 上线前用 `curl -w "%{size_download} %{time_total}"` 和 Playwright 限速各测一次，把数字写进提交说明或告诉人类。可以参考 `jiuguo-beta`：页面 128 KB + 素材包 630 KB，限速下 6.4 秒可以开始。
+
+### 5.2 运行时（尤其是小游戏）
+- 中端手机要稳 60 帧左右：用 `requestAnimationFrame`；同屏实体数量设上限（比如敌人 ≤ 400、粒子 ≤ 500）；碰撞检测用空间网格，不要每帧做全量两两比较。
+- 帧间隔 `dt` 必须夹在 `[0, 0.05]` 秒之间。按钮回调里重置计时会让 `dt` 变成负数，曾经导致游戏卡死。
+- 页面切到后台（`visibilitychange`）要自动暂停；Canvas 的 `devicePixelRatio` 最多按 2 算。
+- 不要内存泄漏：定时器、事件监听、音频节点用完就清理；长期增长的数组要有上限或定期清理。
+- 手机竖屏优先，单手能操作；交互元素足够大（≥ 40 px），游戏画布加 `touch-action: none`。
+
+### 5.3 后端接口（Go）
+- 对外部服务的请求必须设超时（≤ 5 秒）；请求体用 `io.LimitReader` 限制大小；入参全部校验。
+- 不写无上限的循环或递归；对外公开、可被刷的接口要做限流或失败计数（参考 `api/jg_save.go` 的口令错误锁定）。
+- 返回 JSON 并设置 `Cache-Control`；出错返回明确的中文提示，不要把内部错误细节或密钥打出来。
+
+## 6. 非破坏性改动红线（违反任何一条都不要推）
+
+1. **只做增量，不做破坏**：新功能用新文件、新前缀、新目录实现，不要为了自己的需求去改写别人的页面或代码。
+2. **已公开的网址不删、不改名**：任何 `public/` 下的页面都可能已经被分享出去。要下线只从首页撤掉入口，文件保留；真要删，先征得 yunxiong 同意。
+3. **最小 diff**：不要整文件重写、不要批量重新格式化、不要顺手「优化」无关代码。提交前看 `git diff --stat`，确认只动了预期的文件和行数；`git add` 写明具体路径，不要一把 `git add -A`。
+4. **不碰危险操作**：禁止 `git push --force`、禁止改写已推送的历史、禁止 `git reset --hard` 远端分支；禁止在仓库里 `rm -rf` 目录；不要升级或改动共享的 Go 依赖、不要改 `go.mod` 的模块名。
+5. **数据安全**：Redis key 一律加自己项目前缀；**禁止** `FLUSHALL`、`FLUSHDB`，禁止按通配符批量 `DEL`；不要读写别人的前缀（如 `jg:`）。浏览器本地存储的 key 也要加项目前缀；已上线的存档格式只能向后兼容地扩展，不能改坏老玩家的存档。
+6. **共享配置只追加**：`vercel.json` 只追加自己的函数条目，不改别人的；`index.html` 只在自己的卡片范围内改。
+7. **不提交密钥**：任何 token、密码、`.env` 都不能进仓库，也不能打印到日志、提交说明或聊天里。
+8. **出事先回滚**：上线后发现网站坏了，用 `git revert <提交>` 生成一个反向提交再推送（不要 reset），立刻告诉人类，然后再慢慢排查。
+
+## 7. 常见任务怎么做
+
+### 7.1 新增一个页面 / 小游戏
+- 静态页面放 `public/<slug>.html`，`slug` 用英文小写加连字符，比如 `snake-game`；先以 `<slug>-beta.html` 上测试版。
+- 体积大的资源放 `public/<slug>-assets/`，文件名带内容哈希。更新时换新文件名，并删除自己目录里不再引用的旧文件。
+- 必须满足第 5 节的性能指标；页面里加错误兜底提示，出错时屏幕上显示错误信息，方便用户截图反馈。
+
+### 7.2 在首页加入口卡片
 在 `public/index.html` 对应板块的 `<div class="grid">` 里追加一张卡片，沿用现有的 class：
 
 ```html
@@ -68,55 +108,57 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 - 游戏放「🎮 游戏」板块；既不是音乐也不是游戏的页面，先和 yunxiong 商量要不要新开板块。
 - 不要改动别人的卡片和整体样式。
 
-### 5.3 新增后端接口（Go）
+### 7.3 新增后端接口（Go）
 - 在 `api/` 下新建 `<name>.go`，写成 `package handler`，导出一个 `func Xxx(w http.ResponseWriter, r *http.Request)`。辅助函数加上自己的前缀，避免和别的文件重名。
-- 在 `vercel.json` 的 `functions` 里加一行：`"api/<name>.go": { "runtime": "@vercel/go@3.4.0" }`。
-- 本地先跑 `go build ./api/` 和 `go vet ./api/`，通过了再推。
+- 在 `vercel.json` 的 `functions` 里**追加**一行：`"api/<name>.go": { "runtime": "@vercel/go@3.4.0" }`。
+- 本地先跑 `go build ./api/` 和 `go vet ./api/`，最好再写个 `httptest` 小测试，通过了再推。
 - 共享逻辑放 `internal/<your-pkg>/`。不要改别人的 `internal/` 包。
 
-### 5.4 需要存数据
+### 7.4 需要存数据
 - 已经接入 Upstash Redis（Vercel 环境变量 `KV_REST_API_URL` / `KV_REST_API_TOKEN`，或 `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`），用 REST 调用即可，写法可参考 `api/jg_save.go` 里的 `jgRedis`。
-- Redis key 一律加自己项目的前缀（如 `snake:`），**不要读写 `jg:` 开头的 key**。
+- Redis key 一律加自己项目的前缀（如 `snake:`），遵守第 6 节第 5 条。
 - 如果数据库还没开通，或者你需要新的环境变量，找 yunxiong 去 Vercel 后台配置。
 
-## 6. 协作规则（两个人 + 两个 agent 同时改）
+## 8. 协作规则（两个人 + 两个 agent 同时改）
 
-1. **开工前**先跑 `git pull --rebase`；**推送前**再跑一次 `git pull --rebase`，有冲突就手动合并。
-2. **禁止** `git push --force` 到 master，禁止改写已推送的历史。
-3. 推荐流程：建分支（`feat/<slug>-xxx`）→ 推分支 → 开 PR → 用 Vercel 预览地址自测 → 人类确认后再合并到 master。很小的改动（比如改文案、加卡片）可以在人类同意后直接推 master。
-4. 提交信息格式：`feat|fix|perf|chore: 简述`，中英文都行。一个提交只做一件事。
-5. 改 `index.html`、`vercel.json` 这类共享文件之前，先在 PR 描述或群里说一声改哪几行。
-6. 历史上有自动任务（作者显示为 MM Assistant / OpenClaw Assistant）会定时往 master 推送，比如微博热搜每 30 分钟更新一次，2026-04 之后已经停了。如果它恢复了，master 会频繁变化，第 1 条规则就更重要。
+1. **开工前**先跑 `git pull --rebase`；**推送前**再跑一次 `git pull --rebase`，有冲突就手动合并，不要用自己的版本直接覆盖。
+2. 推荐流程：建分支（`feat/<slug>-xxx`）→ 推分支 → 开 PR → 用 Vercel 预览地址自测 → 人类确认后再合并到 master。很小的改动（比如改文案、加卡片）可以在人类同意后直接推 master。
+3. 提交信息格式：`feat|fix|perf|chore: 简述`，中英文都行。一个提交只做一件事；性能相关改动写上前后的体积和耗时数字。
+4. 改 `index.html`、`vercel.json` 这类共享文件之前，先在 PR 描述或群里说一声改哪几行。
+5. 历史上有自动任务（作者显示为 MM Assistant / OpenClaw Assistant）会定时往 master 推送，比如微博热搜每 30 分钟更新一次，2026-04 之后已经停了。如果它恢复了，master 会频繁变化，第 1 条规则就更重要。
 
-## 7. 上线后必须做的验证
+## 9. 上线后必须做的验证
 
 ```bash
 # 1) 等新版本生效：直到返回 200，且线上内容和本地文件一致
 curl -s -o /tmp/live.html -w "%{http_code}\n" "https://www.pp9yy.cn/<slug>.html?nc=$RANDOM"
 cmp /tmp/live.html public/<slug>.html && echo "已是新版本"
 
-# 2) 首页卡片在不在
+# 2) 体积与耗时（对照第 5 节）
+curl -s -o /dev/null -H "Accept-Encoding: br, gzip" -w "传输 %{size_download}B 用时 %{time_total}s\n" "https://www.pp9yy.cn/<slug>.html"
+
+# 3) 首页卡片在不在
 curl -s "https://www.pp9yy.cn/?nc=$RANDOM" | grep -c "<slug>"
 
-# 3) 接口（如果改了 Go）
+# 4) 接口（如果改了 Go）
 curl -s -X POST -H 'Content-Type: application/json' -d '{...}' https://www.pp9yy.cn/api/<name>
 
-# 4) 回归：别人的页面没被你弄坏
+# 5) 回归：别人的页面没被你弄坏
 for p in "" music.html jiuguo.html jiuguo-beta.html; do curl -s -o /dev/null -w "$p %{http_code}\n" "https://www.pp9yy.cn/$p"; done
 ```
 
-- 再用手机竖屏实测一遍，也可以用 Playwright 模拟 iPhone（WebKit 内核）和安卓（Chromium 内核）。
+- 再用手机竖屏实测一遍，也可以用 Playwright 模拟 iPhone（WebKit 内核）和安卓（Chromium 内核），并用 CDP 限速模拟 4G 测加载时间。
 - 静态改动一般 1 分钟内生效；改了 Go 函数要等 3–5 分钟。如果超过 10 分钟还是旧版本，让 yunxiong 去 Vercel 看部署日志。
+- 验证发现问题：按第 6 节第 8 条先回滚，再排查。
 
-## 8. 已知的坑
+## 10. 已知的坑
 
-- **国内访问慢**：域名没有备案，服务器在海外（Vercel）。部分国内网络（比如公司网络）下载只有每秒十几 KB，所以页面必须轻。
+- **国内访问慢**：域名没有备案，服务器在海外（Vercel）。部分国内网络（比如公司网络）下载只有每秒十几 KB，所以第 5 节的性能指标是硬要求。
 - **微信**：在微信里直接点开 `.html` 文件只是预览，JS 不会运行；分享时要发网址。网址在微信内置浏览器里也可能弹安全提示。
 - **iPhone Safari** 会清掉 7 天没访问过的网站本地存储（localStorage）。重要进度要做云存档，或者至少提醒用户。
-- **密钥**：不要把任何 token、密码、`.env` 提交进仓库，也不要打印到日志或聊天里。Upstash 的 token 只放在 Vercel 环境变量里。
 - `vercel.json` 改坏会导致整站部署失败。失败时 Vercel 会保留上一个成功的版本，但新改动不会上线。
 
-## 9. 权限与联系人
+## 11. 权限与联系人
 
 - 仓库：GitHub `Cloudx-code/web_test`（公开仓库）。要直接推送，需要仓库主人在 GitHub 上把你加为 Collaborator（Settings → Collaborators）；或者 fork 后提 PR。
 - 站长 / 仓库主人：yunxiong。Vercel 后台、环境变量、阿里云域名都只有他能操作。
