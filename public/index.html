@@ -93,6 +93,12 @@
       width: fit-content;
       margin-top: 14px;
     }
+    .section {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 26px 0 12px;
+      color: var(--text);
+    }
     .footer {
       margin-top: 22px;
       color: #7c88ae;
@@ -103,8 +109,9 @@
 <body>
   <div class="container">
     <div class="title">Cloudx 应用主页</div>
-    <div class="desc">这是统一入口，音乐工具只是其中一环。后续你可以继续把下载器、资料库、运营工具等模块加到这里。</div>
+    <div class="desc">统一入口：音乐工具，加上一个持续更新的游戏板块。</div>
 
+    <div class="section">🎵 音乐</div>
     <div class="grid">
       <div class="card">
         <div>
@@ -113,31 +120,10 @@
         </div>
         <a class="btn" href="/music.html">进入音乐工具</a>
       </div>
+    </div>
 
-      <div class="card">
-        <div>
-          <div class="name">🖼️ 图片模块</div>
-          <div class="summary">验证模块：点击后进入页面并展示你指定的图片。</div>
-        </div>
-        <a class="btn" href="/image-demo.html">进入图片模块</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <div class="name">🔥 微博热搜</div>
-          <div class="summary">每 30 分钟更新一版热搜创意分析报告：事件摘要 + 产品想法 + 评分。</div>
-        </div>
-        <a class="btn" href="/weibo-hot-analysis-report.html">进入热搜报告</a>
-      </div>
-
-      <div class="card">
-        <div>
-          <div class="name">🏆 LOL 战绩查询</div>
-          <div class="summary">按召唤师昵称 + 大区查询国服战绩，第一版已接主查询接口，支持最近战绩和玩家概览展示。</div>
-        </div>
-        <a class="btn" href="/lol.html">进入 LOL 模块</a>
-      </div>
-
+    <div class="section">🎮 游戏</div>
+    <div class="grid">
       <div class="card">
         <div>
           <div class="name">🎮 9锅割草</div>
@@ -147,7 +133,7 @@
       </div>
     </div>
 
-    <div class="footer">v1 · menu-first 信息架构 · verify-2026-04-14-2059</div>
+    <div class="footer">v2 · 音乐 + 游戏</div>
   </div>
 </body>
 </html>
