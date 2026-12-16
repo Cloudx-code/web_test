@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="roy-assets/phone.4acc88dd67.webp" media="(orientation:portrait)">
 <link rel="preload" as="image" href="roy-assets/cover.2d3fa94552.webp" media="(orientation:landscape)">
 <meta name="theme-color" content="#092542">
-<title>丧尸清道夫 Roy v4.3 · 测试版</title>
+<title>丧尸清道夫 Roy v4.4 · 测试版</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 :root{--ink:#081e39;--cream:#fff7da;--sun:#ffda31;--gutter:clamp(12px,3.1vmin,42px);--safe:max(var(--gutter),env(safe-area-inset-top));--base:max(var(--gutter),env(safe-area-inset-bottom));--side:max(var(--gutter),env(safe-area-inset-right),env(safe-area-inset-left));--orb:clamp(42px,6.5vmin,70px)}
@@ -689,6 +689,52 @@ h2{font-size:2.06em;line-height:1.1;letter-spacing:.05em;-webkit-text-stroke:.04
  #hud #toast.long43{font-size:3.9vh}
 }
 
+/* Survival HUD and in-run ranks */
+#rank44{font:1000 .82em/1.28 system-ui,sans-serif;position:absolute;top:-.29em;left:-.57em;color:var(--cream);background:#092446;letter-spacing:-.015em;white-space:nowrap;padding:.08em .48em;border:.12em solid #fff3c3;border-radius:1em;box-shadow:0 .16em #071a36}
+#rank44.evolved{background:#ffdd49;color:#071d36;border-color:#091e37}
+#swell44,.rate44{display:flex;align-items:center;justify-content:center;gap:.82em;white-space:nowrap;color:#fff6d6;font-weight:850;line-height:1.25;letter-spacing:.01em;pointer-events:none}
+#swell44{position:absolute;left:50%;transform:translateX(-50%);top:max(16.8vmin,calc(env(safe-area-inset-top) + 70px));background:#081e39f2;padding:.31em .89em .31em .32em;border:.14em solid #ffdb6b;border-radius:2em;font-size:clamp(13px,2.1vmin,23px);box-shadow:0 .16em #081c34,0 .24em .65em #101e3644}
+#swell44 strong,.rate44 strong{padding:.32em .71em;background:#ffda30;border-radius:1em;color:var(--ink)}
+#swell44 b,.rate44 b{color:#ffcb6c;font-weight:950}
+#swell44 span:last-child b,.rate44 span:last-child b{color:#ff9481}
+.runSheet44{background:var(--ink);color:#fdf6da;border-radius:1em;margin:-.2em 0 1.06em;padding:.9em .65em;font-size:.86em;display:grid;justify-items:center;gap:.6em}
+.runSheet44 .runNote44{font-size:.95em}
+.runSheet44 small{color:#99f1df}
+.runKit44{display:flex;font-size:.92em;gap:.22em;flex-wrap:wrap;justify-content:center}
+.runKit44 span{display:flex;gap:.15em;align-items:center;padding:.15em .32em;border-radius:.6em;background:#193e5e}
+.runKit44 svg{width:1.37em;height:1.37em}
+#dialog.pause44{width:min(29em,92vw);font-size:min(3.96vw,2.38vh,20px);padding:1.45em 1.25em 1em}
+#dialog.pause44 h2{font-size:1.85em}
+.advance44 .card{align-self:stretch;justify-content:flex-start;gap:.54em}
+.advance44 .card .rankUp44{display:flex;align-items:center;justify-content:center;font-size:.81em;gap:.42em;line-height:1.45;font-weight:950;white-space:nowrap;color:#466075}
+.rankUp44 :is(em,i){font-style:normal;padding:.04em .54em;border-radius:.45em;color:var(--ink);background:var(--t);font-weight:950}
+.rankUp44 i{background:var(--ink);color:#ffe971}
+.advance44 .mastery44{background:radial-gradient(ellipse at 50% 15%,#ffffed,#ffe892 97%);box-shadow:0 .32em 0 var(--ink), inset 0 -.32em #faaa2b,inset 0 0 0 .16em #fff2c3}
+.advance44 .mastery44 .art{background:repeating-conic-gradient(from 12deg,#fffecc59 0 14deg,transparent 14deg 30deg),var(--t)}
+.advance44 .mastery44 .art .tileArt{width:110%;height:110%;object-fit:contain;align-self:center;justify-self:center;filter:drop-shadow(0 .15em .04em #12374455)}
+.advance44 .mastery44 .art .surfArt42{background-size:200%;background-position:100% 0}
+#dialog.advance44 p{margin:.9em auto 1.2em}
+#dialog.advance44{font-size:min(2.2vw,2.6vh,20px)}
+@media(max-aspect-ratio:1/1){
+ #dialog.advance44{font-size:min(4vw,2.58vh,20px)}
+ .advance44 .choices{align-items:stretch;grid-template-columns:100%;gap:.94em}
+ .advance44 .card{grid-template-columns:4.26em minmax(0,1fr);gap:.28em .98em;padding:.93em .8em 1.1em 1em}
+ .advance44 .card .rankUp44{justify-content:flex-start}
+ .advance44 .card .art{grid-row:1/4;width:4.15em;height:4.15em}
+ .advance44 .card small{font-size:.865em;line-height:1.36;min-height:1.4em}
+ .advance44 .card strong{font-size:1.22em}
+ #swell44{top:calc(max(3.8vw,env(safe-area-inset-top)) + var(--a)*1.26 + clamp(80px,23vw,106px)*.85 + 6px);font-size:min(3.03vw,18px);left:57%;gap:.61em}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #swell44{top:26vh;font-size:3.1vh}
+ #dialog.pause44{font-size:min(2.84vh,1.9vw)}
+ #dialog.advance44{font-size:min(2vw,3.33vh)}
+ .advance44 .card{padding:1em .67em;gap:.41em}
+}
+@media (orientation:landscape) and (min-height:521px){
+ #swell44{top:21vh}
+}
+
 /* Mobile hit targets and the loading screen. */
 button,input{min-width:40px;min-height:40px}
 #dialog .orb{z-index:2}
@@ -718,6 +764,10 @@ button,input{min-width:40px;min-height:40px}
  #dialog.storeBox .showcase{height:7.5em}
  #dialog.storeBox .shopFoot{margin-top:.45em}
  #dialog.storeBox .shopTabs{margin-bottom:.5em}
+}
+@media(max-height:425px) and (orientation:landscape){
+ #dialog.pause44 :is(#resume,#again){display:inline-flex;vertical-align:middle;min-width:46%;margin:.35em 1%;font-size:1.08em}
+ #dialog.pause44 .plain{margin-top:.35em}
 }
 </style>
 </head>
@@ -781,10 +831,11 @@ button,input{min-width:40px;min-height:40px}
   <div id="bossBar" hidden><div><i></i></div><b>首领</b></div>
   <div id="bossCue" hidden><strong></strong><span></span><i></i></div>
   <div id="runCoins"><svg><use href="#i-coin"/></svg><b id="roundCash"></b></div>
+  <div id="swell44" hidden></div>
   <div id="combo"></div>
   <div id="hint" class="guide"></div>
   <button id="burst" aria-label="踏浪突围" title="蓄满后按空格或点击踏浪突围">
-   <span><svg><use href="#i-wave"/></svg></span><b id="power"></b>
+   <span><svg><use href="#i-wave"/></svg></span><i id="rank44"></i><b id="power"></b>
   </button>
   <div id="toast" role="status"></div>
  </div>
@@ -797,7 +848,7 @@ button,input{min-width:40px;min-height:40px}
   <button class="orb" id="full" aria-label="切换全屏" title="切换全屏" hidden><svg><use href="#i-full"/></svg></button>
  </div>
  <div id="homeWallet"><svg><use href="#i-coin"/></svg><span id="wallet">0</span></div>
- <small id="version">v4.3 · 测试版</small>
+ <small id="version">v4.4 · 测试版</small>
  <div id="record" hidden><svg><use href="#i-trophy"/></svg><span></span></div>
  <h1><img id="logo" alt="丧尸清道夫Roy" draggable="false"></h1>
  <div id="launch"><button id="start" class="primary" disabled><svg><use href="#i-play"/></svg><span>正在加载</span></button><button class="secondary" id="store" disabled><svg><use href="#i-shop"/></svg>商城</button></div>
@@ -1405,11 +1456,16 @@ const talents={
 };
 function configureRoy(base,id,lv,pet){
  if(!Object.hasOwnProperty.call(talents,id)||id==='rest'&&!pet)id='surf';
- const spec=talents[id],k=Number.isInteger(lv)&&lv>=1&&lv<=3?lv-1:0;
- return {...base,spec,id,active:spec.name,level:k+1,duration:spec.duration[k],power:spec.power[k],factor:spec.speed?.[k]||1};
+ // The save carries the starting rank only. Beyond rank 3, scale the
+ // signature effect without extending invincibility or multiplying controls.
+ const rank=Number.isSafeInteger(lv)&&lv>=1?lv:1,k=Math.min(2,rank-1),extra=rank-1-k;
+ const spec=talents[id],power=spec.power[k]*(id==='rest'?1:1+.20*extra);
+ const wait=id==='rest'?12+72/(6+extra):0;
+ return {...base,spec,id,active:spec.name,level:rank,tier:k,wait,
+  duration:spec.duration[k],power:Math.round(power*100)/100,factor:spec.speed?.[k]||1};
 }
 function punchWave(g){
- const p=g.p,k=g.hero.level-1,s=talents.gym,radius=s.reach[k];
+ const p=g.p,k=g.hero.tier,s=talents.gym,radius=s.reach[k];
  let count=0,angle=p.angle,nearest=Infinity;
  for(const e of g.enemies){
   if(e.hp<=0||e.spawn>.1)continue;
@@ -1465,7 +1521,7 @@ const heroes={
    if(g.act<=0){
     if(g.recover>0)g.recover=Math.max(0,g.recover-dt);
     else if(g.charge<this.energy){
-     const part=g.skill==='rest'?dt/this.spec.wait:(travel>dt*18?travel/this.spec.distance:0);
+     const part=g.skill==='rest'?dt/this.wait:(travel>dt*18?travel/this.spec.distance:0);
      g.charge=Math.min(this.energy,g.charge+part*this.energy);
      if(g.charge>=this.energy-1e-7){g.charge=this.energy;g.emit('ready')}
     }
@@ -1568,7 +1624,7 @@ function createPartner(g,id,level=1){
  if(id==='qi')d.gate=null;
  if(id==='bao')Object.assign(d,{need:spec.need[level-1],copper:0,coppers:[],balls:[],
   shield:0,blocked:0,blockedAt:-Infinity,swallowedAt:-Infinity,prize:null,
-  prizes:{heal:0,shield:0,jackpot:0}});
+  guardAt:0,prizes:{heal:0,shield:0,jackpot:0}});
  return Object.assign(d,dogSeat(g,d));
 }
 function createDog(g){return createPartner(g,'dog',1)}
@@ -1751,10 +1807,16 @@ function baoPrize(g,d,kind){
  if(kind==='heal'){
   amount=Math.min(15,p.max-p.hp);p.hp+=amount;
  }else if(kind==='shield'){
-  // Refresh to two charges. Any old unspent charges become aimed balls.
-  overflow=d.shield;
+  // In later endless waves one draw can refill the shield every 24 s.
+  // Keep both charges intact on extra draws, paying out marbles instead.
+  if(g.endless&&g.waveNo>=2&&g.t<d.guardAt){
+   overflow=2;
+  }else{
+   overflow=d.shield;
+   d.shield=amount=2;
+   if(g.endless&&g.waveNo>=2)d.guardAt=g.t+24;
+  }
   if(overflow)baoVolley(g,d,overflow,boost);
-  d.shield=amount=2;
  }else{
   amount=10;
   baoVolley(g,d,amount,boost);
@@ -2023,13 +2085,26 @@ function advanceCrowd(g,dt) {
     if(e.dashWarn>0)continue;
     e.dashLeft=e.dashLen/710;
     e.dashCool=3.6+(e.slot%5)*.13;
-   }else if(!surf&&!(e.repelUntil>g.t)&&!e.dashLeft&&!e.dashCool&&d2>=92**2&&d2<243**2&&nav.clear(e,p,e.size)){
+   }else if(!surf&&!(e.repelUntil>g.t)&&!e.dashLeft&&!e.dashCool&&d2>=92**2&&d2<(g.endless&&g.canFlank()?325:243)**2&&nav.clear(e,p,e.size)){
     // Aim once, then hold still. Clip the warning and lunge to the same
     // unobstructed segment so stepping around a corner reliably works.
-    const d=Math.sqrt(d2);
-    e.dashX=dx/d;e.dashY=dy/d;e.dashWarn=.62;
+    let tx=dx,ty=dy;
+    const lead=g.endless&&g.canFlank()&&p.moving;
+    if(lead){
+     // Pick an interception point once. The advertised line stays locked
+     // even if Roy stops or reverses direction during the wind-up.
+     const maxLead=Math.min(248,144+g.waveNo*16);
+     for(let d=maxLead;d>50;d-=48){
+      const q={x:p.x+Math.cos(p.angle)*d,y:p.y+Math.sin(p.angle)*d};
+      if(dist(q,e)>65&&nav.clear(p,q,18)&&nav.clear(e,q,e.size)){
+       tx=q.x-e.x;ty=q.y-e.y;break;
+      }
+     }
+    }
+    const d=Math.hypot(tx,ty);
+    e.dashX=tx/d;e.dashY=ty/d;e.dashWarn=.62;
     if(Math.abs(e.dashX)>.04)e.face=e.dashX>0?-1:1;
-    let lo=d,hi=270;
+    let lo=d,hi=lead?Math.max(332,d+42):Math.max(d,270);
     for(let k=0;k<8;k++){
      const len=k?(lo+hi)/2:hi;
      if(nav.clear(e,{x:e.x+e.dashX*len,y:e.y+e.dashY*len},e.size))lo=len;
@@ -2177,7 +2252,7 @@ function startBossAttack(g){
 function advanceBossAttack(g,dt){
  const b=g.boss,p=g.p;
  if(!b||g.bossDown||b.hp<=0||!g.zones.length)return;
- const first=g.zones[0],power=g.foe.power;
+ const first=g.zones[0],power=g.waveDamage(g.foe.power);
  for(const z of g.zones){
   if(z.warn>0){
    z.warn=Math.max(0,z.warn-dt);
@@ -2382,8 +2457,8 @@ const {initMarathon,stepMarathon,drawMarathon}=(()=>{
   if(g.enemies.length>=g.limit){m.nextRival=g.t+.4;return}
   const spec=deal(m.rivals,villains);
   const e=m.rival=g.add(spec.k,q.x,q.y);
-  const hp=Math.round((520+g.index*84)*(1+g.waveNo*.56));
-  Object.assign(e,spec,{elite:true,type:'elite',size:27,max:hp,hp,d:14+g.waveNo,attack:null,next:g.t+1.1});
+  const hp=g.enemyMax(spec.k,true,true);
+  Object.assign(e,spec,{elite:true,type:'elite',size:27,max:hp,hp,d:g.waveDamage(14),attack:null,next:g.t+1.1});
   m.nextRival=20+60*(1+Math.floor((g.t-20+1e-7)/60));
   announce(g,e.title+' · '+e.hint,'boss');
  }
@@ -2425,7 +2500,7 @@ const {initMarathon,stepMarathon,drawMarathon}=(()=>{
    }
    if(a.kind==='beat'){
     const d=dist(a,g.p);
-    if((d>=75&&d<=157||d>=248&&d<=335)&&g.nav.clear(a,g.p)&&g.surf<=0)g.hurt(13);
+    if((d>=75&&d<=157||d>=248&&d<=335)&&g.nav.clear(a,g.p)&&g.surf<=0)g.hurt(g.waveDamage(13));
    }
   }
   if(a.kind==='duck'&&!a.hit){
@@ -2433,7 +2508,7 @@ const {initMarathon,stepMarathon,drawMarathon}=(()=>{
    for(const s of a.spots){
     if(d>s.len)continue;
     const q={x:a.x+d*s.dx,y:a.y+d*s.dy};
-    if(dist(q,g.p)<33&&g.nav.clear(q,g.p)&&g.surf<=0){a.hit=true;g.hurt(13);break}
+    if(dist(q,g.p)<33&&g.nav.clear(q,g.p)&&g.surf<=0){a.hit=true;g.hurt(g.waveDamage(13));break}
    }
   }
   if(g.t-a.at>(a.kind==='duck'?1.42:.27)){e.attack=null;e.next=g.t+3.72}
@@ -2683,11 +2758,140 @@ const {initMarathon,stepMarathon,drawMarathon}=(()=>{
  return {initMarathon,stepMarathon,drawMarathon};
 })();
 
+// pressure.js
+// The ambush is tied to one street corner, never to the camera or joystick.
+// A held stick against a wall and a tight orbit both leave Roy in the same spot.
+const {stepPressure,drawPressure}=(()=>{
+ const radius=105,delay=1.5,linger=1.8,tau=2*Math.PI;
+ function escapeOpen(nav,p){
+  // At base speed a clear exit takes less than a third of the warning time.
+  for(let i=0;i<16;i++){
+   const a=i*tau/16,d=radius+22;
+   if(nav.clear(p,{x:p.x+d*Math.cos(a),y:p.y+d*Math.sin(a)},18))return true;
+  }
+  return false;
+ }
+ function footprint(nav,p){
+  // Clip the warning and pool to nearby walls just once per cast.
+  const edge=[];
+  for(let i=0;i<56;i++){
+   const a=i*tau/56,x=(radius+6)*Math.cos(a),y=(radius+6)*Math.sin(a);
+   let lo=0,hi=1;
+   if(nav.clear(p,{x:p.x+x,y:p.y+y}))lo=1;
+   else for(let k=0;k<7;k++){
+    const m=(lo+hi)*.5;
+    if(nav.clear(p,{x:p.x+m*x,y:p.y+m*y}))lo=m;else hi=m;
+   }
+   edge.push(x*lo,y*lo);
+  }
+  return edge;
+ }
+ function stepPressure(g,dt){
+  if(!g.endless||g.trial||g.boss||g.waveNo<2){g.pressure=null;return}
+  if(g.done||g.offers)return;
+  const p=g.p;
+  if(!g.pressure)g.pressure={x:p.x,y:p.y,stay:0,site:null};
+  const state=g.pressure,s=state.site;
+  if(s){
+   if(g.t+1e-7>=s.end){
+    // A fresh hold period must elapse before another ambush can start.
+    state.site=null;state.stay=0;state.x=p.x;state.y=p.y;
+   }else if(g.t+1e-7>=s.at&&p.inv<=0&&(p.x-s.x)**2+(p.y-s.y)**2<s.r*s.r&&g.nav.clear(s,p)){
+    // Respect the same shield, damage reduction and grace window as contact.
+    g.hurt(g.waveDamage(14));
+   }
+   return;
+  }
+  if(g.surf>0||(p.x-state.x)**2+(p.y-state.y)**2>radius*radius){
+   state.stay=0;state.x=p.x;state.y=p.y;return;
+  }
+  const wait=Math.max(2.5,3.5-Math.max(0,g.waveNo-5)*.25);
+  state.stay+=dt;
+  if(state.stay+1e-7<wait)return;
+  // Do not stack ambushes with a coconut shower or a rival's attack cue.
+  if(g.marathon?.event?.id==='rain'||g.marathon?.rival?.attack||!escapeOpen(g.nav,p)){
+   state.stay=wait-.6;return;
+  }
+  state.site={x:p.x,y:p.y,r:radius,at:g.t+delay,end:g.t+delay+linger,edge:footprint(g.nav,p)};
+  g.emit('ambush',state.site);
+ }
+ const ink='#241533',cream='#fff4d8',red='#ff4839';
+ function disk(c,x,y,r,fill){
+  c.beginPath();c.arc(x,y,r,0,tau);c.fillStyle=fill;c.fill();
+ }
+ function arc(c,r,width,color,progress=1){
+  c.beginPath();c.arc(0,0,r,-Math.PI/2,tau*progress-Math.PI/2);
+  c.strokeStyle=color;c.lineWidth=width;c.stroke();
+ }
+ function skull(c){
+  c.strokeStyle=ink;c.lineWidth=3;c.fillStyle='#fffadd';
+  c.beginPath();c.arc(0,-3,14,.31*tau+.25,.19*tau-.25);
+  c.lineTo(8,14);c.lineTo(-8,14);c.closePath();c.fill();c.stroke();
+  for(const x of [-6,6])disk(c,x,-2,4,ink);
+  c.fillStyle=ink;c.fillRect(-2,4,4,3);
+  c.fillRect(-4,10,2,4);c.fillRect(2,10,2,4);
+ }
+ function drawPressure(c,g,layer){
+  const s=g.pressure?.site;
+  if(!s||g.boss||g.done)return;
+  const left=s.at-g.t,warning=left>1e-7;
+  const progress=Math.min(1,Math.max(0,warning?1-left/delay:(s.end-g.t)/linger));
+  const t=typeof reduced!=='undefined'&&reduced?0:g.t;
+  c.save();c.translate(s.x,s.y);
+  c.save();
+  c.beginPath();c.moveTo(s.edge[0],s.edge[1]);
+  for(let j=2;j<s.edge.length;j+=2)c.lineTo(s.edge[j],s.edge[j+1]);
+  c.closePath();c.clip();
+  if(layer==='ground'){
+   disk(c,0,0,s.r,warning?'#ff283a4a':'#622195ce');
+   if(warning){
+    disk(c,0,0,s.r*progress,'#b3228377');
+    for(let i=0;i<4;i++){
+     c.rotate(tau/4);
+     const y=-s.r+9+progress*12;
+     c.beginPath();c.moveTo(-12,y);c.lineTo(12,y);c.lineTo(0,y+14);c.closePath();
+     c.fillStyle=cream;c.fill();c.strokeStyle=ink;c.lineWidth=3;c.stroke();
+    }
+   }else{
+    for(let i=1;i<=13;i++){
+     const a=i*2.4,d=26+i*4.6,x=d*Math.cos(a),y=d*Math.sin(a);
+     const r=8+3*Math.sin(t*6+a);
+     disk(c,x,y,r,'#df74fc');disk(c,x-r*.26,y-r*.38,r*.31,cream);
+    }
+    c.save();c.scale(1.7,1.7);skull(c);c.restore();
+   }
+   arc(c,s.r-8,5,cream,progress);
+  }else{
+   // Keep the actual escape boundary visible even when the entire street is crowded.
+   arc(c,s.r,10,ink);arc(c,s.r,6,warning?red:'#ed70ff');
+   for(let i=0;i<12;i++){
+    c.rotate(tau/12);arc(c,s.r,3,cream,1/25);
+   }
+  }
+  c.restore();
+  if(layer==='air'&&warning){
+   // Keep the clock readable over the horde, clear of Roy's head.
+   c.translate(0,-s.r-13);
+   c.fillStyle=ink;c.strokeStyle=left<.5?cream:red;c.lineWidth=4;
+   c.beginPath();c.roundRect(-54,-22,108,44,20);c.fill();c.stroke();
+   c.save();c.translate(-30,0);skull(c);c.restore();
+   c.fillStyle=left<.5?'#ff977c':cream;
+   c.font='900 27px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+   c.fillText((Math.ceil(left*10-1e-7)/10).toFixed(1)+'s',14,1);
+  }
+  c.restore();
+ }
+ return {stepPressure,drawPressure};
+})();
+
 // game.js
 const TAU = Math.PI*2, clamp = (x,a,b) => Math.max(a,Math.min(b,x));
 const pick = list => list[Math.floor(Math.random()*list.length)];
 const dist = (a,b) => Math.hypot(a.x-b.x,a.y-b.y);
+// The number in each row is the last level of its initial effect. Later
+// levels improve the existing objects, without unbounded sprite counts.
 const kit = {
+  master:['主动技能','本局提升携带技能',3,'#b2f788'],
   fan:   ['多重水弹','两侧各加 1 枚水弹，伤害为主弹的 55%',1,'#52e8eb'],
   zap:   ['极速连射','射速提升 30%',4,'#ffcf36'],
   punch: ['高压水弹','每枚水弹伤害增加 9 点',5,'#ff8951'],
@@ -2707,7 +2911,7 @@ class Run {
  constructor(aspect,emit,index=0,hero=heroes.roy,options={}){
   this.emit=emit;this.index=index;this.map=islands[index];this.foe=districtBosses[index];
   this.weapon=gearFor(options.weapon);
-  this.endless=!!options.endless;this.bonus=0;this.banked=0;this.activeTime=0;this.lastMove=-Infinity;this.bosses=0;this.zoom=1;
+  this.endless=!!options.endless;this.trial=!!options.trial;this.bonus=0;this.banked=0;this.activeTime=0;this.lastMove=-Infinity;this.bosses=0;this.zoom=1;
   this.w=1448*UNIT;this.h=1086*UNIT;
   this.nav=new StreetNav(rect(this.map.bounds),this.map.walls.map(rect));
   this.enemies=[];this.bullets=[];this.loot=[];this.stars=[];this.zones=[];
@@ -2783,19 +2987,52 @@ class Run {
   }
   return this.trail;
  }
+ waveHealth(w=this.waveNo){
+  return this.endless?1+.18*w+.02*w*w:1+.10*Math.min(w,4);
+ }
+ damageFactor(w=this.waveNo){
+  return 1+(this.endless?.15*w:.06*Math.min(w,4));
+ }
+ waveDamage(n){
+  return Math.round(n*this.damageFactor()+1e-8);
+ }
+ enemyMax(k,elite=false,rival=false){
+  const w=this.waveNo,i=this.index,hp=stats[k][0];
+  if(rival)return Math.round((520+84*i)*(1+.56*w+.025*w*w));
+  if(k===5)return Math.round(this.foe.hp*(this.endless?1+.10*w:1));
+  const core=k===7?hp+i*70+Math.min(5,w)*(this.endless?65:100):hp*(1+i*.1);
+  const base=this.endless?core*this.waveHealth():k===7?core:hp*(this.waveHealth()+i*.1+this.completed*.07);
+  return Math.round(Math.round(base)*(elite?2.1+Math.min(3,w)*.38:1));
+ }
+ rescaleWave(){
+  // An existing enemy keeps its health fraction. Never resurrect a kill,
+  // reset a telegraph or reapply a multiplier to the last rounded value.
+  for(const e of this.enemies){
+   if(e.hp<=0)continue;
+   if(this.endless){
+    const max=this.enemyMax(e.k,e.elite,e.rival);
+    e.hp=max*(e.hp/e.max);e.max=max;
+   }
+   e.d=this.waveDamage(e.rival?14:stats[e.k][4]);
+  }
+ }
  add(k,x,y,live=false){
-  const [hp,v,r,h,d]=stats[k],boss=k===5;
+  const [,v,r,h]=stats[k],boss=k===5,d=this.waveDamage(stats[k][4]);
   const climb=this.endless?Math.max(0,this.waveNo-2):0;
-  const base=boss?this.foe.hp:k===7?hp+this.index*70+Math.min(5,this.waveNo)*100:Math.round(hp*(1+this.index*.1+this.completed*.07+Math.min(4,this.waveNo)*.055));
-  const max=Math.round(base*(1+(boss?this.bosses*.45:climb*(k===7?.18:.12))));
+  const max=this.enemyMax(k);
   const size=boss?40:k===7?27:k===4?24:18;
   const e={...this.nav.nearest(x,y,size),k,h,r,size,d,v:v*(1.34+this.index*.085+Math.random()*.17)+(boss?12:Math.min(this.t,160)*.18+Math.min(3,this.waveNo)*6),max,hp:max,
    flash:0,pushX:0,pushY:0,phase:Math.random()*TAU,spawn:live?0:.58,starHit:0,face:x>this.p.x?1:-1};
   if(climb){
    e.v*=1+Math.min(.55,.036*climb);
-   e.d+=Math.floor(climb*.65);
   }
   this.enemies.push(e);return e;
+ }
+ // Give a new boss the stage. If it is left behind, normal flanking
+ // resumes between casts rather than granting permanent safe laps.
+ canFlank(){
+  return this.endless&&this.waveNo>=2&&(!this.boss||
+   (this.t-this.boss.arrived>=30&&!this.zones.length&&dist(this.p,this.boss)>490));
  }
  spawn(kind,range=1,angle=null,elite=false){
   const p=this.p;
@@ -2804,15 +3041,18 @@ class Run {
    this.retire();
   }
   for(let i=0;i<28;i++){
-   const a=angle!==null&&i<12?angle+(Math.random()-.5)*1.05:Math.random()*TAU;
-   const r=(445+Math.random()*345)*range,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;
+   const flank=angle===null&&i<8&&p.moving&&this.canFlank()&&Math.random()<.35;
+   const a=flank?p.angle+(Math.random()<.5?-1:1)*(.35+Math.random()*.96):
+    angle!==null&&i<12?angle+(Math.random()-.5)*1.05:Math.random()*TAU;
+   const r=(flank?365+Math.random()*183:445+Math.random()*345)*range,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;
    if(!this.nav.free(x,y,28)||this.enemies.some(e=>(e.x-x)**2+(e.y-y)**2<42**2))continue;
    const f=Math.random(),late=Math.min(3,this.waveNo),armour=.031+.008*this.index+.014*late;
+   const runner=this.canFlank()?Math.min(.135,.018*this.waveNo):0;
    const k=kind??(this.t>16&&f<armour?7:this.t>20&&f<armour+.044?8:
-    this.t>9&&f<armour+.105?6:this.t>8&&f<.21?4:this.t>4&&f<.33?2:pick([0,1,3]));
+    this.t>9&&f<armour+.105+runner?6:this.t>8&&f<.21+runner?4:this.t>4&&f<.33+runner?2:pick([0,1,3]));
    const e=this.add(k,x,y);
    if(elite){
-    e.max=e.hp=Math.round(e.max*(2.1+Math.min(3,this.waveNo)*.38));e.h*=1.15;e.v*=1.14;
+    e.max=e.hp=this.enemyMax(k,true);e.h*=1.15;e.v*=1.14;
     Object.assign(e,{elite:true,type:'elite',title:'击败精英',hint:'追击戴皇冠的重装丧尸'});
    }
    return e;
@@ -2903,7 +3143,7 @@ class Run {
    }
   }
   this.boss=this.add(5,q.x,q.y);
-  Object.assign(this.boss,{type:'boss',title:this.foe.name,hint:this.foe.hint,skill:this.foe.skill,casts:0,locked:false,restUntil:0});
+  Object.assign(this.boss,{type:'boss',arrived:this.t,title:this.foe.name,hint:this.foe.hint,skill:this.foe.skill,casts:0,locked:false,restUntil:0});
   this.nextSlam=this.t+1.04;this.emit('boss',this.boss);
  }
  waves(){
@@ -2911,7 +3151,7 @@ class Run {
   if(!this.boss||this.endless){
    if(!this.warned&&this.t>=this.surge-5){this.warned=true;this.emit('warning',this.waveNo+1)}
    if(this.t+1e-7>=this.surge){
-    ++this.waveNo;this.surge+=60;this.warned=false;
+    ++this.waveNo;this.rescaleWave();this.surge+=60;this.warned=false;
     this.rush=66+32*(Math.min(this.waveNo,5)-1)+12*this.index;
     this.waveAt=this.t;this.rotation=Math.random()*TAU;
     this.escort=Math.min(3,this.waveNo);
@@ -2959,17 +3199,30 @@ class Run {
    }
   }
  }
+ // Physical limits on screen clutter and stick sensitivity are independent
+ // of ranks. Upgrades beyond these points improve the same skill's damage.
+ benefits(key,lv=this.up[key]||0){
+  const extra=Math.max(0,lv-kit[key][2]);
+  switch(key){
+   case 'zap':return 1+.30*Math.min(lv,4)+1.5*extra/(12+extra);
+   case 'fan':return .55+.10*extra;
+   case 'pass':return 1+.08*extra;
+   case 'star':return 40+10*extra;
+   case 'fin':return 1+.08*extra;
+   case 'punch':return this.weapon.damage+lv*this.weapon.gain;
+  }
+ }
  fire(){
-  const p=this.p,n=(this.up.fan||0)+(this.boost>0?1:0);
+  const p=this.p,n=(this.up.fan?1:0)+(this.boost>0?1:0);
   const gun=this.weapon;
-  this.shot+=gun.delay*(this.boost>0?.665:1)/((1+.3*(this.up.zap||0))*this.hero.rate(this));
+  this.shot+=gun.delay*(this.boost>0?.665:1)/(this.benefits('zap')*this.hero.rate(this));
   const angle=p.aim,dx=Math.cos(angle),dy=Math.sin(angle);
-  const offset=12+Math.abs(dx)*34,damage=((this.up.punch||0)*gun.gain+gun.damage)*this.hero.attack(this);
+  const offset=12+Math.abs(dx)*34,damage=this.benefits('punch')*this.hero.attack(this)*(p.moving?this.benefits('fin'):1);
   this.hero.extra(this,dx,dy,damage);
   for(let i=-n;i<=n;i++){
    const a=angle+i*.22;
    this.bullets.push({x:p.x+dx*9,y:p.y+dy*9,dx:Math.cos(a),dy:Math.sin(a),
-    weapon:gun.id,speed:gun.speed,life:gun.range/gun.speed,damage:damage*(i?.55:1),hits:[],pierce:gun.pierce+2*(this.up.pass||0)});
+    weapon:gun.id,speed:gun.speed,life:gun.range/gun.speed,damage:damage*(i?this.benefits('fan'):1),carry:this.benefits('pass'),hits:[],pierce:gun.pierce+2*(this.up.pass||0)});
   }
   p.flash=.076;
   const side=Math.abs(dx)>.46;
@@ -3018,7 +3271,7 @@ class Run {
   const p=this.p;
   if(p.inv>0 || this.done)return;
   if(this.pet?.id==='bao'&&baoGuard(this))return;
-  if(this.skill==='gym'&&this.act>0)dmg=Math.max(1,Math.round(dmg*(1-talents.gym.guard[this.hero.level-1])));
+  if(this.skill==='gym'&&this.act>0)dmg=Math.max(1,Math.round(dmg*(1-talents.gym.guard[this.hero.tier])));
   p.hp=Math.max(0,p.hp-dmg);p.inv=1.12;
   this.emit('hurt',dmg);
   if(p.hp===0){this.done=true;this.emit('lose')}
@@ -3030,7 +3283,7 @@ class Run {
   const x=p.x,y=p.y;
   if(v>.065)p.angle=Math.atan2(input.y,input.x);
   if(v>.065||this.surf>0){
-   const speed=(258+38.7*(this.up.fin||0))*this.hero.speed(this);
+   const speed=(258+38.7*Math.min(2,this.up.fin||0))*this.hero.speed(this);
    const step=dt*speed*(this.surf>0?1:Math.min(1,v));
    this.nav.move(p,Math.cos(p.angle)*step,Math.sin(p.angle)*step,18);
   }
@@ -3062,7 +3315,7 @@ class Run {
    if(b.life<=0)continue;
    for(const e of this.enemies){
     if(e.hp<=0 || e.spawn>.14 || Math.abs(b.x-e.x)>e.r+radius || dist(b,e)>e.r+radius || b.hits.includes(e) || ((b.wave||e.k===5)&&!this.nav.clear(b,e)))continue;
-    this.hit(e,b.damage,b.dx,b.dy);
+    this.hit(e,b.damage*(b.hits.length&&b.carry?b.carry:1),b.dx,b.dy);
     b.hits.push(e);
     if(this.done)return;
     if(b.hits.length>b.pierce){b.life=0;break}
@@ -3070,12 +3323,13 @@ class Run {
   }
   this.bullets=this.bullets.filter(o=>o.life>0&&o.x>-20&&o.y>-20&&o.x<this.w+20&&o.y<this.h+20);
   this.stars=[];
-  for(let i=0;i<(this.up.star||0);i++){
-   const a=this.t*3.55+TAU*i/this.up.star,dx=Math.cos(a),dy=Math.sin(a);
+  const count=Math.min(4,this.up.star||0);
+  for(let i=0;i<count;i++){
+   const a=this.t*3.55+TAU*i/count,dx=Math.cos(a),dy=Math.sin(a);
    const star={x:this.p.x+dx*99,y:this.p.y+dy*99};
    if(!this.nav.clear(this.p,star,4))continue;this.stars.push(star);
    for(const e of this.enemies)if(e.hp>0&&e.spawn<=0&&e.starHit<this.t&&dist(e,star)<e.r+19&&(e.k!==5||this.nav.clear(star,e))){
-    e.starHit=this.t+.27;this.hit(e,40,dx,dy);
+    e.starHit=this.t+.27;this.hit(e,this.benefits('star'),dx,dy);
     if(this.done)return;
    }
   }
@@ -3090,7 +3344,7 @@ class Run {
    item.age+=dt;
    const d=dist(p,item),gem=item.kind==='gem';
    if(!gem&&(p.hp===p.max||!this.nav.clear(p,item)))continue;
-   if(d>=(gem?150:76)*(1+(this.up.fin||0))&&!(gem&&item.age>5.5)&&!item.fly)continue;
+   if(d>=(gem?150:76)*(1+Math.min(2,this.up.fin||0))&&!(gem&&item.age>5.5)&&!item.fly)continue;
    item.fly=true;
    if(d<30){
     if(gem){this.xp+=item.n;this.emit('gem',item)}
@@ -3107,25 +3361,26 @@ class Run {
   if(this.xp>=this.need&&this.lock<=0&&this.act<=0){
    this.xp-=this.need;this.level++;
    const n=this.level-1;
-   this.need=Math.round(5+6*n+.65*n*n);
-   const available=Object.keys(kit).filter(k=>k!=='fan'&&(this.up[k]||0)<kit[k][2]);
-   if(!available.length){p.hp=Math.min(p.max,p.hp+10);return}
-   const offers=[pick(available.filter(k=>!['heart','fin'].includes(k)))||available[0]];
-   if(this.level>=this.fanAt&&!this.up.fan&&Math.random()<.14){
+   this.need=Math.round(5+6*n+.65*Math.min(n,this.endless?12:n)**2);
+   // Always include an offensive choice. The equipped active is guaranteed
+   // every fourth level, and can also appear on normal rolls.
+   const offers=[pick(['zap','punch','pass','star'])];
+   if(this.level%4===0)offers.push('master');
+   if(this.level>=this.fanAt&&Math.random()<.14){
     offers.push('fan');this.fanAt=this.level+4;
    }
-   while(offers.length<3){
-    const rest=available.filter(k=>!offers.includes(k));
-    if(!rest.length)break;
-    offers.push(pick(rest));
-   }
+   while(offers.length<3)offers.push(pick(Object.keys(kit).filter(k=>k!=='fan'&&!offers.includes(k))));
    this.offers=offers;this.emit('level',offers);
   }
  }
  choose(id){
   if(!this.offers||!this.offers.includes(id)||this.done)return;
   this.up[id]=(this.up[id]||0)+1;
-  if(id==='heart'){this.p.max+=20;this.p.hp=Math.min(this.p.max,this.p.hp+35)}
+  if(id==='master')this.hero=configureRoy(heroes.roy,this.skill,this.hero.level+1,this.pet);
+  if(id==='heart'){
+   const late=this.up.heart>4;
+   this.p.max+=late?8:20;this.p.hp=Math.min(this.p.max,this.p.hp+(late?22:35));
+  }
   this.p.inv=1;this.offers=null;this.lock=1;
   this.emit('select',id);
  }
@@ -3134,7 +3389,11 @@ class Run {
   this.t+=dt;this.lock-=dt;this.burstTime-=dt;
   this.boost-=dt;this.waves();
   if(this.marathon&&!this.trial){stepMarathon(this,dt);if(this.done)return}
-  this.move(dt,input);if(this.pet&&!this.done)advanceDog(this,dt);this.camera(dt);this.projectiles(dt);this.missions(dt);
+  this.move(dt,input);
+  if(this.endless&&!this.trial&&typeof stepPressure==='function'){
+   stepPressure(this,dt);if(this.done)return;
+  }
+  if(this.pet&&!this.done)advanceDog(this,dt);this.camera(dt);this.projectiles(dt);this.missions(dt);
   if(!this.done)this.zombies(dt);
   if(!this.done)this.collect(dt);
   if(this.trial&&!this.done&&this.t+1e-8>=30){this.done=true;this.emit("win")}
@@ -3715,12 +3974,14 @@ function draw(){
  }
  if(game.bossDown)flag(game.escape);
  if(game.marathon)drawMarathon(c,game,'ground');
+ if(game.pressure)drawPressure(c,game,'ground');
  drawDangerZones();
  drawBossAttacks();
  for(const item of game.loot)if(visible(item,28))drawLoot(item);
  const p=game.p;
  for(const b of game.bullets)if(b.dy<-.5&&dist(p,b)>38)drawShot(b);
  const list=[...game.enemies,p].sort((m,n)=>(m.y+m.h*.48)-(n.y+n.h*.48));
+ if(game.pressure?.site){list.splice(list.indexOf(p),1);list.push(p)}
  // The companion never covers Roy, even during a tight turn at a wall.
  if(game.pet)list.splice(list.indexOf(p),0,game.pet);
  for(const e of list){
@@ -3738,6 +3999,7 @@ function draw(){
  skillArt.impact();
  pairArt.impact();
  if(game.marathon)drawMarathon(c,game,'air');
+ if(game.pressure)drawPressure(c,game,'air');
  paintFx();
  c.setTransform(px,0,0,px,0,0);beacon();
  if(redness>0||flash>0){
@@ -5088,7 +5350,7 @@ const goBtn=(id,text,symbol='play')=>'<button class="primary" id="'+id+'">'+icon
 let team={dog:0,jiu:0,cai:0,yun:0,qi:0,bao:0},companion='none',training={surf:1,rest:1,gym:1},selectedSkill='surf',trails=[false,false,false];
 const pointsFree=()=>cleared.filter(Boolean).length+trails.filter(Boolean).length-Object.values(training).reduce((sum,n)=>sum+n-1,0);
 let endless=false,owned=['pistol'],weapon='pistol',endurance={seconds:0,kills:0,wave:0},persisted=true;
-const SAVE_KEY='roy.beta.v43',MIGRATION_KEY='roy.beta.wallet.v41';
+const SAVE_KEY='roy.beta.v44',MIGRATION_KEY='roy.beta.wallet.v41';
 const wallet=window.PPWallet;
 let refreshStore=null,walletWrites=0,spending=false;
 function displayWallet(){
@@ -5172,7 +5434,7 @@ const walletReady=(async()=>{
  wallet.onChange(()=>{walletWrites++;displayWallet()});
  const saved=JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
  // Preserve the last web profile verbatim. Only pre-wallet saves carry coins.
- const previous=!saved&&JSON.parse(localStorage.getItem('roy.beta.v42')||'null');
+ const previous=!saved&&JSON.parse(localStorage.getItem('roy.beta.v43')||localStorage.getItem('roy.beta.v42')||'null');
  const legacy=(!(saved||previous)||!localStorage.getItem(MIGRATION_KEY))&&JSON.parse(localStorage.getItem('roy.v4')||localStorage.getItem('roy.surf.1')||'null');
  const profile=saved||previous||legacy;
  if(profile)restore(profile);
@@ -5306,9 +5568,11 @@ function toMenu(){
  if(game)remember();game=null;record();scene('menu');showCover();
 }
 const sharedArt=['hero','zombies','variants','surf','items','ocean'];
-function runArt(index,partner,withRivals){
+function runArt(index,partner,withRivals,skill){
  const needed=[islands[index].art,districtBosses[index].art,...sharedArt];
  if(partner!=='none')needed.push(partner);
+ // Upgrade cards use the equipped skill, including after resuming from a save.
+ if(skill!=='surf')needed.push(skill);
  if(withRivals)needed.push('duck','flower','beat');
  if(weapon!=='pistol')needed.push(weapon);
  return needed;
@@ -5328,7 +5592,7 @@ function stages(){
   '<div class="info"><div><strong>'+m.name+'</strong><small>'+m.difficulty+'</small></div>'+
   '<span><b class="tech">'+districtBosses[i].skill+'</b>'+districtBosses[i].cue+'</span><em>'+
   (endless?'挑战无尽':(cleared[i]?'再战':'挑战'))+icon('play')+'</em></div></button>').join('');
- const tip=endless?'每 30 秒切换事件，随机反派乱入。'+(endurance.seconds?'<br>最长生存 '+fmt(endurance.seconds)+'　最高波次 '+endurance.wave+'　最高击杀 '+endurance.kills:'<br>每三波迎战首领，每分钟最多 120 枚金币。'):'完成 3 项任务，清除三波精英。<br>击败本区首领后到码头撤离，领取额外金币。';
+ const tip=endless?'每波提高丧尸血量和伤害，局内强化无上限。'+(endurance.seconds?'<br>最长生存 '+fmt(endurance.seconds)+'　最高波次 '+endurance.wave+'　最高击杀 '+endurance.kills:'<br>第 2 波起小心毒液伏击，每三波迎战首领。'):'完成 3 项任务，清除三波精英。<br>击败本区首领后到码头撤离，领取额外金币。';
  modal('<button class="orb" id="close" aria-label="返回首页">'+icon('close')+'</button><h2 id="dialogTitle" class="sr">选择模式</h2>'+
   '<div class="switcher"><button id="adventure" aria-pressed="'+!endless+'">'+icon('play')+'闯关模式</button><button id="endless" aria-pressed="'+endless+'">'+icon('infinity')+'无尽模式</button></div>'+
   '<p>'+tip+'</p><button id="kitBtn">'+icon(talents[selectedSkill].icon)+talents[selectedSkill].name+' Lv.'+training[selectedSkill]+'　·　'+(partners[companion]?.name||'未带伙伴')+'　›</button><div class="districts">'+buttons+'</div>','stages');
@@ -5341,7 +5605,7 @@ function stages(){
 function start(index=stageIndex){
  if(!ready)return;
  snd.unlock();
- if(!requireArt(runArt(index,companion,endless),islands[index].name,()=>start(index)))return;
+ if(!requireArt(runArt(index,companion,endless,selectedSkill),islands[index].name,()=>start(index)))return;
  stageIndex=index;
  if(game)remember();
  game=new Run(innerWidth/innerHeight,onEvent,stageIndex,heroes.roy,{endless,weapon,partner:companion,partnerLevel:team[companion],skill:selectedSkill,skillLevel:training[selectedSkill]});
@@ -5362,7 +5626,7 @@ function pause(){
  if(mode!=='play')return;
  if(game.trial){pauseTrial();return}
  remember();scene('pause');
- modal('<h2 id="dialogTitle">'+game.map.name+' · 暂停</h2><p>'+fmt(game.t)+'　·　击杀 '+game.kills+'　·　等级 '+game.level+'<br>'+game.weapon.name+(game.pet?' + '+game.pet.name:'')+'　·　本局金币 +'+game.earned+'<br>'+game.hero.active+' Lv.'+game.hero.level+' · '+(game.skill==='rest'?'自动充能':'步行蓄能')+'</p>'+goBtn('resume','继续战斗')+'<button class="secondary" id="again">'+icon('repeat')+'重新开始</button><div>'+soundBtn()+infoBtn+'<button class="plain" id="change">切换关卡</button>'+'</div>');
+ modal('<h2 id="dialogTitle">'+game.map.name+' · 暂停</h2><p>'+fmt(game.t)+'　·　击杀 '+game.kills+'　·　等级 '+game.level+'<br>'+game.weapon.name+(game.pet?' + '+game.pet.name:'')+'　·　本局金币 +'+game.earned+'<br>'+game.hero.active+' Lv.'+game.hero.level+' · '+(game.skill==='rest'?'自动充能':'步行蓄能')+'</p>'+battleSummary(game)+goBtn('resume','继续战斗')+'<button class="secondary" id="again">'+icon('repeat')+'重新开始</button><div>'+soundBtn()+infoBtn+'<button class="plain" id="change">切换关卡</button>'+'</div>',game.endless?'pause44':'');
  $('change').onclick=stages;$('resume').onclick=resume;$('again').onclick=()=>start();
 }
 function resume(){
@@ -5380,20 +5644,64 @@ function help(){
   '<div class="instructions">'+
   row('fan','<b>移动瞄准</b>　拖动或按方向键移动，松开后朝最后的方向持续射击。捡晶石可升级。')+
   row('fin','<b>'+h.passive+' · 被动</b>　移动积攒金色动量。每满一格依次获得移速 +5%、射速 +10%、伤害 +15%，满格后每 5 轮追加一道浪。')+
-  row(h.spec.icon,'<b>'+h.active+' · 主动</b>　'+(h.id==='surf'?'步行蓄能，冲浪 '+h.duration+' 秒。能穿越冲锋和海浪，毒池仍会伤人。':h.id==='rest'?'每 24 秒自动充满。只强化伙伴并重置其冷却。':'步行蓄能，近身自动挥拳、击退并减伤。')+'点右下角或按空格释放。')+
-  row('zap','<b>海岛撤离</b>　闯关完成三项任务，清三波精英，击败首领并登船。无尽模式有随机事件与反派，每三波迎战首领。')+
+  row(h.spec.icon,'<b>'+h.active+' · 主动</b>　'+(h.id==='surf'?'步行蓄能，冲浪 '+h.duration+' 秒。能穿越冲锋和海浪，毒池仍会伤人。':h.id==='rest'?'每 '+Number(h.wait.toFixed(1))+' 秒自动充满。只强化伙伴并重置其冷却。':'步行蓄能，近身自动挥拳、击退并减伤。')+'点右下角或按空格释放。')+
+  row('zap',game?.endless?'<b>无尽模式</b>　每波敌人更强。第 2 波起离开毒圈，侧移躲开冲锋。每升 4 级必有一次主动技能选项。':'<b>海岛撤离</b>　闯关完成三项任务，清三波精英，击败首领并登船。无尽模式每三波迎战首领。')+
   '</div>'+goBtn('ok',fromPlay?'返回暂停':'知道了'),'surfHelp');
  const pose=document.querySelector('.pose');
  pose.style.backgroundImage='url('+ART[h.id]+')';if(h.id!=='surf')pose.style.backgroundSize='contain';
  $('ok').onclick=$('close').onclick=fromPlay?()=>{mode='play';pause()}:toMenu;
 }
+// Report the actual run values, not the saved starting ranks.
+function threatLabel(g,w){
+ const mul=n=>Number(n.toFixed(2));
+ return '<strong>第 '+w+' 波</strong><span>小怪血量 <b>×'+mul(g.waveHealth(w))+'</b></span><span>敌方伤害 <b>×'+mul(g.damageFactor(w))+'</b></span>';
+}
+function battleSummary(g){
+ if(!g.endless)return '';
+ const text=g.waveNo<2?'第 2 波起，久留一处会引来毒液。':'远离红圈，变向躲开冲锋路线。';
+ const badge=g.pet?.id==='bao'&&g.waveNo>=2?'元宝护盾 '+(g.pet.guardAt>g.t?Math.ceil(g.pet.guardAt-g.t)+' 秒后可补充':'可补充'):'每 4 级可强化主动技能';
+ const upgrades=Object.keys(g.up).filter(k=>k!=='master'&&g.up[k]);
+ return '<div class="runSheet44"><div class="rate44">'+threatLabel(g,g.waveNo||1)+'</div>'+
+  '<div class="runNote44">'+(g.waveNo?'':'首波预告 · ')+text+'</div>'+
+  (upgrades.length?'<div class="runKit44">'+upgrades.map(k=>'<span title="'+kit[k][0]+'">'+icon(k)+'<b>'+g.up[k]+'</b></span>').join('')+'</div>':'')+
+  '<small>'+badge+'</small></div>';
+}
+function upgradeInfo(g,k){
+ const active=k==='master',initial=active?g.hero.level:g.up[k]||0,target=initial+1;
+ const [name,base,softCap,color]=kit[k],amp=target>softCap;
+ const pct=f=>Number((100*f).toFixed(1))+'%';
+ const fmtWait=w=>Number(w.toFixed(2))+' 秒';
+ let desc=base;
+ if(active){
+  const next=configureRoy(heroes.roy,g.skill,target,g.pet);
+  if(!amp){
+   desc=next.duration+' 秒 · '+(g.skill==='rest'?'伙伴增益 +'+pct(next.power-1):g.skill==='gym'?'减伤 '+pct(talents.gym.guard[next.tier]):'冲浪伤害 '+pct(next.power));
+  }else if(g.skill==='surf')desc='冲浪伤害 '+pct(g.hero.power)+' → '+pct(next.power);
+  else if(g.skill==='gym')desc='单拳伤害 '+g.hero.power+' → '+next.power;
+  else desc='充能 '+fmtWait(g.hero.wait)+' → '+fmtWait(next.wait);
+ }else if(k==='punch')desc='水弹伤害 '+g.benefits(k)+' → '+g.benefits(k,target);
+ else if(k==='zap')desc='基础射速 '+pct(g.benefits(k))+' → '+pct(g.benefits(k,target));
+ else if(amp){
+  if(k==='heart')desc='生命上限 +8，回复 22 点';
+  if(k==='fin')desc='移动射击伤害 +8%';
+  if(k==='star')desc='海星伤害 '+g.benefits(k)+' → '+g.benefits(k,target);
+  if(k==='fan')desc='侧弹威力 '+pct(g.benefits(k))+' → '+pct(g.benefits(k,target));
+  if(k==='pass')desc='穿透 +2，穿透后伤害 +8%';
+ }
+ return {name:active?g.hero.active:name,tint:active?g.hero.spec.tint:color,desc,active,initial,target,amp};
+}
 function levelUp(offers){
  scene('choose');
- modal('<h2 id="dialogTitle">升级啦！</h2><p>等级 '+game.level+'　·　选择一项强化</p><div class="choices">'+offers.map((k,i)=>{
-  const [title,base,cap,tint]=kit[k];
-  const desc=k==='punch'?'每枚水弹伤害增加 '+game.weapon.gain+' 点':base;
-  return '<button class="card" data-kit="'+k+'" style="--t:'+tint+'"><kbd>'+(i+1)+'</kbd><span class="art">'+icon(k)+'</span><strong>'+title+'</strong><small>'+desc+'</small></button>';
- }).join('')+'</div>','pick');
+ const g=game;
+ modal('<h2 id="dialogTitle">升级啦！</h2><p>Roy　Lv.'+g.level+'　·　选择一项本局强化</p><div class="choices">'+offers.map((k,i)=>{
+  const {name,tint,desc,active,initial,target,amp}=upgradeInfo(g,k);
+  const mark=active?'主动技能':amp?'进阶':'';
+  const art=active?growthArt(g.skill):icon(k);
+  return '<button class="card'+(active?' mastery44':'')+'" data-kit="'+k+'" style="--t:'+tint+'"><kbd>'+(i+1)+'</kbd>'+
+   '<span class="art">'+art+'</span><strong>'+name+'</strong>'+
+   '<span class="rankUp44">'+(mark?'<i>'+mark+'</i>':'')+
+   (initial?'Lv.'+initial+' <b>→</b> ':'')+'<em>Lv.'+target+'</em></span><small>'+desc+'</small></button>';
+ }).join('')+'</div>','pick advance44');
  document.querySelectorAll('.card').forEach(b=>b.onclick=()=>game.choose(b.dataset.kit));
 }
 function partnerReport(pet){
@@ -5416,7 +5724,7 @@ function end(win){
  const next=win&&stageIndex<2;
  modal('<h2 id="dialogTitle">'+endTitle+'</h2><p>'+g.map.name+'　·　'+detail+'</p>'+
   '<div class="results">'+metric('击杀丧尸',g.kills)+metric('生存时间',fmt(g.t))+metric('最高连击',g.streak)+'</div>'+
-  '<p class="surfStats">'+g.hero.active+' '+g.skillUses+' 次'+(g.skill==='surf'?'　·　冲浪击杀 '+g.surfKills:g.skill==='gym'?'　·　拳击命中 '+g.punched:'')+(g.pet?'<br>'+partnerReport(g.pet):'')+(g.baoBonus?'　·　元宝加赠 '+g.baoBonus:'')+(g.gained?'　·　技能点 +'+g.gained:'')+'</p>'+
+  '<p class="surfStats">'+g.hero.active+' Lv.'+g.hero.level+'　'+g.skillUses+' 次'+(g.skill==='surf'?'　·　冲浪击杀 '+g.surfKills:g.skill==='gym'?'　·　拳击命中 '+g.punched:'')+(g.pet?'<br>'+partnerReport(g.pet):'')+(g.baoBonus?'　·　元宝加赠 '+g.baoBonus:'')+(g.gained?'　·　技能点 +'+g.gained:'')+'</p>'+
   '<div class="payout">'+icon('coin')+'本局 +'+g.earned+'<small>余额 '+wallet.coins()+'</small></div>'+
   '<p class="best">'+endBest+'</p>'+(next?goBtn('next','下一关'):'')+
   '<button class="'+(next?'secondary':'primary')+'" id="replay">'+icon('repeat')+'再来一局</button>'+
@@ -5467,8 +5775,12 @@ function onEvent(name,d){
    }
    shake=8;redness=.74;caption(game.p,'−'+d,'#ff6567',30);break;
   case 'ready':toast(game.hero.active+(coarse?'就绪 · 点技能':'就绪 · 按空格'),1.15);break;
+  case 'ambush':snd.sfx('cast');toast('毒液伏击，离开红圈！',1.42);break;
   case 'warning':snd.sfx('boss');toast('第 '+d+' 波尸潮还有 5 秒',1.7);break;
-  case 'wave':snd.sfx('boss');toast('第 '+d+' 波尸潮  ·  重装来袭！',2);break;
+  case 'wave':snd.sfx('boss');
+   if(game.endless){game.bannerUntil=game.t+2.9;$('swell44').innerHTML=threatLabel(game,d)}
+   else toast('第 '+d+' 波尸潮  ·  重装来袭！',2);
+   break;
   case 'detonate':ripple(d,d.blastR,'#ff7d45',.39,17);spray(d.x,d.y,19,['#e4ff71','#fff9c9','#ff8e25'],1.6);break;
   case 'boss':toast(d.title+'来袭！',1.3);break;
   case 'enraged':snd.sfx('boss');toast(game.foe.rage,1.48);break;
@@ -5490,7 +5802,7 @@ function onEvent(name,d){
    toast(d.text.startsWith('击败')?d.text:d.text.split(' · ').pop(),2.6);break;
   case 'rebate':
    snd.sfx(d.kind==='jackpot'?'jackpot':'fortune');
-   caption({x:game.p.x,y:game.p.y-70},d.kind==='heal'?'红包 +'+d.amount:d.kind==='shield'?'金钟罩 ×2'+(d.overflow?' · 弹珠 +'+d.overflow:''):'超级大奖！',d.kind==='heal'?'#9affa1':'#ffdf54',26);break;
+   caption({x:game.p.x,y:game.p.y-70},d.kind==='heal'?'红包 +'+d.amount:d.kind==='shield'?(d.amount?'金钟罩 ×2'+(d.overflow?' · 弹珠 +'+d.overflow:''):'转为弹珠 +'+d.overflow):'超级大奖！',d.kind==='heal'?'#9affa1':'#ffdf54',26);break;
   case 'assist':
    recordSkillFX(name,d);
    if(d.id==='qi'){snd.sfx('deliver');break}
@@ -5503,7 +5815,7 @@ function onEvent(name,d){
   case 'land':
    spray(d.x,d.y,32,sprayColors,2);shake=5;break;
   case 'level':levelUp(d);break;
-  case 'select':scene('play');toast(kit[d][0]+'  +1',1);break;
+  case 'select':scene('play');toast(d==='master'?game.hero.active+'  Lv.'+game.hero.level:kit[d][0]+'  Lv.'+game.up[d],1);break;
   case 'lose':case 'win':end(name==='win');break;
  }
 }
@@ -5536,8 +5848,11 @@ function hud(){
  $('burst').style.setProperty('--v',100*(g.act>0?g.act/g.hero.duration:g.charge/g.hero.energy)+'%');
  $('burst').classList.toggle('ready',charged);
  $('burst').classList.toggle('riding',g.act>0);
+ $('swell44').hidden=!(g.endless&&g.bannerUntil>g.t&&!g.trial);
+ put('rank44','Lv.'+g.hero.level);
+ $('rank44').classList.toggle('evolved',g.hero.level>3);
  const label42=g.hero.spec.short;
- put('power',g.act>0?label42+' '+(Math.ceil(g.act*10)/10).toFixed(1)+'s':charged?(coarse?g.hero.active:'空格 · '+label42):g.recover>0?'回气 '+Math.ceil(g.recover)+'s':g.skill==='rest'?'躺平 '+Math.ceil(24*(1-g.charge/100))+'s':label42+' '+Math.floor(g.charge)+'%');
+ put('power',g.act>0?label42+' '+(Math.ceil(g.act*10)/10).toFixed(1)+'s':charged?(coarse?g.hero.active:'空格 · '+label42):g.recover>0?'回气 '+Math.ceil(g.recover)+'s':g.skill==='rest'?'躺平 '+Math.ceil(g.hero.wait*(1-g.charge/100))+'s':label42+' '+Math.floor(g.charge)+'%');
  if(g.trial){put('ticker','试用 '+Math.ceil(Math.max(0,30-g.t))+'s');put('time','满级试用');put('wave',g.pet.name);put('taskCount','★')}
  $('bossBar').hidden=!g.boss||g.bossDown;
  const z=g.zones[0],cue=$('bossCue');
@@ -6033,7 +6348,7 @@ function growthView(hero,id){
   jiu:['救生圈解围','以 Roy 为中心弹开圈内丧尸，首领除外。升级缩短冷却，躺平增强伤害和推力。',['半径','伤害','冷却'],['230','45','20 秒'],['230','45','16 秒'],['230','45','12 秒']],
   yun:['蛛网捕捉','召唤机械小蜘蛛，向尸群喷网定身 2 秒。升级扩大网兜，躺平增强伤害和定身时长。',['网兜半径','定身','冷却'],['130','2 秒','16 秒'],['180','2 秒','16 秒'],['230','2 秒','16 秒']],
   qi:['送你返乡','开鬼门关，送走周围血量达到引渡线的丧尸。躺平提高引渡血线，首领除外。',['引渡血线','首领血线','冷却'],['25%','2%','15 秒'],['35%','4%','15 秒'],['50%','6%','15 秒']],
-  bao:['笔笔有返','自动吞铜钱，攒满随机回血、加护盾或放出弹球。躺平必获弹球，撤离多得 15% 金币。',['返现所需','护盾','回血'],['20 枚','2 次','15'],['15 枚','2 次','15'],['10 枚','2 次','15']],
+  bao:['笔笔有返','吞铜钱换回血、护盾或弹球。撤离金币 +15%。无尽第 2 波起，护盾每 24 秒可补一次。',['返现所需','护盾','回血'],['20 枚','2 次','15'],['15 枚','2 次','15'],['10 枚','2 次','15']],
   cai:['闪光定格','朝前方闪光，减速 50% 持续 2 秒。升级换镜头，躺平增强伤害和减速时长。',['镜头','视角','冷却'],['标准','90°','14 秒'],['广角','180°','14 秒'],['全景','360°','14 秒']]
  };
  const r=rows[id],stats=r[2].map((label,i)=>'<div><small>'+label+'</small><b>'+r[3+k][i]+'</b></div>').join('');
@@ -6112,7 +6427,7 @@ function trialPick(skill,id,back){
 function beginTrial(){
  snd.unlock();
  const {skill,id}=trialConfig;
- if(!requireArt(runArt(0,id,false),'试用关卡',beginTrial))return;
+ if(!requireArt(runArt(0,id,false,skill),'试用关卡',beginTrial))return;
  const g=game=new Run(innerWidth/innerHeight,onEvent,0,heroes.roy,{endless:true,trial:true,weapon,skill,skillLevel:3,partner:id,partnerLevel:3});
  g.trial=true;g.charge=g.hero.energy;g.need=Infinity;g.p.inv=2;
  // Use an open intersection with a varied crowd, enough space to test both directions.
