@@ -406,7 +406,7 @@ async function loadArt(){
   try{
     const r=await fetch(ART_URL)
     if(!r.ok)throw new Error('素材下载失败（'+r.status+'）')
-    const total=+r.headers.get('content-length')||0,reader=r.body&&r.body.getReader?r.body.getReader():null
+    const total=+r.headers.get('content-length')||0,reader=total&&r.body&&r.body.getReader?r.body.getReader():null
     let text
     if(reader&&total){
       const chunks=[];let got=0
