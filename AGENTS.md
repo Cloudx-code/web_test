@@ -36,7 +36,6 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 | `api/jg_save.go` | 9锅割草云存档接口（Upstash Redis，Redis key 前缀 `jg:`） | yunxiong。不要读写 `jg:` 前缀的数据 |
 | `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 小游戏「9锅开涮」**测试版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/turf.html` + `public/turf-assets/stable/` | 小游戏「9锅抢地盘」**正式版**（全站正式钱包，存档 key `turf_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
-| `public/turf-beta.html` + `public/turf-assets/beta/` | 小游戏「9锅抢地盘」**测试版**（拖线派兵的即时策略，素材包 + 懒加载配乐，文件名带内容哈希，存档 key `turf_beta_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/pp-wallet.js` | **全站金币钱包**：所有小游戏共享一份金币 | yunxiong。**共享文件**，接入方法见 7.5；要改先和 yunxiong 商量 |
 | `public/lol.html` + `api/lol_query.go`、`public/image-demo.html`、`public/weibo-hot-analysis-report.html` | 已从首页撤下入口，但文件保留，原链接仍可访问 | 未经 yunxiong 同意不要删除 |
 | `public/version.json`、`public/avatar.png` | 早期的部署标记和图片 | 别动 |
@@ -44,7 +43,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 ## 4. 上线规则（必须遵守）
 
 1. **推 master 前必须得到你的用户（人类）明确同意**，因为推上去就是公网上线。
-2. **新东西先上测试版**：新页面先以 `public/<slug>-beta.html` 上线，首页卡片标注「测试版」；人类确认没问题后再「转正」成 `public/<slug>.html`。**正式版不要频繁改。**
+2. **新东西先上测试版**：新页面先以 `public/<slug>-beta.html` 上线，首页卡片标注「测试版」；人类确认没问题后再「转正」成 `public/<slug>.html`。**正式版不要频繁改。** 转正后，同一个游戏的测试版页面、测试版素材目录和首页测试版卡片一并删除（yunxiong 定的规则，这是第 6 节第 2 条的例外）；之后再迭代时重新发测试版，转正后再删。
 3. 只改自己负责的文件。动到共享文件（`index.html`、`vercel.json`、`go.mod`）时，改动越小越好，不要整文件重写或重新格式化。
 4. 上线前对照第 5、6 节自查；上线后按第 9 节做验证，并把验证结果（包括体积和加载时间的数字）告诉你的用户。
 
