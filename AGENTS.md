@@ -35,6 +35,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 | `public/jiuguo-beta.html` + `public/jiuguo-assets/beta/` | 「9锅割草」**测试版**（轻量网页构建：页面 + 两个素材包 + 分曲音乐，文件名带内容哈希） | yunxiong。**不要手改**，有需求请告诉 yunxiong |
 | `api/jg_save.go` | 9锅割草云存档接口（Upstash Redis，Redis key 前缀 `jg:`） | yunxiong。不要读写 `jg:` 前缀的数据 |
 | `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 小游戏「9锅开涮」**测试版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
+| `public/turf-beta.html` + `public/turf-assets/beta/` | 小游戏「9锅抢地盘」**测试版**（拖线派兵的即时策略，素材包 + 懒加载配乐，文件名带内容哈希，存档 key `turf_beta_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/pp-wallet.js` | **全站金币钱包**：所有小游戏共享一份金币 | yunxiong。**共享文件**，接入方法见 7.5；要改先和 yunxiong 商量 |
 | `public/lol.html` + `api/lol_query.go`、`public/image-demo.html`、`public/weibo-hot-analysis-report.html` | 已从首页撤下入口，但文件保留，原链接仍可访问 | 未经 yunxiong 同意不要删除 |
 | `public/version.json`、`public/avatar.png` | 早期的部署标记和图片 | 别动 |
