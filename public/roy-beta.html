@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="roy-assets/phone.4acc88dd67.webp" media="(orientation:portrait)">
 <link rel="preload" as="image" href="roy-assets/cover.2d3fa94552.webp" media="(orientation:landscape)">
 <meta name="theme-color" content="#092542">
-<title>丧尸清道夫 Roy v4.4 · 测试版</title>
+<title>丧尸清道夫 Roy v4.5 · 测试版</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 :root{--ink:#081e39;--cream:#fff7da;--sun:#ffda31;--gutter:clamp(12px,3.1vmin,42px);--safe:max(var(--gutter),env(safe-area-inset-top));--base:max(var(--gutter),env(safe-area-inset-bottom));--side:max(var(--gutter),env(safe-area-inset-right),env(safe-area-inset-left));--orb:clamp(42px,6.5vmin,70px)}
@@ -848,7 +848,7 @@ button,input{min-width:40px;min-height:40px}
   <button class="orb" id="full" aria-label="切换全屏" title="切换全屏" hidden><svg><use href="#i-full"/></svg></button>
  </div>
  <div id="homeWallet"><svg><use href="#i-coin"/></svg><span id="wallet">0</span></div>
- <small id="version">v4.4 · 测试版</small>
+ <small id="version">v4.5 · 测试版</small>
  <div id="record" hidden><svg><use href="#i-trophy"/></svg><span></span></div>
  <h1><img id="logo" alt="丧尸清道夫Roy" draggable="false"></h1>
  <div id="launch"><button id="start" class="primary" disabled><svg><use href="#i-play"/></svg><span>正在加载</span></button><button class="secondary" id="store" disabled><svg><use href="#i-shop"/></svg>商城</button></div>
@@ -930,7 +930,7 @@ window.addEventListener('unhandledrejection',e=>showFailure(e.reason?.message));
 <script>
 'use strict';
 // audio.js
-// Original eight-bar island loop and short procedural arcade sounds.
+// Island exploration, Breakwater combat themes and procedural fallback cues.
 (() => {
   'use strict';
   let ctx, master, music, noise, timer = null;
@@ -957,7 +957,10 @@ window.addEventListener('unhandledrejection',e=>showFailure(e.reason?.message));
         master.connect(limiter);
         music = ctx.createGain();
         music.gain.value = 0;
-        music.connect(master);
+        score=ctx.createGain();score.connect(master);
+        music.connect(score);
+        combat=ctx.createGain();combat.gain.value=0;combat.connect(master);
+        impacts=ctx.createGain();impacts.connect(combat);
         noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
         const samples = noise.getChannelData(0);
         for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
@@ -973,6 +976,7 @@ window.addEventListener('unhandledrejection',e=>showFailure(e.reason?.message));
     } catch (_) {
       // Browser or OS audio restrictions must never block the game.
       ctx = null;
+      wasActive=false;
       stopTimer();
     }
   }
@@ -1046,40 +1050,282 @@ window.addEventListener('unhandledrejection',e=>showFailure(e.reason?.message));
     }
     if (i % 2 === 0 || i === 11) hiss(t, 5500, .078, i % 4 ? .047 : .021, music);
   }
+  // Breakwater uses the same gesture-unlocked context and limiter as the island.
+  // The build supplies either inline bytes or versioned, same-origin URLs.
+  const bank = {"warning":{"url":"roy-assets/audio/warning.7b74d672.mp3","seconds":5,"loop":false},"wave":{"url":"roy-assets/audio/wave.6852bae1.mp3","seconds":20,"loop":true},"crab":{"url":"roy-assets/audio/crab.238cef30.mp3","seconds":40,"loop":true},"jelly":{"url":"roy-assets/audio/jelly.1aba0b56.mp3","seconds":40,"loop":true},"captain":{"url":"roy-assets/audio/captain.5a41c646.mp3","seconds":40,"loop":true},"shot_1":{"url":"roy-assets/audio/shot_1.d8f47286.wav","seconds":0.074,"loop":false},"shot_2":{"url":"roy-assets/audio/shot_2.b0b57a8e.wav","seconds":0.074,"loop":false},"shot_3":{"url":"roy-assets/audio/shot_3.b4cec03d.wav","seconds":0.074,"loop":false},"hit_1":{"url":"roy-assets/audio/hit_1.d0335162.wav","seconds":0.112,"loop":false},"hit_2":{"url":"roy-assets/audio/hit_2.0b43c565.wav","seconds":0.112,"loop":false},"hit_3":{"url":"roy-assets/audio/hit_3.1ac7d279.wav","seconds":0.112,"loop":false},"kill_1":{"url":"roy-assets/audio/kill_1.4cc4ff52.wav","seconds":0.188,"loop":false},"kill_2":{"url":"roy-assets/audio/kill_2.16a63f46.wav","seconds":0.188,"loop":false},"kill_3":{"url":"roy-assets/audio/kill_3.184c5877.wav","seconds":0.188,"loop":false},"fist":{"url":"roy-assets/audio/fist.7dee8326.wav","seconds":0.316,"loop":false},"hurt":{"url":"roy-assets/audio/hurt.65a4b89a.wav","seconds":0.309,"loop":false},"wave_in":{"url":"roy-assets/audio/wave_in.44be34ba.wav","seconds":0.82,"loop":false},"enraged":{"url":"roy-assets/audio/enraged.24ab582a.wav","seconds":1.04,"loop":false},"defeat":{"url":"roy-assets/audio/defeat.de3bddc8.wav","seconds":1.51,"loop":false}};
+  const levels = { warning:.34, wave:.245, crab:.25, jelly:.25, captain:.245,
+    shot:.16, hit:.245, kill:.205, fist:.27, hurt:.26, wave_in:.27, enraged:.24, defeat:.23 };
+  const bosses = ['crab','jelly','captain'];
+  const clips = new Map(), loading = new Set(), failed = new Set();
+  const rotation = {shot:0,hit:0,kill:0};
+  const shorts = Object.keys(bank).filter(k => bank[k].seconds < 2);
+  let run=null, track=null, phase='', pausedAt=0, waveAt=-Infinity, calmSince=0;
+  let score, impacts, combat, batch=null, deferred=null, wasActive=false, heldUntil=0;
+  let density=0, strikeAt=-1;
+  const active = () => ctx && ctx.state==='running' && scene==='play' && run && !run.done && !muted && !document.hidden;
+  const audible = () => !muted && !document.hidden;
+  const inBoss = () => run && !run.bossDown && run.boss?.hp>0;
+
+  async function bytes(url) {
+    if (url.startsWith('data:')) {
+      const text=atob(url.slice(url.indexOf(',')+1)), data=new Uint8Array(text.length);
+      for(let i=0;i<text.length;i++)data[i]=text.charCodeAt(i);
+      return data.buffer;
+    }
+    const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),8500);
+    try {
+      const response=await fetch(url,{signal:ctrl.signal});
+      if(!response.ok)throw Error('Audio '+response.status);
+      return await response.arrayBuffer();
+    } finally {clearTimeout(timeout)}
+  }
+
+  // Store only this district's boss in decoded form (about 15 MB at 48 kHz).
+  // A completed request can fill the cache but can never start a voice.
+  async function load(id) {
+    loading.add(id);
+    try {
+      const item=bank[id], data=await bytes(item.url);
+      // WebKit also supports a callback-only API. Modern engines can both
+      // call the error callback and reject, so consume the returned promise.
+      const buf=await new Promise((ok,fail)=>{
+        const decoded=ctx.decodeAudioData(data,ok,fail);
+        if(decoded?.then)decoded.then(ok,fail);
+      });
+      if(bosses.includes(id) && run?.foe.id!==id)return;
+      if(Math.abs(buf.duration-item.seconds)>.12)throw Error('Unexpected audio length');
+      // Most decoders trim LAME delay. Correct only for untrimmed 48 kHz MP3s.
+      const start=buf.duration>item.seconds+.023 ? Math.min(buf.duration-item.seconds,1105/48000) : 0;
+      const end=Math.min(buf.duration,start+item.seconds);
+      if(item.loop){
+        const a=Math.round(start*buf.sampleRate), b=Math.round(end*buf.sampleRate);
+        const ramp=Math.round(buf.sampleRate*.0015);
+        for(let ch=0;ch<buf.numberOfChannels;ch++){
+          const samples=buf.getChannelData(ch);
+          for(let i=0;i<ramp;i++){
+            samples[a+i]*=i/ramp;samples[b-1-i]*=i/ramp;
+          }
+        }
+      }
+      clips.set(id,{buf,start,end});
+    } catch { failed.add(id) }
+    finally { loading.delete(id); warm() }
+  }
+
+  function warm() {
+    if(!active())return;
+    const queue=run.trial?shorts:[...shorts,'warning','wave',run.foe.id];
+    for(const id of queue) {
+      if(loading.size>=4)break;
+      if(bank[id]&&!loading.has(id)&&!clips.has(id)&&!failed.has(id))load(id);
+    }
+  }
+
+  function sample(name,t) {
+    let id=name;
+    if(Object.hasOwnProperty.call(rotation,name)){
+      for(let n=0;n<3;n++){
+        const option=(rotation[name]+n)%3+1;
+        id=name+'_'+option;
+        if(clips.has(id)){rotation[name]=option%3;break}
+      }
+    }
+    const clip=clips.get(id);
+    if(!clip)return false;
+    const src=ctx.createBufferSource(), amp=ctx.createGain();
+    src.buffer=clip.buf;
+    // Preserve the first transient. A brief run of close hits gradually
+    // yields at most 3.35 dB to the score, and resets naturally in a lull.
+    if(name==='hit'||name==='kill'){
+      density=1+density*Math.exp((strikeAt-t)/.42);
+      strikeAt=t;
+    }
+    let trim=1;
+    if(name in rotation){
+      const crowding=density*Math.exp((strikeAt-t)/.42);
+      trim-=Math.max(0,Math.min(.32,.105*(crowding-2)));
+      if(phase==='warning')trim*=.8;
+    }
+    amp.gain.value=levels[name]*trim;
+    src.connect(amp);
+    amp.connect(name in rotation || name==='fist'?impacts:combat);
+    src.start(t);
+    return true;
+  }
+
+  // Short, shared dips leave room for danger cues without pumping on every hit.
+  function duck(t,hold) {
+    if(!active() || t+hold<heldUntil)return;
+    heldUntil=t+hold;
+    for(const [bus,level] of [[score,.72],[impacts,.59]]){
+      const gain=bus.gain;
+      gain.cancelScheduledValues(t);
+      gain.setTargetAtTime(level,t,.012);
+      gain.setTargetAtTime(1,heldUntil,.095);
+    }
+  }
+  function theme(){
+    if(inBoss())return run.foe.id;
+    if(run.trial||run.bossDown)return '';
+    if(run.warned && run.surge>run.t && run.surge-run.t<=5.01)return 'warning';
+    if(waveAt===-Infinity)return '';
+    if(run.t-waveAt<20/3||run.rush||run.escort){calmSince=0;return 'wave'}
+    // The spawn burst can end before the crowd arrives. Wait for a real lull.
+    let near=0;
+    for(const e of run.enemies){
+      if(e.hp<=0)continue;
+      const d=(e.x-run.p.x)**2+(e.y-run.p.y)**2;
+      if((e.elite&&d<600**2)||(d<465**2&&++near>=9)){calmSince=0;return 'wave'}
+    }
+    if(!calmSince && (!track || bosses.includes(track.id)) && run.t-waveAt>10){
+      waveAt=-Infinity;
+      return '';
+    }
+    if(!calmSince)calmSince=run.t;
+    if(run.t-calmSince<1.05)return 'wave';
+    waveAt=-Infinity;
+    return '';
+  }
+  function fadeOut(now,duration){
+    if(!track)return;
+    const {src,amp}=track;
+    const g=amp.gain,value=g.value;
+    g.cancelScheduledValues(now);g.setValueAtTime(value,now);
+    g.linearRampToValueAtTime(0,now+duration);
+    src.stop(now+duration+.01);
+    track=null;
+  }
+  function arrange(now){
+    const id=theme();
+    if(phase!==id){phase=id;pausedAt=0}
+    const clip=clips.get(id);
+    const offset=id==='warning'?Math.max(0,5-(run.surge-run.t)):pausedAt;
+    // Late delivery of the countdown must not start a final fractional note.
+    const target=clip&&(id!=='warning'||track?.id===id||offset<4.80)?id:'';
+    if((track?.id||'')===target)return;
+    fadeOut(now,.115);
+    music.gain.setTargetAtTime(target?0:.55,now,.029);
+    if(!target){next=now+.012;step=0;return}
+    const {buf,start,end}=clip, src=ctx.createBufferSource(),amp=ctx.createGain();
+    const loop=bank[id].loop;
+    src.buffer=buf;src.loop=loop;
+    if(loop){src.loopStart=start;src.loopEnd=end}
+    amp.gain.setValueAtTime(0,now);
+    amp.gain.linearRampToValueAtTime(levels[id],now+.09);
+    src.connect(amp);amp.connect(score);
+    const pos=offset%(end-start);
+    src.start(now,start+pos);
+    track={id,src,amp,origin:now-pos};
+  }
   function schedule() {
-    if (!ctx) return;
+    if(!active())return;
     const now = ctx.currentTime;
-    if (next < now) next = now + .015;
-    while (next < now + .12) {
-      beat(step, next + (step % 2 ? .014 : 0));
-      step = (step + 1) % 128;
-      next += 60 / 112 / 4;
+    arrange(now);
+    if(track)return;
+    if(next<now)next=now+.015;
+    while(next<now+.12){
+      beat(step,next+(step%2 ? .014 : 0));
+      step=(step+1)%128;
+      next+=60/112/4;
     }
   }
   function stopTimer() {
-    if (timer !== null) clearInterval(timer);
-    timer = null;
+    if(timer!==null)clearInterval(timer);
+    timer=null;
   }
   function sync() {
-    if (!ctx) return;
-    const active = scene === 'play' && !muted && ctx.state === 'running' && !document.hidden;
-    if (active === (timer !== null)) return;
-    music.gain.setTargetAtTime(active ? .55 : 0, ctx.currentTime, .025);
-    if (!active) return stopTimer();
-    next = ctx.currentTime + .02;
+    if(!ctx)return;
+    const now=ctx.currentTime;
+    master.gain.setTargetAtTime(audible() ? .78 : 0,now,.01);
+    const playing=!!active();
+    if(wasActive===playing)return;
+    wasActive=playing;
+    combat.gain.setTargetAtTime(playing?1:0,now,.01);
+    if(!playing){
+      if(track)pausedAt=now-track.origin;
+      fadeOut(now,.035);
+      music.gain.setTargetAtTime(0,now,.012);
+      stopTimer();return;
+    }
+    warm();
+    next=now+.02;
+    music.gain.setTargetAtTime(.55,now,.026);
     schedule();
-    timer = setInterval(schedule, 45);
+    timer=setInterval(schedule,45);
+    if(deferred){
+      const cue=deferred;deferred=null;
+      transition(cue);
+    }
   }
-  document.addEventListener('visibilitychange', sync);
-  function mode(value) {
-    scene = value;
-    if (scene === 'menu' || scene === 'end') step = 0;
+  document.addEventListener('visibilitychange',sync);
+  function mode(value,g) {
+    if(g!==run){
+      if(ctx){
+        fadeOut(ctx.currentTime,.035);
+        for(const bus of [impacts,score]){
+          bus.gain.cancelScheduledValues(ctx.currentTime);
+          bus.gain.setValueAtTime(1,ctx.currentTime);
+        }
+      }
+      for(const id of bosses)if(id!==g?.foe.id)clips.delete(id);
+      for(const key in last)delete last[key];
+      failed.clear();
+      run=g;waveAt=-Infinity;phase='';pausedAt=calmSince=heldUntil=step=0;
+      batch=deferred=null;density=0;strikeAt=-1;
+    }
+    scene=value;
     sync();
   }
   function mute(value) {
-    muted = Boolean(value);
-    if (ctx) master.gain.setTargetAtTime(muted ? 0 : .78, ctx.currentTime, .01);
+    muted=Boolean(value);
+    if(muted)deferred=null;
     sync();
+  }
+
+  // Resolve the entire simulation frame before playing impacts or switching music.
+  // In endless mode a wave and a boss can arrive in exactly the same tick.
+  function transition(b){
+    if(b.defeat)sfx('defeat');
+    else if(inBoss()){
+      if(b.boss && !clips.has(run.foe.id))sfx('boss');
+      if(b.enraged)sfx('enraged');
+    }else if(b.wave)sfx('wave_in');
+    else if(b.warning && !clips.has('warning'))sfx('boss');
+  }
+  function flush(b){
+    if(b!==batch)return;
+    batch=null;
+    if(!active()){
+      // A level-up can freeze play in the same frame as a boss defeat.
+      // Carry just the transition across that pause, never queued impacts.
+      if(b.transition && scene==='pause' && !muted && !run.done)deferred=b;
+      return;
+    }
+    if(b.transition){schedule();transition(b)}
+    if(b.defeat)return;
+    if(b.fist)sfx('fist');
+    else{
+      if(b.kill)sfx('kill');
+      else if(b.hit)sfx('hit');
+    }
+  }
+  function event(name,data){
+    switch(name){
+      case 'splash':return;
+      case 'kill':if(data.e.k===5)return;break;
+      case 'hit':break;
+      case 'punch':if(!data.count)return;name='fist';break;
+      case 'wave':waveAt=run.t;calmSince=0;break;
+      case 'escape':name='defeat';break;
+      case 'defeat':case 'boss':case 'warning':case 'enraged':break;
+      default:sfx(name);return;
+    }
+    if(!batch){
+      const b=batch={};
+      Promise.resolve().then(()=>flush(b));
+    }
+    batch[name]=true;
+    if(name!=='kill'&&name!=='hit'&&name!=='fist')batch.transition=true;
   }
   function jingle(t, notes, gap = .085, level = .105) {
     notes.forEach((n, i) => {
@@ -1090,11 +1336,16 @@ window.addEventListener('unhandledrejection',e=>showFailure(e.reason?.message));
   }
 
   function sfx(name) {
-    if (!ctx || muted || document.hidden || ctx.state === 'closed') return;
+    if (!ctx || !audible() || ctx.state !== 'running') return;
     const t = ctx.currentTime;
     const elapsed = t - (last[name] ?? -1);
     if (elapsed < (interval[name] || .04)) return;
     last[name] = t;
+    if(name==='cast'||name==='dash'||name==='ring'||name==='pool'||name==='hurt'||name==='wave_in')duck(t,.36);
+    if(name==='enraged'||name==='defeat')duck(t,.78);
+    if(name in levels && sample(name,t))return;
+    if(name==='enraged'||name==='wave_in')name='boss';
+    if(name==='defeat')name='ready';
     switch (name) {
       case 'tap': tone(t, 580, .085, .093, 'sine', 840); break;
       case 'start': jingle(t, [62, 66, 69, 74]); break;
@@ -1168,7 +1419,7 @@ window.addEventListener('unhandledrejection',e=>showFailure(e.reason?.message));
       case 'lose': jingle(t, [69, 65, 62, 57, 50], .175); break;
     }
   }
-  window.snd = { unlock, mode, mute, sfx };
+  window.snd = { unlock, mode, mute, sfx, event };
 })();
 
 // nav.js
@@ -5552,7 +5803,7 @@ function scene(next){
  $('home').hidden=!home;$('arena').hidden=home;
  $('overlay').hidden=next==='menu'||next==='play';
  $('home').inert=next!=='menu';$('arena').inert=next!=='play';
- snd.mode(home?'menu':next==='play'?'play':next==='end'?'end':'pause');
+ snd.mode(home?'menu':next==='play'?'play':next==='end'?'end':'pause',game);
  prev=0;elapsed=0;
  if(next==='play'&&!raf)raf=requestAnimationFrame(loop);
 }
@@ -5737,14 +5988,14 @@ function toast(label,ttl=1.5){
 }
 const sprayColors=['#17cdfd','#fffce9','#65eeff'];
 function onEvent(name,d){
- if(name!=='wave'&&name!=='splash')snd.sfx(name);
+ snd.event(name,d);
  switch(name){
   case 'coins':
    if(game.trial)break;
    // Accumulate performance in the run. Bank only on pause, exit or settlement.
    $('runCoins').classList.remove('gain');
    void $('runCoins').offsetWidth;$('runCoins').classList.add('gain');break;
-  case 'defeat':snd.sfx('ready');toast(game.foe.name+'倒下  ·  首领奖励',2);break;
+  case 'defeat':toast(game.foe.name+'倒下  ·  首领奖励',2);break;
   case 'wall':spray(d.x,d.y,3,sprayColors,.65);break;
   case 'task':
    if(game.completed===3&&!game.endless&&!trails[game.index]){
@@ -5752,7 +6003,7 @@ function onEvent(name,d){
     snd.sfx('ready');ripple(d,175,'#75ffbd',.52,15);break;
    }
    snd.sfx('select');ripple(d,175,'#75ffbd',.52,15);toast(d.title+'完成  ·  '+game.completed+'/3',1.65);break;
-  case 'escape':snd.sfx('ready');toast('击败了'+game.foe.name+'，快去救生圈撤离！',2.6);break;
+  case 'escape':toast('击败了'+game.foe.name+'，快去救生圈撤离！',2.6);break;
   case 'engage':if(d.type!=='case')toast(d.type==='radio'?'电台补给 · 离圈保留进度':d.hint,2);break;
   case 'boost':snd.sfx('ready');toast('极速散射  5 秒');ripple(d,133,'#ffde45',.4,14);break;
   case 'shot':spray(d.x,d.y,2,sprayColors,.5);break;
@@ -5776,14 +6027,14 @@ function onEvent(name,d){
    shake=8;redness=.74;caption(game.p,'−'+d,'#ff6567',30);break;
   case 'ready':toast(game.hero.active+(coarse?'就绪 · 点技能':'就绪 · 按空格'),1.15);break;
   case 'ambush':snd.sfx('cast');toast('毒液伏击，离开红圈！',1.42);break;
-  case 'warning':snd.sfx('boss');toast('第 '+d+' 波尸潮还有 5 秒',1.7);break;
-  case 'wave':snd.sfx('boss');
+  case 'warning':toast('第 '+d+' 波尸潮还有 5 秒',1.7);break;
+  case 'wave':
    if(game.endless){game.bannerUntil=game.t+2.9;$('swell44').innerHTML=threatLabel(game,d)}
    else toast('第 '+d+' 波尸潮  ·  重装来袭！',2);
    break;
   case 'detonate':ripple(d,d.blastR,'#ff7d45',.39,17);spray(d.x,d.y,19,['#e4ff71','#fff9c9','#ff8e25'],1.6);break;
   case 'boss':toast(d.title+'来袭！',1.3);break;
-  case 'enraged':snd.sfx('boss');toast(game.foe.rage,1.48);break;
+  case 'enraged':toast(game.foe.rage,1.48);break;
   case 'release':
    snd.sfx(d.kind);
    if(d.kind==='pool'){
@@ -5808,7 +6059,7 @@ function onEvent(name,d){
    if(d.id==='qi'){snd.sfx('deliver');break}
    if(d.id!=='dog'){snd.sfx(d.id==='jiu'?'bounce':d.id==='yun'?'web':'shutter');caption(game.p,partners[d.id].name+' · '+d.count+' 只',d.id==='jiu'?'#ffcb59':d.id==='yun'?'#e5baff':'#83fcff',22)}
    break;
-  case 'punch':recordSkillFX(name,d);if(d.count)snd.sfx('fist');break;
+  case 'punch':recordSkillFX(name,d);break;
   case 'burst':
    ripple(d,124,'#42f0ff',.4,24);spray(d.x,d.y,26,sprayColors,1.5);
    flash=.17;shake=4;toast('踏浪突围！',.68);break;
