@@ -37,7 +37,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 | `public/hotpot.html` + `public/hotpot-assets/` | 小游戏「9锅开涮」**正式版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 「9锅开涮」**测试版**（下一版迭代，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/marble.html` + `public/marble-assets/stable/` | 小游戏「平衡球」**正式版**（Three.js + cannon-es 的 3D 滚球，8 关，程序和配乐文件名带内容哈希，存档 key `marble_v1`；测试版已按规则删除，再迭代时重新发 `marble-beta.html` + `marble-assets/beta/`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
-| `vercel.json` 里的 `headers` | 给 yunxiong 的游戏页面和首页加 `Cache-Control: no-store`，防止微信等内置浏览器一直显示旧页面 | yunxiong。只列了 yunxiong 的页面，别人的页面不受影响 |
+| `vercel.json` 里的 `headers` | 给 yunxiong 的游戏页面和首页加 `Cache-Control: no-store`，防止微信等内置浏览器一直显示旧页面（`jiuguo.html` 是 1.4 MB 的单文件，不加，保留默认的可缓存 + 每次校验） | yunxiong。只列了 yunxiong 的页面，别人的页面不受影响 |
 | `public/neon-beta.html` + `public/neon-assets/beta/` | 小游戏「霓虹回廊」**测试版**（Canvas 横版动作探索，程序和两首配乐文件名带内容哈希，存档 key `neon_beta_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/pp-wallet.js` | **全站金币钱包**：所有小游戏共享一份金币 | yunxiong。**共享文件**，接入方法见 7.5；要改先和 yunxiong 商量 |
 | `public/lol.html` + `api/lol_query.go`、`public/image-demo.html`、`public/weibo-hot-analysis-report.html` | 已从首页撤下入口，但文件保留，原链接仍可访问 | 未经 yunxiong 同意不要删除 |
