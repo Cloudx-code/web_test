@@ -30,6 +30,8 @@ h2{font-weight:900;font-size:32px;color:#ffd84a;letter-spacing:.04em;text-shadow
 .coins{display:inline-flex;align-items:center;gap:6px;font-weight:900;font-size:17px;color:#7a4b00;background:#fff3c4;border:3px solid #4a2312;border-radius:12px;padding:3px 12px;margin:4px}
 .coins i{font-style:normal}
 .note{font-size:12px;font-weight:800;color:#ffe9c7;line-height:1.6;max-width:340px;margin-top:6px}
+.winbadge{display:none;margin-top:8px;padding:4px 14px;border-radius:999px;background:linear-gradient(#ffe27a,#f0a81c);border:3px solid #4a2312;color:#4a2312;font-weight:900;font-size:14px;box-shadow:0 3px 0 #4a2312}
+#updBar{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9;background:#fff3c4;color:#6b2a10;border:3px solid #4a2312;border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;box-shadow:0 3px 0 #4a2312;cursor:pointer;white-space:nowrap}
 .challenge{background:#fff3c4;color:#6b2a10;border:3px solid #4a2312;border-radius:12px;padding:8px 12px;font-weight:900;font-size:14px;margin:6px 0;max-width:340px;line-height:1.5}
 .panel{width:min(92vw,400px)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(90vw,360px);margin:8px 0}
@@ -80,14 +82,16 @@ h2{font-weight:900;font-size:32px;color:#ffd84a;letter-spacing:.04em;text-shadow
   <div class="row"><button class="btn green" id="contBtn" style="display:none">继续上一锅<small id="contSub"></small></button></div>
   <div class="row"><button class="btn" id="dailyBtn" disabled>今日同一锅<small id="dailySub">加载中…</small></button></div>
   <div class="row"><button class="btn alt" id="freeBtn" disabled>自由开涮</button><button class="btn alt" id="dexBtn">📖 菜谱</button><button class="btn alt" id="shopBtn">🛒 商店</button></div>
+  <div class="winbadge" id="tWin"></div>
   <div class="note" id="tNote"></div>
-  <div class="note" style="opacity:.45;font-size:11px;margin-top:2px">版本 测试版 12-17 19:39</div>
+  <div class="note" style="opacity:.45;font-size:11px;margin-top:2px">版本 测试版 12-17 21:31</div>
   <div class="wxhint">一直显示「加载中」？微信里只能预览：点右上角「···」→「用其他应用打开」→ 选手机浏览器</div>
 </div>
 <div id="pause" class="ov shade">
   <h2>暂停</h2>
   <div class="row" style="margin-top:12px"><button class="btn" id="resumeBtn">继续</button><button class="btn alt" id="quitBtn">回到首页</button></div>
 </div>
+<div id="updBar">发现新版本，点我更新</div>
 <div id="over" class="ov shade">
   <h2 id="oTitle">锅满了！</h2>
   <div class="near" id="oNear"></div>
@@ -178,7 +182,7 @@ const SKINS = [
   { id: 'gold', name: '黄金锅', ds: '锅沿金光闪闪，土豪专用', cost: 200, soup: ['#ff7a2a', '#c62a12'], pot: ['#ffe27a', '#c08a10'] },
 ];
 const CHOP_COST = 10, CHOP_FREE = 50, skimCost = n => n ? Math.min(80, 20 + 10 * n) : 0;
-const PROG = { best: store.get('best', 0), daily: store.get('daily', { d: '', best: 0, played: false }), dex: store.get('dex', 0), skins: store.get('skins', ['red']), skin: store.get('skin', 'red'), nick: store.get('nick', '') };
+const PROG = { best: store.get('best', 0), daily: store.get('daily', { d: '', best: 0, played: false }), dex: store.get('dex', 0), skins: store.get('skins', ['red']), skin: store.get('skin', 'red'), nick: store.get('nick', ''), wins: store.get('wins', 0) };
 const saveProg = () => { for (const k in PROG) store.set(k, PROG[k]); };
 const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
 if (PROG.daily.d !== today()) PROG.daily = { d: today(), best: 0, played: false };
@@ -240,6 +244,7 @@ const sfx = {
   fire: () => { for (let i = 0; i < 6; i++) tone(200 + i * 60, .12, 'sawtooth', .05, 1.3, i * .04); },
   buy: () => { tone(988, .08, 'square', .08); tone(1318, .12, 'square', .08, 1, .07); },
   dex: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, .14, 'triangle', .12, 1, i * .07)),
+  win: () => [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => { tone(f, .3, 'triangle', .14, 1, i * .11); tone(f / 2, .3, 'sine', .08, 1, i * .11); }),
 };
 async function startMusic() {
   if (!AC || !musicOn || musicSrc) return;
@@ -281,7 +286,7 @@ function growPot(dt) {
   if (lo > G.lo) { G.lo = lo; meltBelow(lo); }
   const target = G.maxLvl >= 10 ? BIG_POT : 1;
   if (G.sz > target) {
-    if (G.sz === 1) { say('锅变大了！再往上涮出泡澡9锅', true); setFace(1, 1.6); G.shake = .3; sfx.dex(); }
+    if (G.sz === 1 && !G.won) { say('锅变大了！再往上涮出泡澡9锅', true); setFace(1, 1.6); G.shake = .3; sfx.dex(); }
     G.sz = Math.max(target, G.sz - dt * .12);
     for (const b of G.bodies) { b.tr = RS(b.k); if (b.r > b.tr) b.r = b.tr; }
   }
@@ -380,7 +385,7 @@ function merge(a, b) {
   if (k > G.maxLvl) G.maxLvl = k;
   if (k > PROG.dex) { G.newDex.push(k); PROG.dex = k; saveProg(); sfx.dex(); say(`新菜解锁：${FOODS[k].name}！`, true); setFace(1, 1.6); G.shake = Math.max(G.shake, .25); }
   else if (k >= 7 || G.combo >= 3) { say(G.combo >= 3 ? `${G.combo} 连！锅气上来了` : FOODS[k].say); setFace(1, 1.2); G.shake = Math.max(G.shake, k >= 9 ? .4 : .15); }
-  if (k === 11) { G.score += 2000; G.nums.push({ x: n.x, y: n.y - 130, v: 2000, life: 1.6, big: true }); }
+  if (k === 11) { G.score += 2000; G.nums.push({ x: n.x, y: n.y - 130, v: 2000, life: 1.6, big: true }); if (!G.won) winGame(n); }
 }
 function jackpot(a, b) {
   a.dead = b.dead = true; G.score += 5000; G.shake = .6; say('两个9锅一起泡澡！+5000', true); setFace(1, 2);
@@ -418,6 +423,15 @@ function useFire() {
   G.fire = 0; G.fireT = 5; G.boilT = .55; G.shake = .4; sfx.fire(); say('大火收汁！锅里翻滚起来，同样的菜自己凑一起', true); setFace(3, 5);
   boil(1);
 }
+// 泡澡9锅 ends the pot as a win: a short celebration while the pot keeps simmering, then the result screen.
+const WIN_COINS = 100;
+function winGame(n) {
+  G.won = true; G.dead = true; G.chopMode = false; inGame(false); dragging = false;
+  G.shake = .8; setFace(1, 99); say('涮出泡澡9锅！通关！', true); sfx.win();
+  for (let w = 0; w < 4; w++) for (let i = 0; i < 40; i++) { const an = Math.random() * 6.283, v = 120 + Math.random() * 260; G.fx.push({ x: n.x + (Math.random() - .5) * 200, y: n.y - 40, vx: Math.cos(an) * v, vy: Math.sin(an) * v - 220 - w * 60, life: 1 + Math.random() * .8, col: pick(['#ffe27a', '#ff5fa0', '#7fe0ff', '#b9ff8a', '#fff']) }); }
+  if (G.mode === 'free') clearRun();
+  setTimeout(() => { state = 'over'; showOver(); }, 1600);
+}
 function gameOver() {
   if (G.dead) return;
   G.dead = true; G.chopMode = false; state = 'over'; sfx.over(); setFace(4, 99); inGame(false);
@@ -438,6 +452,7 @@ function continueSkim() {
 // ================= 存档：自由开涮的这一锅随时保存，下次可以接着涮 =================
 function saveRun() {
   if (BOT || !G || G.mode !== 'free') return;
+  if (G.won) return clearRun();
   store.set('run', { v: 1, seed: G.seed, score: G.score, t: G.t, drops: G.drops, held: G.held, next: G.next, fire: G.fire, maxLvl: G.maxLvl,
     bestCombo: G.bestCombo, skims: G.skims, chopFree: G.chopFree, sz: G.sz, lo: G.lo, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
     bodies: G.bodies.filter(b => !b.dead).map(b => [b.k, Math.round(b.x), Math.round(b.y)]) });
@@ -479,22 +494,23 @@ function settle() {
     if (G.score > PROG.best) { if (PROG.best) news.push(`自由开涮新纪录！（原来 ${PROG.best}）`); PROG.best = G.score; }
   }
   if (CH && CH.to && G.seed === CH.seed && G.mode !== 'free') news.push(G.score > CH.to ? `赢了！比 ${CH.by} 多 ${G.score - CH.to} 分` : `还差 ${CH.to - G.score} 分就超过 ${CH.by}`);
+  if (G.won && !G.winPaid) { G.winPaid = true; coins += WIN_COINS; PROG.wins++; news.unshift(`🏆 通关奖励 +${WIN_COINS} 金币（第 ${PROG.wins} 次通关）`); }
   G.coinsGot += coins; PPWallet.add(coins, '9锅开涮'); saveProg(); saveRun();
   return news;
 }
 function showOver() {
   const news = settle(), nm = nearMiss();
   G.near = nm;
-  $('oTitle').textContent = G.skims ? '又满了！' : '锅满了！';
+  $('oTitle').textContent = G.won ? '🏆 通关！涮出泡澡9锅' : G.skims ? '又满了！' : '锅满了！';
   $('oNear').textContent = nm ? `两个${FOODS[nm.k].name}只差 ${Math.max(1, Math.round(nm.gap))} 毫米就合成了！` : '';
   $('oStats').innerHTML = `<div>得分<b>${G.score}</b></div><div>最高连击<b>${G.bestCombo}</b></div><div>最大菜<b style="font-size:15px;line-height:26px">${FOODS[G.maxLvl].name}</b></div>`;
   $('oNews').innerHTML = [`本局金币 +${G.coinsGot} · 全站钱包 ${PPWallet.coins()}`].concat(news).join('<br>') + `<br>菜谱 ${PROG.dex + 1}/12${PROG.dex < 11 ? `：下一道「${PROG.dex < 10 ? FOODS[PROG.dex + 1].name : '???'}」` : ' 全收集！'}`;
   const sb = $('skimBtn'), cost = skimCost(G.skims);
-  sb.style.display = G.mode === 'free' && !BOT ? '' : 'none';
+  sb.style.display = G.mode === 'free' && !BOT && !G.won ? '' : 'none';
   sb.disabled = PPWallet.coins() < cost;
   sb.innerHTML = `${cost ? `🪙${cost}` : '免费'} 撇掉浮沫接着涮<small>${PPWallet.coins() < cost ? `金币不够，还差 ${cost - PPWallet.coins()}` : '小菜清走，毛肚以上的大菜都留着'}</small>`;
   showOnly('over');
-  window.__result = { mode: G.mode, score: G.score, t: Math.round(G.t), drops: G.drops, maxLvl: G.maxLvl, bestCombo: G.bestCombo, coins: G.coinsGot };
+  window.__result = { won: !!G.won, mode: G.mode, score: G.score, t: Math.round(G.t), drops: G.drops, maxLvl: G.maxLvl, bestCombo: G.bestCombo, coins: G.coinsGot };
   if (BOT) console.log('RESULT', JSON.stringify(window.__result));
 }
 function shareText() {
@@ -676,6 +692,7 @@ function refreshTitle() {
   $('contBtn').style.display = run ? '' : 'none';
   if (run) $('contSub').textContent = `${run.score} 分 · 锅里还有 ${run.bodies.length} 个菜${run.dead ? ' · 锅满了，可以撇浮沫' : ''}`;
   $('freeBtn').textContent = run ? '新开一锅' : '自由开涮';
+  $('tWin').style.display = PROG.wins ? 'inline-block' : 'none'; $('tWin').textContent = `🏆 已通关 ${PROG.wins} 次`;
   $('tNote').textContent = `菜谱 ${PROG.dex + 1}/12 · 自由开涮最佳 ${PROG.best}${PROG.dex < 11 ? ` · 下一道新菜「${PROG.dex < 10 ? FOODS[PROG.dex + 1].name : '???'}」` : ''}`;
   if (CH) { const t = $('tChallenge'); t.style.display = ''; t.textContent = CH.to ? `${CH.by} 涮出了 ${CH.to} 分，同一锅菜，来超过 TA！` : '朋友发来的挑战锅：同一套菜比比谁分高'; $('dailyBtn').firstChild.textContent = '接受挑战'; $('dailySub').textContent = CH.seed === today() ? '就是今日同一锅，成绩也算今天的' : '和 TA 同一套菜，不计入今日成绩'; }
 }
@@ -736,8 +753,24 @@ function frame(now) {
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveRun(); if (document.hidden && state === 'play') { state = 'pause'; showOnly('pause'); } });
 addEventListener('pagehide', saveRun);
+// Some in-app browsers keep serving a stale copy of this page; ask the server for the current build and move to it.
+const BUILD_ID = '20261217213120';
+async function checkUpdate() {
+  if (BOT || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' });
+    const m = (await r.text()).match(/const BUILD_ID = '(\d+)'/);
+    if (!m || m[1] <= BUILD_ID) return;
+    const q = new URLSearchParams(location.search); q.set('v', m[1]);
+    const url = location.pathname + '?' + q;
+    if (state === 'title' && sessionStorage.getItem('hp_upd') !== m[1]) { sessionStorage.setItem('hp_upd', m[1]); location.replace(url); return; }
+    const bar = $('updBar'); bar.style.display = 'block'; bar.onclick = () => { saveRun(); location.replace(url); };
+  } catch (e) { }
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
 function ready() {
   if (ready.done) return; ready.done = true;
+  checkUpdate();
   $('dailyBtn').disabled = false; $('freeBtn').disabled = false;
   // Test wallet only: one-off coin top-up link for testers, e.g. hotpot-beta.html?gift=jg5000
   if (CHANNEL === 'beta' && Q.get('gift') === 'jg5000') {
