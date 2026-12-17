@@ -77,6 +77,7 @@ h2{font-weight:900;font-size:32px;color:#ffd84a;letter-spacing:.04em;text-shadow
   <div class="sub">往锅里下菜，一样的碰到就合成更大的</div>
   <div class="coins"><i>🪙</i><span id="tCoins">0</span></div>
   <div class="challenge" id="tChallenge" style="display:none"></div>
+  <div class="row"><button class="btn green" id="contBtn" style="display:none">继续上一锅<small id="contSub"></small></button></div>
   <div class="row"><button class="btn" id="dailyBtn" disabled>今日同一锅<small id="dailySub">加载中…</small></button></div>
   <div class="row"><button class="btn alt" id="freeBtn" disabled>自由开涮</button><button class="btn alt" id="dexBtn">📖 菜谱</button><button class="btn alt" id="shopBtn">🛒 商店</button></div>
   <div class="note" id="tNote"></div>
@@ -164,7 +165,7 @@ const FOODS = [
   { name: '金色大火锅', say: '传说中的金锅' },
   { name: '泡澡9锅', say: '我直接泡进去了！' },
 ];
-const R = [16, 21, 27, 34, 41, 50, 59, 69, 80, 92, 106, 118];
+const R = [16, 21, 27, 34, 41, 50, 59, 69, 75, 80, 86, 92];
 const COL = ['#fff3dc', '#f4f1ea', '#a8744a', '#ff9f80', '#f2b544', '#6d4a33', '#e35d5d', '#ff7a2a', '#d9463a', '#c6281e', '#ffc93a', '#ff5fa0'];
 const SPAWN_W = [30, 26, 20, 14, 10];
 const SCORE = k => k * (k + 1) / 2 * 10;
@@ -175,7 +176,7 @@ const SKINS = [
   { id: 'duck', name: '鸳鸯锅底', ds: '一半红一半白', cost: 500, soup: ['#ff6a2a', '#b81f10'], pot: ['#3a3a3a', '#111'], split: ['#fff1d6', '#d9b98a'] },
   { id: 'gold', name: '黄金锅', ds: '锅沿金光闪闪，土豪专用', cost: 800, soup: ['#ff7a2a', '#c62a12'], pot: ['#ffe27a', '#c08a10'] },
 ];
-const CHOP_COST = 60, SKIM_COST = 120;
+const CHOP_COST = 60, skimCost = n => n ? Math.min(300, 50 + 50 * n) : 0;
 const PROG = { best: store.get('best', 0), daily: store.get('daily', { d: '', best: 0, played: false }), dex: store.get('dex', 0), skins: store.get('skins', ['red']), skin: store.get('skin', 'red'), nick: store.get('nick', '') };
 const saveProg = () => { for (const k in PROG) store.set(k, PROG[k]); };
 const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
@@ -261,7 +262,7 @@ function newGame(mode) {
   G = {
     mode, seed, rand: rng(seed), bodies: [], t: 0, score: 0, drops: 0, held: null, next: 0, cool: 0, aimX: 200,
     combo: 0, comboT: 0, bestCombo: 0, fire: 0, fireT: 0, overT: 0, warnT: 0, shake: 0, pops: [], fx: [], nums: [],
-    face: 0, faceT: 0, say: null, sayCd: 0, maxLvl: 0, newDex: [], chopLeft: mode === 'free' ? 3 : 0, chopMode: false, skimmed: false,
+    face: 0, faceT: 0, say: null, sayCd: 0, maxLvl: 0, newDex: [], chopMode: false, skims: 0, saveT: 2, boilT: 0,
     floor: 0, dead: false, coinsGot: 0, settled: 0, nid: 1,
   };
   G.next = spawnLevel(); takeNext();
@@ -319,13 +320,23 @@ function walls(b, floorY) {
   }
 }
 function attract(dt) {
-  const B = G.bodies;
-  for (let i = 0; i < B.length; i++) for (let j = i + 1; j < B.length; j++) {
-    const a = B[i], b = B[j]; if (a.k !== b.k || a.k >= 11) continue;
-    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, reach = (a.r + b.r) * 2;
-    if (d > reach) continue;
-    const f = 110 * dt * dt * 60;
-    a.x += dx / d * f; a.y += dy / d * f; b.x -= dx / d * f; b.y -= dy / d * f;
+  const B = G.bodies, f = 72 * dt;
+  for (const a of B) {
+    if (a.k >= 11) continue;
+    let best = null, bd = 1e9;
+    for (const b of B) { if (b === a || b.k !== a.k) continue; const d = Math.hypot(b.x - a.x, b.y - a.y); if (d < bd) { bd = d; best = b; } }
+    if (!best) continue;
+    const dx = (best.x - a.x) / (bd || 1) * f, dy = Math.max(0, (best.y - a.y) / (bd || 1) * f);
+    a.x += dx; a.px += dx; a.y += dy; a.py += dy;
+  }
+}
+// Boiling kick: every food jumps up a little (small ones more), so jammed piles get loose.
+function boil(power) {
+  const g = GRAV * STEP * STEP;
+  for (const b of G.bodies) {
+    const room = Math.max(0, b.y - b.r - LINE_Y - 40);
+    const up = Math.min(Math.sqrt(2 * g * room), (2.6 + Math.random() * 2.6) * power * Math.min(1.5, .5 + 34 / b.tr));
+    b.py = b.y + up; b.px = b.x + (Math.random() - .5) * 3.4 * power;
   }
 }
 function merge(a, b) {
@@ -358,13 +369,13 @@ function update(dt) {
   if (G.say && (G.say.life -= dt) <= 0) G.say = null;
   if (G.fireT > 0 && (G.fireT -= dt) <= 0) G.fireT = 0;
   if (G.held == null && G.cool <= 0 && !G.dead) takeNext();
-  // 煮久了汤会变多：3 分钟后锅底慢慢抬高
-  if (G.t > 180) G.floor = Math.min(150, (G.t - 180) * 1.1);
+  if (G.mode === 'free' && (G.saveT -= dt) <= 0) { G.saveT = 2; saveRun(); }
+  if (G.fireT > 0 && (G.boilT -= dt) <= 0) { G.boilT = .55; boil(.6); }
   let acc = dt; while (acc > 1e-6) { const s = Math.min(STEP, acc); physics(s); acc -= s; }
   let worst = 0;
   for (const b of G.bodies) {
     b.age += dt; if (b.pop > 0) b.pop -= dt;
-    if (b.age > 1.2 && b.y - b.r < LINE_Y) { b.over += dt; worst = Math.max(worst, b.over); } else b.over = 0;
+    if (b.age > 1.2 && G.fireT <= 0 && b.y - b.r < LINE_Y) { b.over += dt; worst = Math.max(worst, b.over); } else b.over = 0;
   }
   G.overT = worst;
   if (worst > 0) { setFace(2, .3); if ((G.warnT -= dt) <= 0) { G.warnT = .45; sfx.warn(); } if (worst > .5) say('要溢出来了！'); }
@@ -377,19 +388,43 @@ function update(dt) {
 }
 function useFire() {
   if (state !== 'play' || G.fire < FIRE_NEED || G.fireT > 0) return;
-  G.fire = 0; G.fireT = 5; G.shake = .3; sfx.fire(); say('大火收汁！同样的菜自己凑一起', true); setFace(3, 5);
-  for (const b of G.bodies) { b.px -= (Math.random() - .5) * 3; b.py += Math.random() * 3; }
+  G.fire = 0; G.fireT = 5; G.boilT = .55; G.shake = .4; sfx.fire(); say('大火收汁！锅里翻滚起来，同样的菜自己凑一起', true); setFace(3, 5);
+  boil(1);
 }
 function gameOver() {
   if (G.dead) return;
   G.dead = true; state = 'over'; sfx.over(); setFace(4, 99); inGame(false);
+  saveRun();
   setTimeout(showOver, 600);
 }
 function continueSkim() {
-  if (state !== 'over' || !G || G.skimmed || G.mode !== 'free' || !PPWallet.spend(SKIM_COST, '9锅开涮:撇浮沫')) return;
-  G.skimmed = true; G.dead = false; G.bodies = G.bodies.filter(b => b.y - b.r > LINE_Y + 150); G.floor = Math.max(0, G.floor - 60);
-  for (const b of G.bodies) { b.over = 0; } G.overT = 0;
-  showOnly(null); inGame(true); state = 'play'; last = performance.now(); say('撇掉浮沫，接着涮！', true); setFace(1, 1.5); sfx.buy(); refreshCoins();
+  if (state !== 'over' || !G || G.mode !== 'free') return;
+  const cost = skimCost(G.skims);
+  if (cost && !PPWallet.spend(cost, '9锅开涮:撇浮沫')) return toast(`金币不够（要 ${cost}）`);
+  G.skims++; G.dead = false;
+  // Small foods near the rim go; dishes from 毛肚 (level 7) up stay unless they stick out of the pot.
+  G.bodies = G.bodies.filter(b => b.y - b.r > LINE_Y + 200 || (b.k >= 6 && b.y - b.r > LINE_Y + 10));
+  for (const b of G.bodies) { b.over = 0; b.age = Math.min(b.age, .4); } G.overT = 0;
+  showOnly(null); inGame(true); state = 'play'; last = performance.now(); say('撇掉浮沫，大菜都还在，接着涮！', true); setFace(1, 1.5); sfx.buy(); refreshCoins();
+  saveRun();
+}
+// ================= 存档：自由开涮的这一锅随时保存，下次可以接着涮 =================
+function saveRun() {
+  if (BOT || !G || G.mode !== 'free') return;
+  store.set('run', { v: 1, seed: G.seed, score: G.score, t: G.t, drops: G.drops, held: G.held, next: G.next, fire: G.fire, maxLvl: G.maxLvl,
+    bestCombo: G.bestCombo, skims: G.skims, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
+    bodies: G.bodies.filter(b => !b.dead).map(b => [b.k, Math.round(b.x), Math.round(b.y)]) });
+}
+function loadRun() { const r = store.get('run', null); return r && r.v === 1 && Array.isArray(r.bodies) ? r : null; }
+function clearRun() { store.set('run', null); }
+function resumeRun() {
+  const r = loadRun(); if (!r) return start('free');
+  audioInit(); newGame('free');
+  Object.assign(G, { seed: r.seed, rand: rng((r.seed + r.drops * 7919) | 0), score: r.score, t: r.t, drops: r.drops, held: r.held, next: r.next, fire: r.fire,
+    maxLvl: r.maxLvl, bestCombo: r.bestCombo, skims: r.skims, settled: r.settled, coinsGot: r.coinsGot });
+  G.bodies = r.bodies.map(([k, x, y]) => { const b = body(k, x, y, 0); b.age = 2; return b; });
+  if (r.dead) { G.dead = true; state = 'over'; showOver(); return; }
+  showOnly(null); state = 'play'; inGame(true); last = performance.now(); setFace(1, 1.2); say('接着上次那一锅涮！', true);
 }
 
 // ================= 结算 =================
@@ -417,18 +452,20 @@ function settle() {
     if (G.score > PROG.best) { if (PROG.best) news.push(`自由开涮新纪录！（原来 ${PROG.best}）`); PROG.best = G.score; }
   }
   if (CH && CH.to && G.seed === CH.seed && G.mode !== 'free') news.push(G.score > CH.to ? `赢了！比 ${CH.by} 多 ${G.score - CH.to} 分` : `还差 ${CH.to - G.score} 分就超过 ${CH.by}`);
-  G.coinsGot += coins; PPWallet.add(coins, '9锅开涮'); saveProg();
+  G.coinsGot += coins; PPWallet.add(coins, '9锅开涮'); saveProg(); saveRun();
   return news;
 }
 function showOver() {
   const news = settle(), nm = nearMiss();
   G.near = nm;
-  $('oTitle').textContent = G.skimmed ? '这次真满了！' : '锅满了！';
+  $('oTitle').textContent = G.skims ? '又满了！' : '锅满了！';
   $('oNear').textContent = nm ? `两个${FOODS[nm.k].name}只差 ${Math.max(1, Math.round(nm.gap))} 毫米就合成了！` : '';
   $('oStats').innerHTML = `<div>得分<b>${G.score}</b></div><div>最高连击<b>${G.bestCombo}</b></div><div>最大菜<b style="font-size:15px;line-height:26px">${FOODS[G.maxLvl].name}</b></div>`;
   $('oNews').innerHTML = [`本局金币 +${G.coinsGot} · 全站钱包 ${PPWallet.coins()}`].concat(news).join('<br>') + `<br>菜谱 ${PROG.dex + 1}/12${PROG.dex < 11 ? `：下一道「${PROG.dex < 10 ? FOODS[PROG.dex + 1].name : '???'}」` : ' 全收集！'}`;
-  const sb = $('skimBtn'); sb.style.display = G.mode === 'free' && !G.skimmed && PPWallet.coins() >= SKIM_COST && !BOT ? '' : 'none';
-  sb.textContent = `🪙${SKIM_COST} 撇掉浮沫接着涮`;
+  const sb = $('skimBtn'), cost = skimCost(G.skims);
+  sb.style.display = G.mode === 'free' && !BOT ? '' : 'none';
+  sb.disabled = PPWallet.coins() < cost;
+  sb.innerHTML = `${cost ? `🪙${cost}` : '免费'} 撇掉浮沫接着涮<small>${PPWallet.coins() < cost ? `金币不够，还差 ${cost - PPWallet.coins()}` : '小菜清走，毛肚以上的大菜都留着'}</small>`;
   showOnly('over');
   window.__result = { mode: G.mode, score: G.score, t: Math.round(G.t), drops: G.drops, maxLvl: G.maxLvl, bestCombo: G.bestCombo, coins: G.coinsGot };
   if (BOT) console.log('RESULT', JSON.stringify(window.__result));
@@ -564,7 +601,6 @@ $('fire').addEventListener('pointerdown', e => { e.stopPropagation(); audioInit(
 $('chop').addEventListener('pointerdown', e => {
   e.stopPropagation(); if (state !== 'play') return;
   if (G.chopMode) { G.chopMode = false; refreshChop(); return; }
-  if (G.chopLeft <= 0) return toast('这一锅的公筷用完了');
   if (PPWallet.coins() < CHOP_COST) return toast(`金币不够（要 ${CHOP_COST}）`);
   G.chopMode = true; refreshChop();
 });
@@ -572,9 +608,9 @@ function chopAt(x, y) {
   const b = G.bodies.find(b => Math.hypot(b.x - x, b.y - y) < b.r + 6);
   if (!b) { G.chopMode = false; refreshChop(); return; }
   if (!PPWallet.spend(CHOP_COST, '9锅开涮:公筷')) { G.chopMode = false; refreshChop(); return toast('金币不够'); }
-  b.dead = true; G.bodies = G.bodies.filter(o => !o.dead); G.chopLeft--; G.chopMode = false; refreshChop(); sfx.buy(); say(`夹走一个${FOODS[b.k].name}`, true);
+  b.dead = true; G.bodies = G.bodies.filter(o => !o.dead); G.chopMode = false; refreshChop(); sfx.buy(); say(`夹走一个${FOODS[b.k].name}`, true); saveRun();
 }
-function refreshChop() { const c = $('chop'); c.style.display = G && G.mode === 'free' && state === 'play' ? 'block' : 'none'; c.classList.toggle('on', !!(G && G.chopMode)); c.textContent = G && G.chopMode ? '取消' : `🥢 公筷 ${CHOP_COST}（剩 ${G ? G.chopLeft : 0}）`; }
+function refreshChop() { const c = $('chop'); c.style.display = G && G.mode === 'free' && state === 'play' ? 'block' : 'none'; c.classList.toggle('on', !!(G && G.chopMode)); c.textContent = G && G.chopMode ? '取消' : `🥢 公筷 ${CHOP_COST}`; }
 
 // ================= 机器人（测试用） =================
 let botT = 0;
@@ -608,20 +644,25 @@ function refreshTitle() {
   refreshCoins();
   const d = PROG.daily;
   $('dailySub').textContent = d.played ? `今日最佳 ${d.best} · 全站同一套菜` : '全站同一套菜 · 今日首局 +30 金币';
+  const run = loadRun();
+  $('contBtn').style.display = run ? '' : 'none';
+  if (run) $('contSub').textContent = `${run.score} 分 · 锅里还有 ${run.bodies.length} 个菜${run.dead ? ' · 锅满了，可以撇浮沫' : ''}`;
+  $('freeBtn').textContent = run ? '新开一锅' : '自由开涮';
   $('tNote').textContent = `菜谱 ${PROG.dex + 1}/12 · 自由开涮最佳 ${PROG.best}${PROG.dex < 11 ? ` · 下一道新菜「${PROG.dex < 10 ? FOODS[PROG.dex + 1].name : '???'}」` : ''}`;
   if (CH) { const t = $('tChallenge'); t.style.display = ''; t.textContent = CH.to ? `${CH.by} 涮出了 ${CH.to} 分，同一锅菜，来超过 TA！` : '朋友发来的挑战锅：同一套菜比比谁分高'; $('dailyBtn').firstChild.textContent = '接受挑战'; $('dailySub').textContent = CH.seed === today() ? '就是今日同一锅，成绩也算今天的' : '和 TA 同一套菜，不计入今日成绩'; }
 }
-function start(mode) { audioInit(); newGame(mode); showOnly(null); state = 'play'; inGame(true); last = performance.now(); setFace(0, 0); say(mode === 'free' ? '开涮！' : '同一锅菜，比比谁会下', true); }
+function start(mode) { audioInit(); if (mode === 'free') clearRun(); newGame(mode); showOnly(null); state = 'play'; inGame(true); last = performance.now(); setFace(0, 0); say(mode === 'free' ? '开涮！' : '同一锅菜，比比谁会下', true); }
 function toTitle() { state = 'title'; G = null; inGame(false); showOnly('title'); refreshTitle(); }
 $('dailyBtn').onclick = () => start(CH && CH.seed !== today() ? 'challenge' : 'daily');
 $('freeBtn').onclick = () => start('free');
+$('contBtn').onclick = resumeRun;
 $('againBtn').onclick = () => start(G ? G.mode : 'free');
 $('oHome').onclick = toTitle;
 $('shareBtn').onclick = copyShare;
 $('skimBtn').onclick = continueSkim;
 $('pauseBtn').onclick = () => { if (state === 'play') { state = 'pause'; showOnly('pause'); } };
 $('resumeBtn').onclick = () => { showOnly(null); state = 'play'; last = performance.now(); };
-$('quitBtn').onclick = toTitle;
+$('quitBtn').onclick = () => { saveRun(); toTitle(); };
 let shopFrom = 'title';
 $('shopBtn').onclick = () => { shopFrom = 'title'; openShop(); };
 $('oShop').onclick = () => { shopFrom = 'over'; openShop(); };
@@ -642,7 +683,7 @@ function renderShop() {
     box.appendChild(d);
   }
   const tip = document.createElement('div'); tip.className = 'note';
-  tip.innerHTML = `自由开涮里还能花金币：🥢 公筷夹走一个食材（${CHOP_COST}，每锅 3 次）· 锅满时撇掉浮沫接着涮（${SKIM_COST}，每锅 1 次）<br>「今日同一锅」和挑战锅不能用道具，比的是真本事`;
+  tip.innerHTML = `自由开涮里还能花金币：🥢 公筷夹走一个食材（${CHOP_COST}，不限次数）· 锅满时撇掉浮沫接着涮（第一次免费，之后 ${skimCost(1)}、${skimCost(2)}…最多 ${skimCost(9)}），大菜都留着<br>自由开涮会自动存档，下次能接着涮。「今日同一锅」和挑战锅不能用道具，比的是真本事`;
   box.appendChild(tip);
 }
 $('dexBtn').onclick = () => { audioInit(); state = 'dex'; showOnly('dex'); renderDex(); };
@@ -665,7 +706,8 @@ function frame(now) {
   draw(now);
   requestAnimationFrame(frame);
 }
-document.addEventListener('visibilitychange', () => { if (document.hidden && state === 'play') { state = 'pause'; showOnly('pause'); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) saveRun(); if (document.hidden && state === 'play') { state = 'pause'; showOnly('pause'); } });
+addEventListener('pagehide', saveRun);
 function ready() {
   if (ready.done) return; ready.done = true;
   $('dailyBtn').disabled = false; $('freeBtn').disabled = false; refreshTitle();
