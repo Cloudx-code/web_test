@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#1b2440">
+<meta name="theme-color" content="#0f1630">
 <title>平衡球 · 测试版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#f5ecd9;--dark:#141a2c;--gold:#ffc85a;font:16px/1.45 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
-html,body{margin:0;height:100%;overflow:hidden;background:#1b2440;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#0f1630;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 [hidden]{display:none!important}
 button{font:inherit;font-weight:800;color:var(--dark);border:0;border-radius:14px;background:linear-gradient(#ffe39a,#ffbf47);box-shadow:0 4px 0 #a86a1c,0 8px 18px #0006;min-height:48px;padding:8px 20px;cursor:pointer;touch-action:manipulation}
@@ -19,8 +19,8 @@ button.ghost{background:#f5ecd9;box-shadow:0 4px 0 #8f8573,0 8px 18px #0006}
 .card{background:#141a2ce6;border:1.5px solid #f5ecd955;border-radius:22px;padding:22px 18px;width:min(400px,100%);text-align:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .card h2{margin:0 0 8px;font-size:26px}
 .row{display:flex;gap:10px;margin-top:12px}.row button{flex:1}
-#load{background:#1b2440;z-index:20;font-weight:700;letter-spacing:2px}
-#title{background:linear-gradient(#141a2ccc,#141a2c22 45%,#141a2c99)}
+#load{background:radial-gradient(#2a3460,#0f1630);z-index:20;font-weight:700;letter-spacing:2px}
+#title{background:linear-gradient(#0f163099,#0f163000 40%,#0f163000 60%,#0f1630aa)}
 #title h1{font:900 clamp(44px,12vw,76px)/1 "Songti SC",STSong,serif;margin:0;letter-spacing:6px;text-shadow:0 4px 0 #0008,0 0 30px #ffc85a55;color:#ffe9b8}
 #title p{margin:10px 0 22px;opacity:.85;font-size:14px}
 #levels{display:flex;flex-direction:column;gap:10px;width:min(360px,100%)}
@@ -49,17 +49,17 @@ button.ghost{background:#f5ecd9;box-shadow:0 4px 0 #8f8573,0 8px 18px #0006}
 </head>
 <body>
 <canvas id="cv" aria-label="平衡球：用方向键或摇杆控制球滚到终点"></canvas>
-<div id="load" class="layer">平衡球 · 加载中…</div>
+<div id="load" class="layer"><div>平衡球</div><div id="loadTxt" style="font-size:13px;opacity:.7;margin-top:8px">加载中…</div></div>
 
 <div id="title" class="layer" hidden>
   <div id="topbar"><span class="pill">金币 <b id="coins">0</b></span><button id="mute" aria-label="声音开关"></button></div>
   <h1>平衡球</h1>
-  <p>操控木球、石球和纸球，穿过云海上的悬空轨道</p>
+  <p>致敬经典 Ballance：木球、石球、纸球，穿过黄昏云海上的悬空轨道</p>
   <div id="levels"></div>
 </div>
 
 <div id="hud" hidden>
-  <div class="bar"><span class="pill" id="lvName"></span><span class="pill" id="ballName" data-type="wood">木球</span><span class="pill">⏱ <b id="time">0:00</b></span><span class="pill">◆ <b id="gems">0</b></span><span class="pill">掉落 <b id="falls">0</b></span></div>
+  <div class="bar"><span class="pill" id="lvName"></span><span class="pill" id="ballName" data-type="wood">木球</span><span class="pill">⏱ <b id="time">0:00</b></span><span class="pill">◆ <b id="gems">0</b></span><span class="pill">命 <b id="lives" style="color:#ff9a8a;letter-spacing:2px">●●●</b></span></div>
   <button id="pauseBtn" aria-label="暂停">❚❚</button>
   <div id="joy" aria-label="摇杆"><div id="knob"></div></div>
   <div id="turns"><button id="turnL" aria-label="视角左转">⟲</button><button id="turnR" aria-label="视角右转">⟳</button></div>
@@ -68,6 +68,8 @@ button.ghost{background:#f5ecd9;box-shadow:0 4px 0 #8f8573,0 8px 18px #0006}
 <div id="toast" hidden></div>
 
 <div id="pause" class="layer" hidden><div class="card"><h2>暂停</h2><div class="row"><button id="resume">继续</button></div><div class="row"><button id="restart" class="ghost">重新开始</button><button id="quit" class="ghost">选关</button></div></div></div>
+<div id="over" class="layer" hidden><div class="card"><h2>球用完了</h2><div id="oInfo" style="font-size:14px;opacity:.85"></div>
+  <div class="row"><button id="oRetry">从头再来</button></div><div class="row"><button id="oHome" class="ghost">选关</button></div></div></div>
 <div id="result" class="layer" hidden><div class="card"><h2 id="rTitle"></h2><div id="rStars"></div><div id="rInfo"></div>
   <div class="row"><button id="rNext">下一关</button></div><div class="row"><button id="rRetry" class="ghost">再来一次</button><button id="rHome" class="ghost">选关</button></div></div></div>
 
@@ -76,6 +78,6 @@ window.PP_CHANNEL='beta';window.MUSIC_URL='/marble-assets/beta/music.ecbe0935.mp
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,120)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/marble-assets/beta/game.7b5e15d3.js"></script>
+<script type="module" src="/marble-assets/beta/game.a28efa1a.js"></script>
 </body>
 </html>
