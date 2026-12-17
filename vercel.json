@@ -18,20 +18,11 @@
   },
   "headers": [
     {
-      "source": "/(index|jiuguo-beta|hotpot|hotpot-beta|marble|marble-beta|neon|neon-beta)\\.html",
+      "source": "/(hotpot|marble|neon|jiuguo)-assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
-        }
-      ]
-    },
-    {
-      "source": "/",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-cache, no-store, must-revalidate"
+          "value": "public, max-age=31536000, immutable"
         }
       ]
     }
