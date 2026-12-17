@@ -36,7 +36,8 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 | `api/jg_save.go` | 9锅割草云存档接口（Upstash Redis，Redis key 前缀 `jg:`） | yunxiong。不要读写 `jg:` 前缀的数据 |
 | `public/hotpot.html` + `public/hotpot-assets/` | 小游戏「9锅开涮」**正式版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 「9锅开涮」**测试版**（下一版迭代，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
-| `public/marble-beta.html` + `public/marble-assets/beta/` | 小游戏「平衡球」**测试版**（Three.js + cannon-es 的 3D 滚球，程序和配乐文件名带内容哈希，存档 key `marble_beta_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
+| `public/marble.html` + `public/marble-assets/stable/` | 小游戏「平衡球」**正式版**（Three.js + cannon-es 的 3D 滚球，8 关，程序和配乐文件名带内容哈希，存档 key `marble_v1`；测试版已按规则删除，再迭代时重新发 `marble-beta.html` + `marble-assets/beta/`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
+| `vercel.json` 里的 `headers` | 给 yunxiong 的游戏页面和首页加 `Cache-Control: no-store`，防止微信等内置浏览器一直显示旧页面 | yunxiong。只列了 yunxiong 的页面，别人的页面不受影响 |
 | `public/pp-wallet.js` | **全站金币钱包**：所有小游戏共享一份金币 | yunxiong。**共享文件**，接入方法见 7.5；要改先和 yunxiong 商量 |
 | `public/lol.html` + `api/lol_query.go`、`public/image-demo.html`、`public/weibo-hot-analysis-report.html` | 已从首页撤下入口，但文件保留，原链接仍可访问 | 未经 yunxiong 同意不要删除 |
 | `public/version.json`、`public/avatar.png` | 早期的部署标记和图片 | 别动 |

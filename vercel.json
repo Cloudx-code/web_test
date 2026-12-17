@@ -15,5 +15,25 @@
     "api/jg_save.go": {
       "runtime": "@vercel/go@3.4.0"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/(index|jiuguo|jiuguo-beta|hotpot|hotpot-beta|marble|marble-beta)\\.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, no-store, must-revalidate"
+        }
+      ]
+    }
+  ]
 }
