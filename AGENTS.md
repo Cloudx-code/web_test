@@ -31,8 +31,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 |---|---|---|
 | `public/index.html` | 首页，三个板块：🎵 音乐、🎮 游戏 · 正式版、🧪 游戏 · 测试版（测试版卡片是虚线框） | **共享文件**，只在对应板块里增删自己的卡片（见 7.2） |
 | `public/music.html` | 音乐工具，依赖 `api/search`、`api/play`、`api/download` | yunxiong |
-| `public/jiuguo.html` | 小游戏「9锅割草」**正式版**（单文件构建产物） | yunxiong。**不要手改**，源码不在本仓库 |
-| `public/jiuguo-beta.html` + `public/jiuguo-assets/beta/` | 「9锅割草」**测试版**（轻量网页构建：页面 + 两个素材包 + 分曲音乐，文件名带内容哈希） | yunxiong。**不要手改**，有需求请告诉 yunxiong |
+| `public/jiuguo.html` + `public/jiuguo-assets/stable/` | 小游戏「9锅割草」**正式版**（轻量网页构建：页面 + 两个素材包 + 分曲音乐，文件名带内容哈希；第 2、3 关素材开局后才下载，配乐只预下载下一首） | yunxiong。**不要手改**，源码在 yunxiong 本地 `jiuguo-game`，`python3 tools/build.py web` 打包 |
 | `api/jg_save.go` | 9锅割草云存档接口（Upstash Redis，Redis key 前缀 `jg:`） | yunxiong。不要读写 `jg:` 前缀的数据 |
 | `public/hotpot.html` + `public/hotpot-assets/` | 小游戏「9锅开涮」**正式版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 「9锅开涮」**测试版**（下一版迭代，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
@@ -66,7 +65,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 - 图片先压缩（调色板 PNG / WebP），能合并就合并，不要发几十个零碎小请求。
 - **不要依赖外部 CDN**（Google Fonts、jsDelivr、unpkg 等在国内又慢又不稳定），字体用系统字体，第三方库下载下来自己托管。
 - 加载期间要有进度或占位提示，不能白屏；资源加载失败要有「点我重试」，不能卡死在「加载中」。
-- 上线前用 `curl -w "%{size_download} %{time_total}"` 和 Playwright 限速各测一次，把数字写进提交说明或告诉人类。可以参考 `jiuguo-beta`：页面 189 KB + 首屏素材包 455 KB（第 2、3 关的素材 402 KB 等开局后再后台加载），压缩后首屏传输约 425 KB，限速下约 4 秒可以开始。
+- 上线前用 `curl -w "%{size_download} %{time_total}"` 和 Playwright 限速各测一次，把数字写进提交说明或告诉人类。可以参考 `jiuguo`（9锅割草正式版）：页面 189 KB + 首屏素材包 455 KB（第 2、3 关的素材 402 KB 等开局后再后台加载），压缩后首屏传输约 425 KB，限速下约 4 秒可以开始。
 
 ### 5.2 运行时（尤其是小游戏）
 - 中端手机要稳 60 帧左右：用 `requestAnimationFrame`；同屏实体数量设上限（比如敌人 ≤ 400、粒子 ≤ 500）；碰撞检测用空间网格，不要每帧做全量两两比较。
@@ -174,7 +173,7 @@ curl -s "https://www.pp9yy.cn/?nc=$RANDOM" | grep -c "<slug>"
 curl -s -X POST -H 'Content-Type: application/json' -d '{...}' https://www.pp9yy.cn/api/<name>
 
 # 5) 回归：别人的页面没被你弄坏
-for p in "" music.html jiuguo.html jiuguo-beta.html; do curl -s -o /dev/null -w "$p %{http_code}\n" "https://www.pp9yy.cn/$p"; done
+for p in "" music.html jiuguo.html hotpot.html; do curl -s -o /dev/null -w "$p %{http_code}\n" "https://www.pp9yy.cn/$p"; done
 ```
 
 - 再用手机竖屏实测一遍，也可以用 Playwright 模拟 iPhone（WebKit 内核）和安卓（Chromium 内核），并用 CDP 限速模拟 4G 测加载时间。
