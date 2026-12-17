@@ -29,12 +29,12 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 
 | 页面 | 状态 | 负责人 / 注意 |
 |---|---|---|
-| `public/index.html` | 首页，两个板块：🎵 音乐、🎮 游戏 | **共享文件**，只在对应板块里增删自己的卡片（见 7.2） |
+| `public/index.html` | 首页，三个板块：🎵 音乐、🎮 游戏 · 正式版、🧪 游戏 · 测试版（测试版卡片是虚线框） | **共享文件**，只在对应板块里增删自己的卡片（见 7.2） |
 | `public/music.html` | 音乐工具，依赖 `api/search`、`api/play`、`api/download` | yunxiong |
 | `public/jiuguo.html` | 小游戏「9锅割草」**正式版**（单文件构建产物） | yunxiong。**不要手改**，源码不在本仓库 |
 | `public/jiuguo-beta.html` + `public/jiuguo-assets/beta/` | 「9锅割草」**测试版**（轻量网页构建：页面 + 两个素材包 + 分曲音乐，文件名带内容哈希） | yunxiong。**不要手改**，有需求请告诉 yunxiong |
 | `api/jg_save.go` | 9锅割草云存档接口（Upstash Redis，Redis key 前缀 `jg:`） | yunxiong。不要读写 `jg:` 前缀的数据 |
-| `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 小游戏「9锅开涮」**测试版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
+| `public/hotpot.html` + `public/hotpot-assets/` | 小游戏「9锅开涮」**正式版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希；测试版已按规则删除，再迭代时重新发 `hotpot-beta.html` + `hotpot-assets/beta/`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/marble-beta.html` + `public/marble-assets/beta/` | 小游戏「平衡球」**测试版**（Three.js + cannon-es 的 3D 滚球，程序和配乐文件名带内容哈希，存档 key `marble_beta_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/pp-wallet.js` | **全站金币钱包**：所有小游戏共享一份金币 | yunxiong。**共享文件**，接入方法见 7.5；要改先和 yunxiong 商量 |
 | `public/lol.html` + `api/lol_query.go`、`public/image-demo.html`、`public/weibo-hot-analysis-report.html` | 已从首页撤下入口，但文件保留，原链接仍可访问 | 未经 yunxiong 同意不要删除 |
@@ -97,7 +97,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 - 游戏要接入全站金币钱包（见 7.5）：玩家玩你的游戏能赚金币，也能花在别的游戏里赚来的金币。
 
 ### 7.2 在首页加入口卡片
-在 `public/index.html` 对应板块的 `<div class="grid">` 里追加一张卡片，沿用现有的 class：
+在 `public/index.html` 对应板块的 grid 里追加一张卡片，沿用现有的 class。测试版卡片放「🧪 游戏 · 测试版」板块（`<div class="grid beta">`），转正后把卡片移到「🎮 游戏 · 正式版」板块（`<div class="grid">`）：
 
 ```html
       <div class="card">
@@ -109,7 +109,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
       </div>
 ```
 
-- 游戏放「🎮 游戏」板块；既不是音乐也不是游戏的页面，先和 yunxiong 商量要不要新开板块。
+- 游戏按正式版 / 测试版分别放两个游戏板块；既不是音乐也不是游戏的页面，先和 yunxiong 商量要不要新开板块。
 - 不要改动别人的卡片和整体样式。
 
 ### 7.3 新增后端接口（Go）

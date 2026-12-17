@@ -120,12 +120,12 @@ function showErr(e) {
 }
 addEventListener('error', showErr);
 addEventListener('unhandledrejection', showErr);
-const ART_INLINE = null, ART_URL = '/hotpot-assets/beta/art.5b2137ac.json', MUSIC_INLINE = null, MUSIC_URL = '/hotpot-assets/beta/music.8df94fbe.mp3';
+const ART_INLINE = null, ART_URL = '/hotpot-assets/art.5b2137ac.json', MUSIC_INLINE = null, MUSIC_URL = '/hotpot-assets/music.8df94fbe.mp3';
 let ART = ART_INLINE;
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search), BOT = Q.has('bot'), SPEED = BOT ? +Q.get('speed') || 1 : 1;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, pick = a => a[Math.floor(Math.random() * a.length)];
-const CHANNEL = /-beta(\.html)?$/.test(location.pathname) ? 'beta' : 'beta', PREFIX = CHANNEL === 'beta' ? 'hpb_' : 'hp_';
+const CHANNEL = /-beta(\.html)?$/.test(location.pathname) ? 'beta' : 'stable', PREFIX = CHANNEL === 'beta' ? 'hpb_' : 'hp_';
 const store = { get(k, d) { try { const v = localStorage.getItem(PREFIX + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { if (BOT) return; try { localStorage.setItem(PREFIX + k, JSON.stringify(v)); } catch (e) { } } };
 
 // ================= 全站钱包（与 pp-wallet.js 同一格式） =================
