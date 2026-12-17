@@ -405,7 +405,7 @@ function continueSkim() {
   // Small foods near the rim go; dishes from 毛肚 (level 7) up stay unless they stick out of the pot.
   G.bodies = G.bodies.filter(b => b.y - b.r > LINE_Y + 200 || (b.k >= 6 && b.y - b.r > LINE_Y + 10));
   for (const b of G.bodies) { b.over = 0; b.age = Math.min(b.age, .4); } G.overT = 0;
-  showOnly(null); inGame(true); state = 'play'; last = performance.now(); say('撇掉浮沫，大菜都还在，接着涮！', true); setFace(1, 1.5); sfx.buy(); refreshCoins();
+  showOnly(null); state = 'play'; inGame(true); last = performance.now(); say('撇掉浮沫，大菜都还在，接着涮！', true); setFace(1, 1.5); sfx.buy(); refreshCoins();
   saveRun();
 }
 // ================= 存档：自由开涮的这一锅随时保存，下次可以接着涮 =================
@@ -610,7 +610,7 @@ function chopAt(x, y) {
   if (!PPWallet.spend(CHOP_COST, '9锅开涮:公筷')) { G.chopMode = false; refreshChop(); return toast('金币不够'); }
   b.dead = true; G.bodies = G.bodies.filter(o => !o.dead); G.chopMode = false; refreshChop(); sfx.buy(); say(`夹走一个${FOODS[b.k].name}`, true); saveRun();
 }
-function refreshChop() { const c = $('chop'); c.style.display = G && G.mode === 'free' && state === 'play' ? 'block' : 'none'; c.classList.toggle('on', !!(G && G.chopMode)); c.textContent = G && G.chopMode ? '取消' : `🥢 公筷 ${CHOP_COST}`; }
+function refreshChop() { const c = $('chop'); c.style.display = G && G.mode === 'free' && state === 'play' ? 'block' : 'none'; c.classList.toggle('on', !!(G && G.chopMode)); c.textContent = G && G.chopMode ? '取消' : `🥢 公筷 🪙${CHOP_COST}/次`; }
 
 // ================= 机器人（测试用） =================
 let botT = 0;
