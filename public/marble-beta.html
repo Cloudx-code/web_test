@@ -23,7 +23,8 @@ button.ghost{background:#f5ecd9;box-shadow:0 4px 0 #8f8573,0 8px 18px #0006}
 #title{background:linear-gradient(#0f163099,#0f163000 40%,#0f163000 60%,#0f1630aa)}
 #title h1{font:900 clamp(44px,12vw,76px)/1 "Songti SC",STSong,serif;margin:0;letter-spacing:6px;text-shadow:0 4px 0 #0008,0 0 30px #ffc85a55;color:#ffe9b8}
 #title p{margin:10px 0 22px;opacity:.85;font-size:14px}
-#levels{display:flex;flex-direction:column;gap:10px;width:min(360px,100%)}
+#levels{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(560px,100%)}
+@media (max-width:520px){#levels{grid-template-columns:1fr 1fr;gap:6px}.lv{grid-template-columns:30px 1fr;padding:6px 10px;min-height:52px}.lv em{grid-column:1/3;font-size:11px}.lv b{font-size:20px}}
 .lv{display:grid;grid-template-columns:44px 1fr auto;align-items:center;text-align:left;gap:10px;background:#f5ecd9;box-shadow:0 4px 0 #8f8573,0 8px 18px #0006}
 .lv b{font-size:24px;text-align:center}.lv em{font-style:normal;font-size:13px;color:#8a6a2a}
 #topbar{position:fixed;top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;display:flex;align-items:center;gap:10px;z-index:6}
@@ -59,7 +60,7 @@ button.ghost{background:#f5ecd9;box-shadow:0 4px 0 #8f8573,0 8px 18px #0006}
 </div>
 
 <div id="hud" hidden>
-  <div class="bar"><span class="pill" id="lvName"></span><span class="pill" id="ballName" data-type="wood">木球</span><span class="pill">⏱ <b id="time">0:00</b></span><span class="pill">◆ <b id="gems">0</b></span><span class="pill">命 <b id="lives" style="color:#ff9a8a;letter-spacing:2px">●●●</b></span></div>
+  <div class="bar"><span class="pill" id="lvName"></span><span class="pill" id="ballName" data-type="wood">木球</span><span class="pill">⏱ <b id="time">0:00</b></span><span class="pill">分 <b id="score" style="color:#ffd36b">1000</b></span><span class="pill">命 <b id="lives" style="color:#ff9a8a;letter-spacing:2px">●●●</b></span></div>
   <button id="pauseBtn" aria-label="暂停">❚❚</button>
   <div id="joy" aria-label="摇杆"><div id="knob"></div></div>
   <div id="turns"><button id="turnL" aria-label="视角左转">⟲</button><button id="turnR" aria-label="视角右转">⟳</button></div>
@@ -78,6 +79,6 @@ window.PP_CHANNEL='beta';window.MUSIC_URL='/marble-assets/beta/music.ecbe0935.mp
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,120)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/marble-assets/beta/game.a28efa1a.js"></script>
+<script type="module" src="/marble-assets/beta/game.bdd2ad52.js"></script>
 </body>
 </html>
