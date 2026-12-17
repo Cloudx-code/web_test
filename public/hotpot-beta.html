@@ -385,7 +385,7 @@ function jackpot(a, b) {
   a.dead = b.dead = true; G.score += 5000; G.shake = .6; say('两个9锅一起泡澡！+5000', true); setFace(1, 2);
   G.nums.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 60, v: 5000, life: 1.8, big: true });
 }
-const FIRE_NEED = 80;
+const FIRE_NEED = 80, OVERFLOW_T = 8;
 
 // ================= 更新 =================
 function update(dt) {
@@ -405,7 +405,7 @@ function update(dt) {
   }
   G.overT = worst;
   if (worst > 0) { setFace(2, .3); if ((G.warnT -= dt) <= 0) { G.warnT = .45; sfx.warn(); } if (worst > .5) say('要溢出来了！'); }
-  if (worst >= 2.2) gameOver();
+  if (worst >= OVERFLOW_T) gameOver();
   for (const p of G.pops) p.t += dt; G.pops = G.pops.filter(p => p.t < .35);
   for (const f of G.fx) { f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 420 * dt; f.life -= dt; } G.fx = G.fx.filter(f => f.life > 0);
   for (const n of G.nums) { n.y -= 50 * dt; n.life -= dt; } G.nums = G.nums.filter(n => n.life > 0);
@@ -571,7 +571,7 @@ function drawPot(now) {
   const warn = G.overT > 0;
   ctx.strokeStyle = warn ? `rgba(255,60,60,${.6 + Math.sin(now / 60) * .4})` : 'rgba(255,255,255,.35)'; ctx.lineWidth = warn ? 4 : 2; ctx.setLineDash([10, 8]);
   ctx.beginPath(); ctx.moveTo(L + 4, LINE_Y); ctx.lineTo(RR - 4, LINE_Y); ctx.stroke(); ctx.setLineDash([]);
-  if (warn) txt(`溢锅倒计时 ${Math.max(0, 2.2 - G.overT).toFixed(1)}`, 200, LINE_Y + 18, 15, '#ff6b6b', 4);
+  if (warn) txt(`溢锅倒计时 ${Math.max(0, OVERFLOW_T - G.overT).toFixed(1)}`, 200, LINE_Y + 18, 15, '#ff6b6b', 4);
   // 火
   for (let i = 0; i < 7; i++) { const x = L + 20 + i * ((RR - L - 40) / 6), h = 16 + Math.sin(now / 90 + i * 1.7) * 6 + (G.fireT > 0 ? 18 : 0); ctx.fillStyle = i % 2 ? '#ffb02a' : '#ff5a2a'; ctx.beginPath(); ctx.moveTo(x - 9, B + 30); ctx.quadraticCurveTo(x, B + 30 - h * 2, x + 9, B + 30); ctx.fill(); }
 }
