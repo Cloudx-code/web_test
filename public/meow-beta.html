@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#fbefe2">
+<title>三喵弹弹乐 · 测试版</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--ink:#6a3a2a;--pink:#ff8fab;--cream:#fff8ef;font:16px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+html,body{margin:0;height:100%;overflow:hidden;background:#fbefe2;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+#cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:900;color:var(--ink);border:3px solid #fff;border-radius:18px;background:linear-gradient(#ffd1dc,#ff9fb8);box-shadow:0 4px 0 #e5809c,0 8px 16px #c8806a33;min-height:48px;padding:8px 22px;cursor:pointer;touch-action:manipulation}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #e5809c}
+button:disabled{filter:grayscale(.8);opacity:.6}
+button.ghost{background:#fff8ef;box-shadow:0 4px 0 #e2c8b4}
+.layer{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;z-index:10;text-align:center}
+#load{background:#fbefe2;font-weight:900;font-size:18px;z-index:30}
+#title{background:linear-gradient(#fff8efcc,#fbefe2ee)}
+#logo{font:900 clamp(40px,11vw,68px)/1.05 "PingFang SC",sans-serif;color:#fff;letter-spacing:4px;-webkit-text-stroke:3px #e56a8f;text-shadow:0 5px 0 #e56a8f,0 10px 18px #e56a8f55;transform:rotate(-3deg)}
+#logo small{display:block;font-size:.34em;letter-spacing:2px;-webkit-text-stroke:0;color:#c0607e;text-shadow:none;margin-top:8px}
+#catList{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:560px}
+.cat{width:156px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 8px 10px;background:#fff8ef;box-shadow:0 4px 0 #e2c8b4;border-radius:20px}
+.cat.on{background:linear-gradient(#fff0f4,#ffd6e1);box-shadow:0 4px 0 #e5809c;border-color:#ff8fab}
+.cat img{height:86px}.cat b{font-size:18px}.cat small{font-size:12px;opacity:.7;font-weight:700}.cat em{font-style:normal;font-size:12px;font-weight:700;line-height:1.4;color:#a0563e}
+.btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+#bestLine,#ver{font-size:12px;font-weight:700;opacity:.65}
+#hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 60px 0;z-index:5;pointer-events:none;flex-wrap:wrap}
+.pill{background:#fff8efe6;border:2.5px solid #fff;border-radius:999px;padding:3px 12px;font-weight:900;font-size:14px;box-shadow:0 3px 0 #e2c8b4}
+.pill b{color:#e5607e}
+.tb{position:fixed;top:calc(8px + env(safe-area-inset-top));min-height:40px;width:44px;padding:0;font-size:18px;background:#fff8ef;box-shadow:0 3px 0 #e2c8b4;z-index:6}
+#pauseBtn{left:10px}#muteBtn{right:10px}
+#flyBtns{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:6;pointer-events:none}
+#flyBtns button{pointer-events:auto;min-height:42px;padding:4px 16px;font-size:15px}
+.card-wrap{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:600px}
+.card{width:168px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 10px;background:#fff8ef;box-shadow:0 5px 0 #e2c8b4;border-radius:20px}
+.card img{height:64px}.card b{font-size:18px}.card span{font-size:13px;font-weight:700;opacity:.8}
+@media (max-width:560px){.card-wrap{flex-wrap:nowrap;gap:6px}.card{width:auto;flex:1;padding:10px 4px}.card img{height:48px}.card b{font-size:15px}.card span{font-size:11px}}
+.panel{background:#fff8eff2;border:3px solid #fff;border-radius:24px;padding:20px 22px;box-shadow:0 8px 0 #e2c8b4,0 16px 30px #c8806a44;max-width:min(440px,92vw)}
+.panel h2{margin:0 0 8px;font-size:24px}
+#oInfo{font-size:15px;line-height:1.8}#oInfo b{color:#e5607e;font-size:22px}
+#oCoins{font-size:13px;opacity:.75;margin:6px 0 4px}
+#updBar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;background:#ffe39a;border-radius:999px;padding:7px 16px;font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
+#tip{font-size:13px;font-weight:700;opacity:.75;max-width:420px}
+</style>
+</head>
+<body>
+<canvas id="cv" aria-label="三喵弹弹乐：拖动瞄准，松手发射毛线球"></canvas>
+<div id="load" class="layer"><div>三喵弹弹乐</div><div id="loadTxt" style="font-size:13px;opacity:.7">加载中…</div></div>
+
+<div id="title" class="layer" hidden>
+  <div id="logo">三喵弹弹乐<small>花花 · 11 · 佐伊</small></div>
+  <div id="tip">手指一拖瞄准，松手发射一串毛线球。箱子上的数字打到 0 就碎；别让箱子堆到猫猫脚边！</div>
+  <div id="catList"></div>
+  <div class="btns"><button id="contBtn" hidden>继续上一局</button><button id="startBtn">开始</button></div>
+  <div id="bestLine"></div>
+  <div id="ver"></div>
+</div>
+
+<div id="hud" hidden><span class="pill">第 <b id="round">1</b> 回合</span><span class="pill">最高 <b id="best">0</b></span><span class="pill">🐟 <b id="fish">0</b></span></div>
+<button id="pauseBtn" class="tb">❚❚</button><button id="muteBtn" class="tb">🎵</button>
+<div id="flyBtns"><button id="fastBtn" hidden>⏩ 快进</button><button id="recallBtn" class="ghost" hidden>⤵ 全部收回</button></div>
+
+<div id="pick" class="layer" hidden><div class="panel" style="max-width:min(600px,96vw)"><h2 id="pickTitle"></h2><div id="cards" class="card-wrap"></div></div></div>
+<div id="over" class="layer" hidden><div class="panel"><h2 id="oTitle"></h2><div id="oInfo"></div><div id="oCoins"></div>
+  <div class="btns" style="margin-top:10px"><button id="skimBtn"></button></div>
+  <div class="btns" style="margin-top:10px"><button id="againBtn">再来一局</button><button id="homeBtn" class="ghost">换只猫</button></div></div></div>
+<div id="pause" class="layer" hidden><div class="panel"><h2>休息一下</h2><div class="btns"><button id="resumeBtn">继续</button><button id="quitBtn" class="ghost">回到首页</button></div></div></div>
+<div id="updBar" hidden>发现新版本，点我更新</div>
+
+<script>
+window.PP_CHANNEL='beta';window.ART_URL='/meow-assets/beta/art.d0964b0f.json';window.ROOM_URL='/meow-assets/beta/room.ac620c0e.webp';window.MUSIC_URL='/meow-assets/beta/music.6510a1d6.mp3';window.BUILD_ID='20261218031410'
+window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
+</script>
+<script src="/pp-wallet.js"></script>
+<script type="module" src="/meow-assets/beta/game.a25e48bb.js"></script>
+</body>
+</html>
