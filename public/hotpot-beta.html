@@ -263,22 +263,43 @@ function newGame(mode) {
     mode, seed, rand: rng(seed), bodies: [], t: 0, score: 0, drops: 0, held: null, next: 0, cool: 0, aimX: 200,
     combo: 0, comboT: 0, bestCombo: 0, fire: 0, fireT: 0, overT: 0, warnT: 0, shake: 0, pops: [], fx: [], nums: [],
     face: 0, faceT: 0, say: null, sayCd: 0, maxLvl: 0, newDex: [], chopMode: false, chopFree: mode === 'free' ? CHOP_FREE : 0, skims: 0, saveT: 2, boilT: 0,
-    floor: 0, dead: false, coinsGot: 0, settled: 0, nid: 1,
+    floor: 0, dead: false, coinsGot: 0, settled: 0, nid: 1, sz: 1, lo: 0,
   };
   G.next = spawnLevel(); takeNext();
 }
-// Free mode: once a pot holds 鸳鸯锅 the quail eggs stop coming, after 金色大火锅 the fish balls too.
+// Free mode: each bigger pot made drops the smallest food left: 鸳鸯锅 → no quail eggs, 九宫格 → no fish balls, 金色大火锅 → no mushrooms.
 function spawnLevel() {
-  const lo = G.mode === 'free' ? (G.maxLvl >= 10 ? 2 : G.maxLvl >= 8 ? 1 : 0) : 0, W = SPAWN_W.slice(lo);
+  const lo = spawnLo(), W = SPAWN_W.slice(lo);
   let s = G.rand() * W.reduce((a, b) => a + b, 0), i = 0; while ((s -= W[i]) > 0 && i < W.length - 1) i++; return lo + i;
+}
+const spawnLo = () => G.mode === 'free' ? Math.max(0, Math.min(3, G.maxLvl - 7)) : 0;
+// Free mode, once 金色大火锅 is made: every food shrinks a little, which is the pot getting bigger.
+const BIG_POT = .88, RS = k => R[k] * G.sz;
+function growPot(dt) {
+  const lo = spawnLo();
+  if (lo > G.lo) { G.lo = lo; meltBelow(lo); }
+  const target = G.maxLvl >= 10 ? BIG_POT : 1;
+  if (G.sz > target) {
+    if (G.sz === 1) { say('锅变大了！再往上涮出泡澡9锅', true); setFace(1, 1.6); G.shake = .3; sfx.dex(); }
+    G.sz = Math.max(target, G.sz - dt * .12);
+    for (const b of G.bodies) { b.tr = RS(b.k); if (b.r > b.tr) b.r = b.tr; }
+  }
+}
+// A food that no longer comes can never find a partner, so the ones left in the pot cook away.
+function meltBelow(lo) {
+  let n = 0;
+  for (const b of G.bodies) if (b.k < lo) { b.dead = true; n++; G.pops.push({ x: b.x, y: b.y, r: b.tr, t: 0, col: COL[b.k] }); }
+  if (n) { G.bodies = G.bodies.filter(b => !b.dead); say(`${FOODS[lo - 1].name}不再下锅，剩下的煮化了`, true); }
+  if (G.held != null && G.held < lo) G.held = spawnLevel();
+  if (G.next < lo) G.next = spawnLevel();
 }
 function takeNext() { G.held = G.next; G.next = spawnLevel(); G.cool = 0; }
 function drop() {
   if (G.held == null || G.cool > 0 || G.dead || G.chopMode) return;
-  const k = G.held, r = R[k], x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
+  const k = G.held, r = RS(k), x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
   G.bodies.push(body(k, x, DROP_Y + 6, 0)); G.held = null; G.cool = .45; G.drops++; sfx.drop();
 }
-function body(k, x, y, grow) { return { id: G.nid++, k, x, y, px: x, py: y, r: grow ? R[k] * .6 : R[k], tr: R[k], age: 0, over: 0, pop: grow ? .18 : 0, dead: false }; }
+function body(k, x, y, grow) { return { id: G.nid++, k, x, y, px: x, py: y, r: grow ? RS(k) * .6 : RS(k), tr: RS(k), age: 0, over: 0, pop: grow ? .18 : 0, dead: false }; }
 function say(txt, force) { if (!force && G.sayCd > 0) return; G.say = { txt, life: 1.8 }; G.sayCd = 3; }
 function setFace(f, t) { G.face = f; G.faceT = t; }
 
@@ -373,6 +394,7 @@ function update(dt) {
   if (G.say && (G.say.life -= dt) <= 0) G.say = null;
   if (G.fireT > 0 && (G.fireT -= dt) <= 0) G.fireT = 0;
   if (G.held == null && G.cool <= 0 && !G.dead) takeNext();
+  if (G.mode === 'free') growPot(dt);
   if (G.mode === 'free' && (G.saveT -= dt) <= 0) { G.saveT = 2; saveRun(); }
   if (G.fireT > 0 && (G.boilT -= dt) <= 0) { G.boilT = .55; boil(.6); }
   let acc = dt; while (acc > 1e-6) { const s = Math.min(STEP, acc); physics(s); acc -= s; }
@@ -416,7 +438,7 @@ function continueSkim() {
 function saveRun() {
   if (BOT || !G || G.mode !== 'free') return;
   store.set('run', { v: 1, seed: G.seed, score: G.score, t: G.t, drops: G.drops, held: G.held, next: G.next, fire: G.fire, maxLvl: G.maxLvl,
-    bestCombo: G.bestCombo, skims: G.skims, chopFree: G.chopFree, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
+    bestCombo: G.bestCombo, skims: G.skims, chopFree: G.chopFree, sz: G.sz, lo: G.lo, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
     bodies: G.bodies.filter(b => !b.dead).map(b => [b.k, Math.round(b.x), Math.round(b.y)]) });
 }
 function loadRun() { const r = store.get('run', null); return r && r.v === 1 && Array.isArray(r.bodies) ? r : null; }
@@ -425,7 +447,7 @@ function resumeRun() {
   const r = loadRun(); if (!r) return start('free');
   audioInit(); newGame('free');
   Object.assign(G, { seed: r.seed, rand: rng((r.seed + r.drops * 7919) | 0), score: r.score, t: r.t, drops: r.drops, held: r.held, next: r.next, fire: r.fire,
-    maxLvl: r.maxLvl, bestCombo: r.bestCombo, skims: r.skims, chopFree: r.chopFree ?? CHOP_FREE, settled: r.settled, coinsGot: r.coinsGot });
+    maxLvl: r.maxLvl, bestCombo: r.bestCombo, skims: r.skims, chopFree: r.chopFree ?? CHOP_FREE, sz: r.sz ?? 1, lo: r.lo ?? 0, settled: r.settled, coinsGot: r.coinsGot });
   G.bodies = r.bodies.map(([k, x, y]) => { const b = body(k, x, y, 0); b.age = 2; return b; });
   if (r.dead) { G.dead = true; state = 'over'; showOver(); return; }
   showOnly(null); state = 'play'; inGame(true); last = performance.now(); setFace(1, 1.2); say('接着上次那一锅涮！', true);
@@ -558,7 +580,7 @@ function drawDropper(now) {
   const k = G.held;
   if (G.chopMode) { txt('点一个食材把它夹走', 200, DROP_Y, 17, '#ffe066', 4); return; }
   if (k == null) return;
-  const r = R[k], x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
+  const r = RS(k), x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
   if (G.drops < 2) txt('按住左右拖，松手下菜', 200, LINE_Y + 44, 16, '#ffe9c7', 4);
   ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(x, DROP_Y + r); ctx.lineTo(x, POT.B - G.floor); ctx.stroke(); ctx.setLineDash([]);
   drawFood(k, x, DROP_Y, r, Math.sin(now / 300) * .08);
@@ -622,7 +644,7 @@ let botT = 0;
 function botThink(dt) {
   if ((botT -= dt) > 0 || G.held == null || G.cool > 0) return;
   botT = 1;
-  const k = G.held, r = R[k];
+  const k = G.held, r = RS(k);
   let bestX = 200, bestS = -1e9;
   for (let i = 0; i <= 16; i++) {
     const x = POT.L + r + 2 + (POT.R - POT.L - 2 * r - 4) * i / 16;
