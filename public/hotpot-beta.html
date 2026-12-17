@@ -98,7 +98,7 @@ h2{font-weight:900;font-size:32px;color:#ffd84a;letter-spacing:.04em;text-shadow
 </div>
 <div id="shop" class="ov shade">
   <h2>商店</h2>
-  <div class="note" style="margin:2px 0 8px">金币全站通用。越贵的锅越大，能多装菜</div>
+  <div class="note" style="margin:2px 0 8px">金币全站通用。锅底只改样子，不影响分数</div>
   <div class="coins"><i>🪙</i><span id="sCoins">0</span></div>
   <div class="shop" id="shopList"></div>
   <div class="row" style="margin-top:10px"><button class="btn alt" id="shopBack">返回</button></div>
@@ -170,13 +170,13 @@ const COL = ['#fff3dc', '#f4f1ea', '#a8744a', '#ff9f80', '#f2b544', '#6d4a33', '
 const SPAWN_W = [30, 26, 20, 14, 10];
 const SCORE = k => k * (k + 1) / 2 * 10;
 const SKINS = [
-  { id: 'red', name: '牛油红锅', ds: '经典重庆红油', cost: 0, size: 1, soup: ['#ff6a2a', '#b81f10'], pot: ['#e7a35a', '#9a5a26'] },
-  { id: 'mush', name: '清汤菌菇', ds: '奶白鲜汤，不辣也好吃', cost: 300, size: .95, soup: ['#fff1d6', '#d9b98a'], pot: ['#dcdcdc', '#8a8a8a'] },
-  { id: 'tomato', name: '番茄锅', ds: '酸甜番茄浓汤', cost: 300, size: .95, soup: ['#ff9a5a', '#e0402a'], pot: ['#f2f2f2', '#b0b0b0'] },
-  { id: 'duck', name: '鸳鸯锅底', ds: '一半红一半白', cost: 500, size: .9, soup: ['#ff6a2a', '#b81f10'], pot: ['#3a3a3a', '#111'], split: ['#fff1d6', '#d9b98a'] },
-  { id: 'gold', name: '黄金锅', ds: '锅沿金光闪闪，土豪专用', cost: 800, size: .85, soup: ['#ff7a2a', '#c62a12'], pot: ['#ffe27a', '#c08a10'] },
+  { id: 'red', name: '牛油红锅', ds: '经典重庆红油', cost: 0, soup: ['#ff6a2a', '#b81f10'], pot: ['#e7a35a', '#9a5a26'] },
+  { id: 'mush', name: '清汤菌菇', ds: '奶白鲜汤，不辣也好吃', cost: 100, soup: ['#fff1d6', '#d9b98a'], pot: ['#dcdcdc', '#8a8a8a'] },
+  { id: 'tomato', name: '番茄锅', ds: '酸甜番茄浓汤', cost: 100, soup: ['#ff9a5a', '#e0402a'], pot: ['#f2f2f2', '#b0b0b0'] },
+  { id: 'duck', name: '鸳鸯锅底', ds: '一半红一半白', cost: 150, soup: ['#ff6a2a', '#b81f10'], pot: ['#3a3a3a', '#111'], split: ['#fff1d6', '#d9b98a'] },
+  { id: 'gold', name: '黄金锅', ds: '锅沿金光闪闪，土豪专用', cost: 200, soup: ['#ff7a2a', '#c62a12'], pot: ['#ffe27a', '#c08a10'] },
 ];
-const CHOP_COST = 10, CHOP_FREE = 50, skimCost = n => n ? Math.min(300, 50 + 50 * n) : 0;
+const CHOP_COST = 10, CHOP_FREE = 50, skimCost = n => n ? Math.min(80, 20 + 10 * n) : 0;
 const PROG = { best: store.get('best', 0), daily: store.get('daily', { d: '', best: 0, played: false }), dex: store.get('dex', 0), skins: store.get('skins', ['red']), skin: store.get('skin', 'red'), nick: store.get('nick', '') };
 const saveProg = () => { for (const k in PROG) store.set(k, PROG[k]); };
 const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
@@ -263,7 +263,7 @@ function newGame(mode) {
     mode, seed, rand: rng(seed), bodies: [], t: 0, score: 0, drops: 0, held: null, next: 0, cool: 0, aimX: 200,
     combo: 0, comboT: 0, bestCombo: 0, fire: 0, fireT: 0, overT: 0, warnT: 0, shake: 0, pops: [], fx: [], nums: [],
     face: 0, faceT: 0, say: null, sayCd: 0, maxLvl: 0, newDex: [], chopMode: false, chopFree: mode === 'free' ? CHOP_FREE : 0, skims: 0, saveT: 2, boilT: 0,
-    floor: 0, dead: false, coinsGot: 0, settled: 0, nid: 1, sz: mode === 'free' ? skin().size : 1,
+    floor: 0, dead: false, coinsGot: 0, settled: 0, nid: 1,
   };
   G.next = spawnLevel(); takeNext();
 }
@@ -272,14 +272,13 @@ function spawnLevel() {
   const lo = G.mode === 'free' ? (G.maxLvl >= 10 ? 2 : G.maxLvl >= 8 ? 1 : 0) : 0, W = SPAWN_W.slice(lo);
   let s = G.rand() * W.reduce((a, b) => a + b, 0), i = 0; while ((s -= W[i]) > 0 && i < W.length - 1) i++; return lo + i;
 }
-const RS = k => R[k] * G.sz;
 function takeNext() { G.held = G.next; G.next = spawnLevel(); G.cool = 0; }
 function drop() {
   if (G.held == null || G.cool > 0 || G.dead || G.chopMode) return;
-  const k = G.held, r = RS(k), x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
+  const k = G.held, r = R[k], x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
   G.bodies.push(body(k, x, DROP_Y + 6, 0)); G.held = null; G.cool = .45; G.drops++; sfx.drop();
 }
-function body(k, x, y, grow) { return { id: G.nid++, k, x, y, px: x, py: y, r: grow ? RS(k) * .6 : RS(k), tr: RS(k), age: 0, over: 0, pop: grow ? .18 : 0, dead: false }; }
+function body(k, x, y, grow) { return { id: G.nid++, k, x, y, px: x, py: y, r: grow ? R[k] * .6 : R[k], tr: R[k], age: 0, over: 0, pop: grow ? .18 : 0, dead: false }; }
 function say(txt, force) { if (!force && G.sayCd > 0) return; G.say = { txt, life: 1.8 }; G.sayCd = 3; }
 function setFace(f, t) { G.face = f; G.faceT = t; }
 
@@ -417,7 +416,7 @@ function continueSkim() {
 function saveRun() {
   if (BOT || !G || G.mode !== 'free') return;
   store.set('run', { v: 1, seed: G.seed, score: G.score, t: G.t, drops: G.drops, held: G.held, next: G.next, fire: G.fire, maxLvl: G.maxLvl,
-    bestCombo: G.bestCombo, skims: G.skims, chopFree: G.chopFree, sz: G.sz, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
+    bestCombo: G.bestCombo, skims: G.skims, chopFree: G.chopFree, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
     bodies: G.bodies.filter(b => !b.dead).map(b => [b.k, Math.round(b.x), Math.round(b.y)]) });
 }
 function loadRun() { const r = store.get('run', null); return r && r.v === 1 && Array.isArray(r.bodies) ? r : null; }
@@ -426,7 +425,7 @@ function resumeRun() {
   const r = loadRun(); if (!r) return start('free');
   audioInit(); newGame('free');
   Object.assign(G, { seed: r.seed, rand: rng((r.seed + r.drops * 7919) | 0), score: r.score, t: r.t, drops: r.drops, held: r.held, next: r.next, fire: r.fire,
-    maxLvl: r.maxLvl, bestCombo: r.bestCombo, skims: r.skims, chopFree: r.chopFree ?? CHOP_FREE, sz: r.sz ?? 1, settled: r.settled, coinsGot: r.coinsGot });
+    maxLvl: r.maxLvl, bestCombo: r.bestCombo, skims: r.skims, chopFree: r.chopFree ?? CHOP_FREE, settled: r.settled, coinsGot: r.coinsGot });
   G.bodies = r.bodies.map(([k, x, y]) => { const b = body(k, x, y, 0); b.age = 2; return b; });
   if (r.dead) { G.dead = true; state = 'over'; showOver(); return; }
   showOnly(null); state = 'play'; inGame(true); last = performance.now(); setFace(1, 1.2); say('接着上次那一锅涮！', true);
@@ -559,7 +558,7 @@ function drawDropper(now) {
   const k = G.held;
   if (G.chopMode) { txt('点一个食材把它夹走', 200, DROP_Y, 17, '#ffe066', 4); return; }
   if (k == null) return;
-  const r = RS(k), x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
+  const r = R[k], x = clamp(G.aimX, POT.L + r + 2, POT.R - r - 2);
   if (G.drops < 2) txt('按住左右拖，松手下菜', 200, LINE_Y + 44, 16, '#ffe9c7', 4);
   ctx.strokeStyle = 'rgba(255,255,255,.4)'; ctx.lineWidth = 2; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.moveTo(x, DROP_Y + r); ctx.lineTo(x, POT.B - G.floor); ctx.stroke(); ctx.setLineDash([]);
   drawFood(k, x, DROP_Y, r, Math.sin(now / 300) * .08);
@@ -623,7 +622,7 @@ let botT = 0;
 function botThink(dt) {
   if ((botT -= dt) > 0 || G.held == null || G.cool > 0) return;
   botT = 1;
-  const k = G.held, r = RS(k);
+  const k = G.held, r = R[k];
   let bestX = 200, bestS = -1e9;
   for (let i = 0; i <= 16; i++) {
     const x = POT.L + r + 2 + (POT.R - POT.L - 2 * r - 4) * i / 16;
@@ -679,7 +678,7 @@ function renderShop() {
   const box = $('shopList'); box.innerHTML = '';
   for (const s of SKINS) {
     const own = PROG.skins.includes(s.id), on = PROG.skin === s.id, d = document.createElement('div'); d.className = 'srow';
-    d.innerHTML = `<div class="sw" style="background:linear-gradient(135deg,${s.soup[0]},${s.soup[1]});${s.split ? `background:linear-gradient(90deg,${s.soup[0]} 50%,${s.split[0]} 50%);` : ''}border-color:${s.pot[1]}"></div><div><div class="nm">${s.name}</div><div class="ds">${s.ds}${s.size < 1 ? `<br><b style="color:#c2410c">锅更大：能多装约 ${Math.round((1 / (s.size * s.size) - 1) * 100)}%</b>` : ''}</div></div><button class="buy${on ? ' on' : ''}">${on ? '使用中' : own ? '使用' : '🪙' + s.cost}</button>`;
+    d.innerHTML = `<div class="sw" style="background:linear-gradient(135deg,${s.soup[0]},${s.soup[1]});${s.split ? `background:linear-gradient(90deg,${s.soup[0]} 50%,${s.split[0]} 50%);` : ''}border-color:${s.pot[1]}"></div><div><div class="nm">${s.name}</div><div class="ds">${s.ds}</div></div><button class="buy${on ? ' on' : ''}">${on ? '使用中' : own ? '使用' : '🪙' + s.cost}</button>`;
     const btn = d.querySelector('.buy');
     btn.disabled = !own && PPWallet.coins() < s.cost;
     btn.onclick = () => {
@@ -689,7 +688,7 @@ function renderShop() {
     box.appendChild(d);
   }
   const tip = document.createElement('div'); tip.className = 'note';
-  tip.innerHTML = `越贵的锅越大，自由开涮里新开一锅生效；「今日同一锅」和挑战锅一律用标准大小<br>自由开涮里还能花金币：🥢 公筷夹走一个食材（每锅先送 ${CHOP_FREE} 次，之后每次 ${CHOP_COST}，不限次数）· 锅满时撇掉浮沫接着涮（第一次免费，之后 ${skimCost(1)}、${skimCost(2)}…最多 ${skimCost(9)}），大菜都留着<br>自由开涮会自动存档，下次能接着涮。「今日同一锅」和挑战锅不能用道具，比的是真本事`;
+  tip.innerHTML = `自由开涮里还能花金币：🥢 公筷夹走一个食材（每锅先送 ${CHOP_FREE} 次，之后每次 ${CHOP_COST}，不限次数）· 锅满时撇掉浮沫接着涮（第一次免费，之后 ${skimCost(1)}、${skimCost(2)}…最多 ${skimCost(9)}），大菜都留着<br>自由开涮会自动存档，下次能接着涮。「今日同一锅」和挑战锅不能用道具，比的是真本事`;
   box.appendChild(tip);
 }
 $('dexBtn').onclick = () => { audioInit(); state = 'dex'; showOnly('dex'); renderDex(); };
