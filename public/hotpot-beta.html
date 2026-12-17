@@ -176,7 +176,7 @@ const SKINS = [
   { id: 'duck', name: '鸳鸯锅底', ds: '一半红一半白', cost: 500, soup: ['#ff6a2a', '#b81f10'], pot: ['#3a3a3a', '#111'], split: ['#fff1d6', '#d9b98a'] },
   { id: 'gold', name: '黄金锅', ds: '锅沿金光闪闪，土豪专用', cost: 800, soup: ['#ff7a2a', '#c62a12'], pot: ['#ffe27a', '#c08a10'] },
 ];
-const CHOP_COST = 60, skimCost = n => n ? Math.min(300, 50 + 50 * n) : 0;
+const CHOP_COST = 10, CHOP_FREE = 50, skimCost = n => n ? Math.min(300, 50 + 50 * n) : 0;
 const PROG = { best: store.get('best', 0), daily: store.get('daily', { d: '', best: 0, played: false }), dex: store.get('dex', 0), skins: store.get('skins', ['red']), skin: store.get('skin', 'red'), nick: store.get('nick', '') };
 const saveProg = () => { for (const k in PROG) store.set(k, PROG[k]); };
 const today = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
@@ -262,7 +262,7 @@ function newGame(mode) {
   G = {
     mode, seed, rand: rng(seed), bodies: [], t: 0, score: 0, drops: 0, held: null, next: 0, cool: 0, aimX: 200,
     combo: 0, comboT: 0, bestCombo: 0, fire: 0, fireT: 0, overT: 0, warnT: 0, shake: 0, pops: [], fx: [], nums: [],
-    face: 0, faceT: 0, say: null, sayCd: 0, maxLvl: 0, newDex: [], chopMode: false, skims: 0, saveT: 2, boilT: 0,
+    face: 0, faceT: 0, say: null, sayCd: 0, maxLvl: 0, newDex: [], chopMode: false, chopFree: mode === 'free' ? CHOP_FREE : 0, skims: 0, saveT: 2, boilT: 0,
     floor: 0, dead: false, coinsGot: 0, settled: 0, nid: 1,
   };
   G.next = spawnLevel(); takeNext();
@@ -393,7 +393,7 @@ function useFire() {
 }
 function gameOver() {
   if (G.dead) return;
-  G.dead = true; state = 'over'; sfx.over(); setFace(4, 99); inGame(false);
+  G.dead = true; G.chopMode = false; state = 'over'; sfx.over(); setFace(4, 99); inGame(false);
   saveRun();
   setTimeout(showOver, 600);
 }
@@ -412,7 +412,7 @@ function continueSkim() {
 function saveRun() {
   if (BOT || !G || G.mode !== 'free') return;
   store.set('run', { v: 1, seed: G.seed, score: G.score, t: G.t, drops: G.drops, held: G.held, next: G.next, fire: G.fire, maxLvl: G.maxLvl,
-    bestCombo: G.bestCombo, skims: G.skims, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
+    bestCombo: G.bestCombo, skims: G.skims, chopFree: G.chopFree, settled: G.settled, coinsGot: G.coinsGot, dead: G.dead,
     bodies: G.bodies.filter(b => !b.dead).map(b => [b.k, Math.round(b.x), Math.round(b.y)]) });
 }
 function loadRun() { const r = store.get('run', null); return r && r.v === 1 && Array.isArray(r.bodies) ? r : null; }
@@ -421,7 +421,7 @@ function resumeRun() {
   const r = loadRun(); if (!r) return start('free');
   audioInit(); newGame('free');
   Object.assign(G, { seed: r.seed, rand: rng((r.seed + r.drops * 7919) | 0), score: r.score, t: r.t, drops: r.drops, held: r.held, next: r.next, fire: r.fire,
-    maxLvl: r.maxLvl, bestCombo: r.bestCombo, skims: r.skims, settled: r.settled, coinsGot: r.coinsGot });
+    maxLvl: r.maxLvl, bestCombo: r.bestCombo, skims: r.skims, chopFree: r.chopFree ?? CHOP_FREE, settled: r.settled, coinsGot: r.coinsGot });
   G.bodies = r.bodies.map(([k, x, y]) => { const b = body(k, x, y, 0); b.age = 2; return b; });
   if (r.dead) { G.dead = true; state = 'over'; showOver(); return; }
   showOnly(null); state = 'play'; inGame(true); last = performance.now(); setFace(1, 1.2); say('接着上次那一锅涮！', true);
@@ -601,16 +601,17 @@ $('fire').addEventListener('pointerdown', e => { e.stopPropagation(); audioInit(
 $('chop').addEventListener('pointerdown', e => {
   e.stopPropagation(); if (state !== 'play') return;
   if (G.chopMode) { G.chopMode = false; refreshChop(); return; }
-  if (PPWallet.coins() < CHOP_COST) return toast(`金币不够（要 ${CHOP_COST}）`);
+  if (G.chopFree <= 0 && PPWallet.coins() < CHOP_COST) return toast(`金币不够（要 ${CHOP_COST}）`);
   G.chopMode = true; refreshChop();
 });
 function chopAt(x, y) {
   const b = G.bodies.find(b => Math.hypot(b.x - x, b.y - y) < b.r + 6);
   if (!b) { G.chopMode = false; refreshChop(); return; }
-  if (!PPWallet.spend(CHOP_COST, '9锅开涮:公筷')) { G.chopMode = false; refreshChop(); return toast('金币不够'); }
+  if (G.chopFree > 0) G.chopFree--;
+  else if (!PPWallet.spend(CHOP_COST, '9锅开涮:公筷')) { G.chopMode = false; refreshChop(); return toast('金币不够'); }
   b.dead = true; G.bodies = G.bodies.filter(o => !o.dead); G.chopMode = false; refreshChop(); sfx.buy(); say(`夹走一个${FOODS[b.k].name}`, true); saveRun();
 }
-function refreshChop() { const c = $('chop'); c.style.display = G && G.mode === 'free' && state === 'play' ? 'block' : 'none'; c.classList.toggle('on', !!(G && G.chopMode)); c.textContent = G && G.chopMode ? '取消' : `🥢 公筷 🪙${CHOP_COST}/次`; }
+function refreshChop() { const c = $('chop'); c.style.display = G && G.mode === 'free' && state === 'play' ? 'block' : 'none'; c.classList.toggle('on', !!(G && G.chopMode)); c.textContent = !G ? '' : G.chopMode ? '取消' : G.chopFree > 0 ? `🥢 公筷 免费 ${G.chopFree} 次` : `🥢 公筷 🪙${CHOP_COST}/次`; }
 
 // ================= 机器人（测试用） =================
 let botT = 0;
@@ -683,7 +684,7 @@ function renderShop() {
     box.appendChild(d);
   }
   const tip = document.createElement('div'); tip.className = 'note';
-  tip.innerHTML = `自由开涮里还能花金币：🥢 公筷夹走一个食材（${CHOP_COST}，不限次数）· 锅满时撇掉浮沫接着涮（第一次免费，之后 ${skimCost(1)}、${skimCost(2)}…最多 ${skimCost(9)}），大菜都留着<br>自由开涮会自动存档，下次能接着涮。「今日同一锅」和挑战锅不能用道具，比的是真本事`;
+  tip.innerHTML = `自由开涮里还能花金币：🥢 公筷夹走一个食材（每锅先送 ${CHOP_FREE} 次，之后每次 ${CHOP_COST}，不限次数）· 锅满时撇掉浮沫接着涮（第一次免费，之后 ${skimCost(1)}、${skimCost(2)}…最多 ${skimCost(9)}），大菜都留着<br>自由开涮会自动存档，下次能接着涮。「今日同一锅」和挑战锅不能用道具，比的是真本事`;
   box.appendChild(tip);
 }
 $('dexBtn').onclick = () => { audioInit(); state = 'dex'; showOnly('dex'); renderDex(); };
@@ -710,7 +711,14 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) saveR
 addEventListener('pagehide', saveRun);
 function ready() {
   if (ready.done) return; ready.done = true;
-  $('dailyBtn').disabled = false; $('freeBtn').disabled = false; refreshTitle();
+  $('dailyBtn').disabled = false; $('freeBtn').disabled = false;
+  // Test wallet only: one-off coin top-up link for testers, e.g. hotpot-beta.html?gift=jg5000
+  if (CHANNEL === 'beta' && Q.get('gift') === 'jg5000') {
+    if (!store.get('gift_jg5000', false)) { PPWallet.add(5000, '测试补发'); store.set('gift_jg5000', true); toast('测试金币 +5000 已到账'); }
+    else toast('这台设备已经领过测试金币了');
+    history.replaceState(null, '', location.pathname);
+  }
+  refreshTitle();
   if (BOT) setTimeout(() => start(Q.get('mode') || 'free'), 100);
 }
 refreshTitle();
