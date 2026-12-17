@@ -18,7 +18,7 @@
   },
   "headers": [
     {
-      "source": "/(index|jiuguo|jiuguo-beta|hotpot|hotpot-beta|marble|marble-beta)\\.html",
+      "source": "/(index|jiuguo|jiuguo-beta|hotpot|hotpot-beta|marble|marble-beta|neon|neon-beta)\\.html",
       "headers": [
         {
           "key": "Cache-Control",
