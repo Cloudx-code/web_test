@@ -34,7 +34,8 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 | `public/jiuguo.html` | 小游戏「9锅割草」**正式版**（单文件构建产物） | yunxiong。**不要手改**，源码不在本仓库 |
 | `public/jiuguo-beta.html` + `public/jiuguo-assets/beta/` | 「9锅割草」**测试版**（轻量网页构建：页面 + 两个素材包 + 分曲音乐，文件名带内容哈希） | yunxiong。**不要手改**，有需求请告诉 yunxiong |
 | `api/jg_save.go` | 9锅割草云存档接口（Upstash Redis，Redis key 前缀 `jg:`） | yunxiong。不要读写 `jg:` 前缀的数据 |
-| `public/hotpot.html` + `public/hotpot-assets/` | 小游戏「9锅开涮」**正式版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希；测试版已按规则删除，再迭代时重新发 `hotpot-beta.html` + `hotpot-assets/beta/`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
+| `public/hotpot.html` + `public/hotpot-assets/` | 小游戏「9锅开涮」**正式版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
+| `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 「9锅开涮」**测试版**（下一版迭代，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/marble-beta.html` + `public/marble-assets/beta/` | 小游戏「平衡球」**测试版**（Three.js + cannon-es 的 3D 滚球，程序和配乐文件名带内容哈希，存档 key `marble_beta_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/pp-wallet.js` | **全站金币钱包**：所有小游戏共享一份金币 | yunxiong。**共享文件**，接入方法见 7.5；要改先和 yunxiong 商量 |
 | `public/lol.html` + `api/lol_query.go`、`public/image-demo.html`、`public/weibo-hot-analysis-report.html` | 已从首页撤下入口，但文件保留，原链接仍可访问 | 未经 yunxiong 同意不要删除 |
