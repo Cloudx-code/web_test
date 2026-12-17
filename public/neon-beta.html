@@ -26,6 +26,7 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #22e1ff88;
 #hp{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));display:flex;gap:5px}
 #hp i{width:16px;height:16px;transform:rotate(45deg);border:2px solid var(--c);box-shadow:0 0 8px var(--c)}
 #hp i.on{background:var(--c)}
+#goal{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(62px + env(safe-area-inset-top));font-weight:800;font-size:13px;color:#e8f7ff;text-shadow:0 0 8px #22e1ff;max-width:60vw}
 #dustBox{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(40px + env(safe-area-inset-top));font-weight:800;color:#ffe66d;text-shadow:0 0 8px #ffe66d;font-size:14px}
 .tb{position:absolute;top:calc(8px + env(safe-area-inset-top));pointer-events:auto;min-height:38px;padding:4px 12px;font-size:14px;background:#0b1a2bcc;color:var(--ink);border:1.5px solid #22e1ff66;box-shadow:none}
 #pauseBtn{right:calc(12px + env(safe-area-inset-right))}#mapBtn{right:calc(70px + env(safe-area-inset-right))}
@@ -43,8 +44,11 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #22e1ff88;
 #mapStats{font-size:13px;opacity:.85;margin:8px 0}
 #touch{position:fixed;inset:auto 0 0 0;height:220px;display:none;z-index:7;pointer-events:none}
 @media (hover:none){#touch{display:block}#keys{display:none}}
-#stick{position:absolute;left:calc(16px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;border:2px solid #22e1ff55;background:radial-gradient(#22e1ff18,#22e1ff05);pointer-events:auto;touch-action:none}
-#knob{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#7dfcff);box-shadow:0 0 16px #22e1ff}
+.pb.dir{width:84px;height:84px;border-radius:22px;font-size:26px}
+.pb.small{width:58px;height:46px;border-radius:14px;font-size:18px}
+#bL{left:calc(16px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom))}
+#bR{left:calc(112px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom))}
+#bD{left:calc(79px + env(safe-area-inset-left));bottom:calc(120px + env(safe-area-inset-bottom))}
 .pb{position:absolute;pointer-events:auto;touch-action:none;width:74px;height:74px;border-radius:50%;padding:0;font-size:18px;background:#0b1a2bcc;color:var(--ink);border:2px solid #22e1ff99;box-shadow:0 0 12px #22e1ff55}
 .pb.on{background:var(--c);color:#05060f}
 #bJump{right:calc(20px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));width:86px;height:86px}
@@ -64,7 +68,7 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #22e1ff88;
   <p>一座熄灭了灯的高塔。找回失落的能力，爬上塔顶。</p>
   <div class="btns"><button id="contBtn" hidden>继续</button><button id="newBtn">新的旅程</button></div>
   <div id="titleInfo" style="font-size:13px;opacity:.7"></div>
-  <div id="keys">← → / A D 移动 · Z / 空格 跳跃 · X 攻击（按住 ↑ ↓ 改方向）· C / Shift 冲刺 · M 地图 · Esc 暂停</div>
+  <div id="keys">← → / A D 移动 · Z / 空格 跳跃 · X 攻击（自动瞄准，也可按住 ↑ ↓）· C / Shift 冲刺 · ↓+跳 从平台跳下 · M 地图 · Esc 暂停</div>
   <div id="rot">横过来玩更爽 ↻</div>
   <div id="ver"></div>
 </div>
@@ -72,12 +76,13 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #22e1ff88;
 <div id="hud" hidden>
   <div id="hp"></div>
   <div id="dustBox">✦ <span id="dust">0</span></div>
+  <div id="goal"></div>
   <button id="mapBtn" class="tb">地图</button><button id="pauseBtn" class="tb">❚❚</button>
   <div id="roomName"></div>
   <div id="bossBar" hidden><div id="bossFill"></div></div>
 </div>
 <div id="toast"></div>
-<div id="touch"><div id="stick"><div id="knob"></div></div><button id="bAtk" class="pb">斩</button><button id="bDash" class="pb">冲</button><button id="bJump" class="pb">跳</button></div>
+<div id="touch"><button id="bL" class="pb dir">◀</button><button id="bR" class="pb dir">▶</button><button id="bD" class="pb dir small">▼</button><button id="bAtk" class="pb">斩</button><button id="bDash" class="pb">冲</button><button id="bJump" class="pb">跳</button></div>
 
 <div id="modal" class="layer" hidden><div class="card"><h2 id="mTitle"></h2><div id="mBody" class="body"></div><button id="mOk">继续</button></div></div>
 <div id="map" class="layer" hidden><div class="card" style="max-width:none"><h2>地图</h2><canvas id="mapCv"></canvas><div id="mapStats"></div><button id="mapClose">关闭</button></div></div>
@@ -86,10 +91,10 @@ button.ghost{background:transparent;color:var(--ink);border:2px solid #22e1ff88;
 <div id="updBar" hidden>发现新版本，点我更新</div>
 
 <script>
-window.PP_CHANNEL='beta';window.MUSIC={"explore":"/neon-assets/beta/explore.d5d8b57e.mp3","boss":"/neon-assets/beta/boss.dae76827.mp3"};window.BUILD_ID='20261217231248'
+window.PP_CHANNEL='beta';window.MUSIC={"explore":"/neon-assets/beta/explore.d5d8b57e.mp3","boss":"/neon-assets/beta/boss.dae76827.mp3"};window.BUILD_ID='20261217233908'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/neon-assets/beta/game.4f1fcfa5.js"></script>
+<script type="module" src="/neon-assets/beta/game.5323f086.js"></script>
 </body>
 </html>
