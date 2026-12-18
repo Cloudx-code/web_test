@@ -47,6 +47,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 #bbtns button small{display:block;font-size:11px;opacity:.85;font-weight:800}
 #bbtns .wide{grid-column:span 2}
 #bmsg,#bbtns{width:min(720px,100%);margin:0 auto}
+#fastBtn{position:absolute;top:-38px;right:10px;min-height:30px;padding:0 10px;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--line);background:#fffdf6e6}
 #goal{max-width:560px}
 .mv{color:#fff;text-shadow:0 2px 0 #0005}
 .mon-btn{display:flex;align-items:center;gap:8px;text-align:left}
@@ -95,16 +96,16 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 <div id="hud" hidden><div id="goal"><span id="goalTxt"></span><i>带路</i></div><button id="menuBtn" class="tb">🎒</button><button id="muteBtn" class="tb">🎵</button></div>
 <div id="zoneToast" hidden></div>
 <div id="dlg" hidden><div id="dlgName"></div><div id="dlgText"></div><div id="dlgOpts"></div><div id="dlgMore">▼</div></div>
-<div id="bp" hidden><div id="bmsg"></div><div id="bbtns"></div></div>
+<div id="bp" hidden><div id="bmsg"></div><div id="bbtns"></div><button id="fastBtn"></button></div>
 <div id="panel" class="layer" hidden><div id="pbox"><div id="ptitle"><span id="ptxt"></span><button id="pclose">关闭</button></div><div id="pbody"></div></div></div>
 <div id="toast" hidden></div>
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.e8ad7d4a.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218124546'
+window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.b81db503.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218142002'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/isle-assets/beta/game.23005bf9.js"></script>
+<script type="module" src="/isle-assets/beta/game.921c6f05.js"></script>
 </body>
 </html>
