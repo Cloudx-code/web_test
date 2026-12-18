@@ -47,7 +47,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 #bbtns button small{display:block;font-size:11px;opacity:.85;font-weight:800}
 #bbtns .wide{grid-column:span 2}
 #bmsg,#bbtns{width:min(720px,100%);margin:0 auto}
-#fastBtn{position:absolute;top:-38px;right:10px;min-height:30px;padding:0 10px;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--line);background:#fffdf6e6}
+#fastBtn{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;min-height:30px;padding:0 10px;font-size:13px;border-width:2px;box-shadow:0 2px 0 var(--line);background:#fffdf6e6}
 #goal{max-width:560px}
 .mv{color:#fff;text-shadow:0 2px 0 #0005}
 .mon-btn{display:flex;align-items:center;gap:8px;text-align:left}
@@ -102,10 +102,10 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.b81db503.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218142002'
+window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.6db83fa2.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218142449'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/isle-assets/beta/game.921c6f05.js"></script>
+<script type="module" src="/isle-assets/beta/game.a5805e4f.js"></script>
 </body>
 </html>
