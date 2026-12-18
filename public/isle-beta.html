@@ -81,21 +81,40 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 .badges{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
 .badges span{width:56px;height:56px;border-radius:50%;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;background:#ddd;filter:grayscale(1);opacity:.4}
 .badges span.on{filter:none;opacity:1}
+#pad{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;z-index:9;touch-action:none;border-radius:50%;background:radial-gradient(circle,#fffdf655 0 30%,#fffdf633 31% 100%);border:3px solid #2b2d4255}
+#pad i{position:absolute;width:52px;height:52px;border-radius:14px;background:#fffdf6e6;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:20px;pointer-events:none;transition:transform .05s}
+#pad i[data-d=up]{left:46px;top:-2px}#pad i[data-d=down]{left:46px;bottom:2px}#pad i[data-d=left]{left:-2px;top:46px}#pad i[data-d=right]{right:-2px;top:46px}
+#pad i.on{background:#ffe27a;transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+#aBtn{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;z-index:9;padding:0;font-size:30px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#ff8a7b,#ef4b4b);color:#fff;text-shadow:0 2px 0 #0005}
+#aBtn small{font-size:12px;margin-top:2px}
+#aBtn.ready{animation:pulse .9s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);box-shadow:0 4px 0 var(--line),0 0 0 8px #ffe27a88}}
+.dexd{text-align:center}.dexd .big{height:150px;width:100%;object-fit:contain;filter:drop-shadow(0 6px 0 #0002)}
+.dexd .unseen{filter:brightness(0);opacity:.2}
+.evo{display:flex;align-items:center;justify-content:center;gap:4px;flex-wrap:wrap;margin:8px 0}
+.evo div{border:3px solid var(--line);border-radius:12px;background:#fff;padding:4px 6px;font-size:12px;font-weight:900;cursor:pointer;min-width:76px}
+.evo div.cur{background:#ffe27a}.evo img{height:52px;width:64px;object-fit:contain;display:block;margin:0 auto}
+.evo b{font-size:12px;font-weight:900;opacity:.75}
+.stat{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;text-align:left}.stat span{width:34px}.stat div{flex:1;height:9px;border-radius:5px;background:#0002;overflow:hidden}.stat div i{display:block;height:100%}
+.dexd .info{text-align:left;font-size:13px;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
+.dex>div{position:relative}.dex .ball{position:absolute;top:2px;right:4px;font-size:11px}
 </style>
 </head>
 <body>
-<canvas id="cv" aria-label="灵兽岛：点击地图移动"></canvas>
+<canvas id="cv" aria-label="灵兽岛"></canvas>
 <div id="load" class="layer"><div>灵兽岛</div><div id="loadTxt" style="font-size:13px;opacity:.7">加载中…</div></div>
 
 <div id="title" class="layer" hidden>
   <div id="logo">灵兽岛<small>探索 · 收集 · 对战</small></div>
   <div id="heroes"></div>
   <div class="btns"><button id="contBtn" class="red" hidden>继续冒险</button><button id="newBtn" class="blue">新的冒险</button></div>
-  <div id="titleTip">点地图就能走过去 · 点人物对话 · 草丛里藏着野生灵兽</div>
+  <div id="titleTip">左下方向键走路 · A 键对话调查 · 电脑可用方向键 / WASD + 空格</div>
   <div id="ver"></div>
 </div>
 
 <div id="hud" hidden><div id="goal"><span id="goalTxt"></span><i>带路</i></div><button id="menuBtn" class="tb">🎒</button><button id="muteBtn" class="tb">🎵</button></div>
+<div id="pad" hidden><i data-d="up">▲</i><i data-d="down">▼</i><i data-d="left">◀</i><i data-d="right">▶</i></div>
+<button id="aBtn" hidden>A<small>调查</small></button>
 <div id="zoneToast" hidden></div>
 <div id="dlg" hidden><div id="dlgName"></div><div id="dlgText"></div><div id="dlgOpts"></div><div id="dlgMore">▼</div></div>
 <div id="bp" hidden><div id="bmsg"></div><div id="bbtns"></div><button id="fastBtn"></button></div>
@@ -104,10 +123,10 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.d7523b71.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218194607';window.BGS={"forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.30597034.json'
+window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.d2a142fd.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218204902';window.BGS={"forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.30597034.json'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/isle-assets/beta/game.29909b5b.js"></script>
+<script type="module" src="/isle-assets/beta/game.ea4fed28.js"></script>
 </body>
 </html>
