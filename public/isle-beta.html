@@ -31,6 +31,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 #goal{pointer-events:auto;flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#fffdf6f0;border:3px solid var(--line);border-radius:14px;padding:4px 10px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--line);cursor:pointer;min-height:42px}
 #goal span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 #goal i{font-style:normal;font-size:12px;background:var(--blue);color:#fff;border-radius:8px;padding:2px 7px;flex:none}
+.tb.dot{position:relative}.tb.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ef4b4b;border:2px solid #fff}
 .tb{pointer-events:auto;width:46px;min-height:42px;padding:0;font-size:20px;flex:none}
 #zoneToast{position:fixed;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:7;background:#2b2d42e6;color:#fff;font-weight:900;padding:6px 18px;border-radius:999px;font-size:15px;pointer-events:none;transition:opacity .5s}
 #dlg{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(640px,calc(100% - 20px));z-index:30;background:var(--paper);border:4px solid var(--line);border-radius:18px;box-shadow:0 6px 0 var(--line);padding:14px 16px 16px;min-height:96px;font-size:17px;font-weight:700;text-align:left;cursor:pointer}
@@ -103,10 +104,10 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.d7523b71.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218180443';window.BGS={"forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.30597034.json'
+window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.d7523b71.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218194607';window.BGS={"forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.30597034.json'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/isle-assets/beta/game.a2a50409.js"></script>
+<script type="module" src="/isle-assets/beta/game.29909b5b.js"></script>
 </body>
 </html>
