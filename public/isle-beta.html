@@ -29,7 +29,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 #ver,#titleTip{font-size:12px;font-weight:800;opacity:.75}
 #hud{position:fixed;left:0;right:0;top:0;display:flex;align-items:flex-start;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 0;z-index:8;pointer-events:none}
 #goal{pointer-events:auto;flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:#fffdf6f0;border:3px solid var(--line);border-radius:14px;padding:4px 10px;font-weight:900;font-size:14px;box-shadow:0 3px 0 var(--line);cursor:pointer;min-height:42px}
-#goal span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+#goal span{flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;font-size:13px;text-align:left}
 #goal i{font-style:normal;font-size:12px;background:var(--blue);color:#fff;border-radius:8px;padding:2px 7px;flex:none}
 .tb.dot{position:relative}.tb.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ef4b4b;border:2px solid #fff}
 .tb{pointer-events:auto;width:46px;min-height:42px;padding:0;font-size:20px;flex:none}
@@ -38,6 +38,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 #dlgText{white-space:pre-line}
 #dlgName{position:absolute;top:-16px;left:14px;background:var(--blue);color:#fff;border:3px solid var(--line);border-radius:10px;padding:0 10px;font-size:14px;font-weight:900}
 #dlgName:empty{display:none}
+#dlgPic{position:absolute;right:10px;bottom:calc(100% - 8px);height:118px;max-width:42%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 0 #0003);pointer-events:none}
 #dlgMore{position:absolute;right:12px;bottom:6px;font-size:14px;animation:bob .6s infinite alternate}
 @keyframes bob{to{transform:translateY(4px)}}
 #dlgOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -105,7 +106,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 <div id="load" class="layer"><div>灵兽岛</div><div id="loadTxt" style="font-size:13px;opacity:.7">加载中…</div></div>
 
 <div id="title" class="layer" hidden>
-  <div id="logo">灵兽岛<small>探索 · 收集 · 对战</small></div>
+  <div id="logo">灵兽岛<small>萤火与归途</small></div>
   <div id="heroes"></div>
   <div class="btns"><button id="contBtn" class="red" hidden>继续冒险</button><button id="newBtn" class="blue">新的冒险</button></div>
   <div id="titleTip">左下方向键走路 · A 键对话调查 · 电脑可用方向键 / WASD + 空格</div>
@@ -116,17 +117,17 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 <div id="pad" hidden><i data-d="up">▲</i><i data-d="down">▼</i><i data-d="left">◀</i><i data-d="right">▶</i></div>
 <button id="aBtn" hidden>A<small>调查</small></button>
 <div id="zoneToast" hidden></div>
-<div id="dlg" hidden><div id="dlgName"></div><div id="dlgText"></div><div id="dlgOpts"></div><div id="dlgMore">▼</div></div>
+<div id="dlg" hidden><img id="dlgPic" hidden alt=""><div id="dlgName"></div><div id="dlgText"></div><div id="dlgOpts"></div><div id="dlgMore">▼</div></div>
 <div id="bp" hidden><div id="bmsg"></div><div id="bbtns"></div><button id="fastBtn"></button></div>
 <div id="panel" class="layer" hidden><div id="pbox"><div id="ptitle"><span id="ptxt"></span><button id="pclose">关闭</button></div><div id="pbody"></div></div></div>
 <div id="toast" hidden></div>
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.3c6ed19c.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261218234155';window.BGS={"forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.48291e1f.json'
+window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.cfa35ac6.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261219090943';window.BGS={"drill":"/isle-assets/beta/bg_drill.4fa87181.webp","factory":"/isle-assets/beta/bg_factory.1ae8827b.webp","forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_ice":"/isle-assets/beta/bg_gym_ice.89319ca7.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","gym_spirit":"/isle-assets/beta/bg_gym_spirit.2ab9a550.webp","gym_water":"/isle-assets/beta/bg_gym_water.feb374f1.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","port":"/isle-assets/beta/bg_port.54255018.webp","snow":"/isle-assets/beta/bg_snow.43bd99fa.webp","spirit":"/isle-assets/beta/bg_spirit.f6b520cf.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.4e0129e6.json';window.ART2_URL='/isle-assets/beta/art2.24e2f23c.json'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/isle-assets/beta/game.5385b331.js"></script>
+<script type="module" src="/isle-assets/beta/game.63043fd8.js"></script>
 </body>
 </html>
