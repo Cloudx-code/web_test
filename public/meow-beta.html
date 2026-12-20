@@ -43,6 +43,14 @@ button.ghost{background:#fff8ef;box-shadow:0 4px 0 #e2c8b4}
 #oCoins{font-size:13px;opacity:.75;margin:6px 0 4px}
 #updBar{position:fixed;top:calc(8px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:40;background:#ffe39a;border-radius:999px;padding:7px 16px;font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
 #tip{font-size:13px;font-weight:700;opacity:.75;max-width:420px}
+#lvGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lv{min-height:56px;padding:4px 0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:#fff8ef;box-shadow:0 3px 0 #e2c8b4}
+.lv b{font-size:18px;line-height:1.1}.lv small{font-size:10px;color:#e5a020;letter-spacing:-1px;min-height:14px}
+.lv.boss{background:linear-gradient(#fff0f4,#ffd6e1);box-shadow:0 3px 0 #e5809c}
+.lv.lock{opacity:.45}
+#wStars{font-size:40px;color:#ffb400;letter-spacing:6px;text-shadow:0 3px 0 #e5a02055;margin:-4px 0 4px}
+#wInfo{font-size:15px;line-height:1.8}#wInfo b{color:#e5607e;font-size:22px}
+#wCoins{font-size:13px;opacity:.75;margin:6px 0 4px}
 </style>
 </head>
 <body>
@@ -51,14 +59,14 @@ button.ghost{background:#fff8ef;box-shadow:0 4px 0 #e2c8b4}
 
 <div id="title" class="layer" hidden>
   <div id="logo">三喵弹弹乐<small>花花 · 11 · 佐伊</small></div>
-  <div id="tip">手指往上指瞄准（也可以往下拉像弹弓），松手发射一串毛线球。箱子上的数字打到 0 就碎；别让箱子堆到猫猫脚边！</div>
+  <div id="tip">手指往上指瞄准（也可以往下拉像弹弓），松手发射一串毛线球。箱子上的数字打到 0 就碎；别让箱子堆到猫猫脚边！闯关模式里，清空这一关的箱子就过关。</div>
   <div id="catList"></div>
-  <div class="btns"><button id="contBtn" hidden>继续上一局</button><button id="startBtn">开始</button></div>
+  <div class="btns"><button id="contBtn" hidden>继续上一局</button><button id="startBtn">闯关</button><button id="endlessBtn" class="ghost">无尽模式</button></div>
   <div id="bestLine"></div>
   <div id="ver"></div>
 </div>
 
-<div id="hud" hidden><span class="pill">第 <b id="round">1</b> 回合</span><span class="pill">最高 <b id="best">0</b></span><span class="pill">🐟 <b id="fish">0</b></span></div>
+<div id="hud" hidden><span class="pill" id="p1"></span><span class="pill" id="p2"></span><span class="pill">🐟 <b id="fish">0</b></span></div>
 <button id="pauseBtn" class="tb">❚❚</button><button id="muteBtn" class="tb">🎵</button>
 <div id="flyBtns"><button id="fastBtn" hidden>⏩ 快进</button><button id="recallBtn" class="ghost" hidden>⤵ 全部收回</button></div>
 
@@ -66,14 +74,17 @@ button.ghost{background:#fff8ef;box-shadow:0 4px 0 #e2c8b4}
 <div id="over" class="layer" hidden><div class="panel"><h2 id="oTitle"></h2><div id="oInfo"></div><div id="oCoins"></div>
   <div class="btns" style="margin-top:10px"><button id="skimBtn"></button></div>
   <div class="btns" style="margin-top:10px"><button id="againBtn">再来一局</button><button id="homeBtn" class="ghost">换只猫</button></div></div></div>
+<div id="levels" class="layer" hidden><div class="panel" style="max-width:min(460px,94vw)"><h2>选关</h2><div id="lvGrid"></div><div class="btns" style="margin-top:12px"><button id="lvBack" class="ghost">返回</button></div></div></div>
+<div id="win" class="layer" hidden><div class="panel"><h2 id="wTitle"></h2><div id="wStars"></div><div id="wInfo"></div><div id="wCoins"></div>
+  <div class="btns" style="margin-top:10px"><button id="nextBtn">下一关</button><button id="lvBtn" class="ghost">选关</button></div></div></div>
 <div id="pause" class="layer" hidden><div class="panel"><h2>休息一下</h2><div class="btns"><button id="resumeBtn">继续</button><button id="quitBtn" class="ghost">回到首页</button></div></div></div>
 <div id="updBar" hidden>发现新版本，点我更新</div>
 
 <script>
-window.PP_CHANNEL='beta';window.ART_URL='/meow-assets/beta/art.d0964b0f.json';window.ROOM_URL='/meow-assets/beta/room.ac620c0e.webp';window.MUSIC_URL='/meow-assets/beta/music.6510a1d6.mp3';window.BUILD_ID='20261218114612'
+window.PP_CHANNEL='beta';window.ART_URL='/meow-assets/beta/art.d0964b0f.json';window.ROOM_URL='/meow-assets/beta/room.ac620c0e.webp';window.MUSIC_URL='/meow-assets/beta/music.6510a1d6.mp3';window.BUILD_ID='20261220235944'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/meow-assets/beta/game.7ddd64ed.js"></script>
+<script type="module" src="/meow-assets/beta/game.fbdcb22c.js"></script>
 </body>
 </html>
