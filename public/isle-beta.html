@@ -106,10 +106,9 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 .badges{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
 .badges span{width:56px;height:56px;border-radius:50%;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;background:#ddd;filter:grayscale(1);opacity:.4}
 .badges span.on{filter:none;opacity:1}
-#pad{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;z-index:9;touch-action:none;border-radius:50%;background:radial-gradient(circle,#fffdf655 0 30%,#fffdf633 31% 100%);border:3px solid #2b2d4255}
-#pad i{position:absolute;width:52px;height:52px;border-radius:14px;background:#fffdf6e6;border:3px solid var(--line);box-shadow:0 4px 0 var(--line);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;font-size:20px;pointer-events:none;transition:transform .05s}
-#pad i[data-d=up]{left:46px;top:-2px}#pad i[data-d=down]{left:46px;bottom:2px}#pad i[data-d=left]{left:-2px;top:46px}#pad i[data-d=right]{right:-2px;top:46px}
-#pad i.on{background:#ffe27a;transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+#pad{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:140px;height:140px;z-index:9;touch-action:none;border-radius:50%;background:radial-gradient(circle,#fffdf640 0 55%,#fffdf626 56% 100%);border:3px solid #2b2d4266;box-shadow:inset 0 0 0 10px #fffdf61a}
+#knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf6,#e9e2d0);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);pointer-events:none;transition:transform .08s ease-out}
+#pad.on #knob{transition:none;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a)}
 #aBtn{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;z-index:9;padding:0;font-size:30px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#ff8a7b,#ef4b4b);color:#fff;text-shadow:0 2px 0 #0005}
 #aBtn small{font-size:12px;margin-top:2px}
 #aBtn.ready{animation:pulse .9s infinite alternate}
@@ -138,7 +137,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 </div>
 
 <div id="hud" hidden><div id="goal"><span id="goalTxt"></span><i>带路</i></div><button id="menuBtn" class="tb">🎒</button><button id="muteBtn" class="tb">🎵</button></div>
-<div id="pad" hidden><i data-d="up">▲</i><i data-d="down">▼</i><i data-d="left">◀</i><i data-d="right">▶</i></div>
+<div id="pad" hidden><b id="knob"></b></div>
 <button id="aBtn" hidden>A<small>调查</small></button>
 <div id="chap" hidden><small></small><b></b></div>
 <div id="legend" class="layer" hidden><i style="left:14%;top:70%"></i><i style="left:30%;top:22%;animation-delay:-2s"></i><i style="left:72%;top:78%;animation-delay:-4s"></i><i style="left:84%;top:30%;animation-delay:-1s"></i><i style="left:52%;top:86%;animation-delay:-5s"></i><i style="left:8%;top:40%;animation-delay:-3s"></i><div id="legCard" hidden><img id="legBg" alt=""><img id="legMon" alt=""><span id="legPlace"></span></div><p id="legTxt"></p><small id="legTip">点击继续</small><button id="legSkip">跳过</button></div>
@@ -150,10 +149,10 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.b800e059.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261220020707';window.BGS={"drill":"/isle-assets/beta/bg_drill.4fa87181.webp","factory":"/isle-assets/beta/bg_factory.1ae8827b.webp","forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_ice":"/isle-assets/beta/bg_gym_ice.89319ca7.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","gym_spirit":"/isle-assets/beta/bg_gym_spirit.2ab9a550.webp","gym_water":"/isle-assets/beta/bg_gym_water.feb374f1.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","port":"/isle-assets/beta/bg_port.54255018.webp","snow":"/isle-assets/beta/bg_snow.43bd99fa.webp","spirit":"/isle-assets/beta/bg_spirit.f6b520cf.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.4e0129e6.json';window.ART2_URL='/isle-assets/beta/art2.59316ec4.json'
+window.PP_CHANNEL='beta';window.ART_URL='/isle-assets/beta/art.b800e059.json';window.MUSIC={world:'/isle-assets/beta/world.eee15acf.mp3',battle:'/isle-assets/beta/battle.a865cd06.mp3'};window.BUILD_ID='20261220141756';window.BGS={"drill":"/isle-assets/beta/bg_drill.4fa87181.webp","factory":"/isle-assets/beta/bg_factory.1ae8827b.webp","forest":"/isle-assets/beta/bg_forest.1c1e8a74.webp","gym_elec":"/isle-assets/beta/bg_gym_elec.458e6a0a.webp","gym_fire":"/isle-assets/beta/bg_gym_fire.5a98fce1.webp","gym_ice":"/isle-assets/beta/bg_gym_ice.89319ca7.webp","gym_rock":"/isle-assets/beta/bg_gym_rock.1d160997.webp","gym_spirit":"/isle-assets/beta/bg_gym_spirit.2ab9a550.webp","gym_water":"/isle-assets/beta/bg_gym_water.feb374f1.webp","lake":"/isle-assets/beta/bg_lake.894757e9.webp","meadow":"/isle-assets/beta/bg_meadow.d6aa198b.webp","port":"/isle-assets/beta/bg_port.54255018.webp","snow":"/isle-assets/beta/bg_snow.43bd99fa.webp","spirit":"/isle-assets/beta/bg_spirit.f6b520cf.webp","tower":"/isle-assets/beta/bg_tower.0c65bb85.webp","volcano":"/isle-assets/beta/bg_volcano.4c0e2f65.webp"};window.POSES_URL='/isle-assets/beta/poses.4e0129e6.json';window.ART2_URL='/isle-assets/beta/art2.59316ec4.json'
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/isle-assets/beta/game.b314bfeb.js"></script>
+<script type="module" src="/isle-assets/beta/game.c88a802b.js"></script>
 </body>
 </html>
