@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#3a7bd5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23122550'/%3E%3Cpath d='M32 2Q36 28 60 32Q36 36 32 62Q28 36 4 32Q28 28 32 2' fill='%23ffdb56'/%3E%3C/svg%3E">
-<title>灵兽岛 · 测试版</title>
+<title>长风来信 · 测试版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--ink:#2b2d42;--line:#2b2d42;--red:#ef4b4b;--blue:#2458a6;--paper:#fffdf6;font:16px/1.45 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
@@ -40,11 +40,19 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 #legSkip{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;min-height:40px;padding:0 12px;font-size:13px;color:#fdf3d6;background:#fffdf61a;border:2px solid #fdf3d6aa;box-shadow:none}
 #legend i{position:absolute;width:6px;height:6px;border-radius:50%;background:#eaffb0;animation:ff 7s ease-in-out both}
 @keyframes ff{0%{transform:translate(0,0);opacity:.15}50%{opacity:.9}100%{transform:translate(36px,-64px);opacity:.25}}
-.ob-tip{font-size:13px;font-weight:800;margin:0 0 6px}.ob-cv{display:block;margin:0 auto 8px;border:3px solid var(--line);border-radius:12px}.ob-msg{min-height:40px;font-size:14px;font-weight:800;text-align:center}
+.studyPage{margin:0 auto;max-width:420px}
+.ob-cv{display:block;width:100%;height:auto;border:3px solid var(--line);border-radius:12px}
+.ob-msg{font-size:16px;line-height:1.5;min-height:3em;margin:9px 2px 8px;color:var(--line);font-weight:800}
+.studyPage .btns button{flex:1;min-height:46px;padding:6px 4px;font-size:16px}
+@media(max-height:520px) and (orientation:landscape){
+  .studyPage{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;max-width:none;align-items:center}
+  .ob-cv{grid-row:span 2}
+  .ob-msg{margin:0}
+}
 #dlgName{position:absolute;top:-16px;left:14px;background:var(--blue);color:#fff;border:3px solid var(--line);border-radius:10px;padding:0 10px;font-size:14px;font-weight:900}
 #dlgName:empty{display:none}
 #dlgPic{position:absolute;right:10px;bottom:calc(100% - 8px);height:118px;max-width:42%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 4px 0 #0003);pointer-events:none}
-#dlgMore{position:absolute;right:12px;bottom:6px;font-size:14px;animation:bob .6s infinite alternate}
+#dlgMore{position:absolute;right:12px;bottom:7px;width:16px;height:12px;line-height:0;animation:bob .6s infinite alternate}
 @keyframes bob{to{transform:translateY(4px)}}
 #dlgOpts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #dlgOpts button{flex:1 1 40%}
@@ -65,17 +73,17 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 #pbox{width:min(640px,100%);max-height:88vh;display:flex;flex-direction:column;background:var(--paper);border:4px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));text-align:left}
 #ptitle{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;margin-bottom:8px}
 #ptitle span{flex:1}
-#ptitle button{min-height:40px;padding:0 12px;font-size:15px}
+#ptitle button{min-height:44px;padding:0 12px;font-size:15px}
 #pbody{overflow:auto;flex:1;-webkit-overflow-scrolling:touch}
-.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;min-height:40px;padding:2px;font-size:15px}.tabs button.on{background:#ffe27a}
+.tabs{display:flex;gap:6px;margin-bottom:10px}.tabs button{flex:1;min-height:44px;white-space:nowrap;padding:2px;font-size:15px}.tabs button.on{background:#ffe27a}
 .row{display:flex;align-items:center;gap:10px;padding:8px;border:3px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff}
 .row img{width:64px;height:56px;object-fit:contain;flex:none}
 .row .grow{flex:1;min-width:0}
 .row b{font-size:16px}.row small{font-size:12px;font-weight:700;opacity:.75}
 .type{display:inline-block;color:#121424;font-size:12px;font-weight:900;border-radius:6px;padding:0 6px;margin-left:4px;text-shadow:none;vertical-align:2px}
 .row button{min-height:40px;padding:2px 10px;font-size:14px}
-.dex{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.dex>div{border:3px solid var(--line);border-radius:12px;background:#fff;padding:4px;text-align:center;font-size:12px;font-weight:900;cursor:pointer}
+.dex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.dex>button{border:3px solid var(--line);border-radius:12px;background:#fff;padding:4px;text-align:center;font-size:12px;font-weight:900;cursor:pointer}
 .dex img{width:100%;height:58px;object-fit:contain}
 .dex .unseen img{filter:brightness(0);opacity:.18}.dex .seen img{filter:grayscale(1) brightness(1.1);opacity:.55}
 .starters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -83,14 +91,21 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 .starters img{width:100%;height:92px;object-fit:contain}
 .starters b{display:block;font-size:17px}.starters small{font-size:11px;font-weight:700;opacity:.8}
 #toast{position:fixed;left:50%;top:calc(110px + env(safe-area-inset-top));transform:translateX(-50%);z-index:50;background:#ffe27a;border:3px solid var(--line);border-radius:14px;padding:6px 16px;font-weight:900;box-shadow:0 4px 9px #101b3859;pointer-events:none;white-space:nowrap}
-#updBar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:70;background:#ffe27a;border:3px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;cursor:pointer;white-space:nowrap}
+#updBar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:70;background:#ffe27a;border:3px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:900;font-size:14px;cursor:pointer;width:max-content;max-width:94vw;text-align:center}
+#panel:not([hidden])~#updBar{display:none}
+#pad:not([hidden])~#updBar{max-width:calc(100% - 344px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+@media(max-width:530px){
+  #pad:not([hidden])~#updBar{bottom:calc(176px + env(safe-area-inset-bottom));max-width:94vw}
+}
 .badges{display:flex;gap:10px;justify-content:center;margin:6px 0 12px}
 .badges span{width:56px;height:56px;border-radius:50%;border:3px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:26px;background:#ddd;filter:grayscale(1);opacity:.4}
 .badges span.on{filter:none;opacity:1}
-#pad{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:140px;height:140px;z-index:9;touch-action:none;border-radius:50%;background:radial-gradient(circle,#fffdf640 0 55%,#fffdf626 56% 100%);border:3px solid #2b2d4266;box-shadow:inset 0 0 0 10px #fffdf61a}
+#pad,body[data-pad-side=right] #aBtn{left:calc(18px + env(safe-area-inset-left));right:auto}
+#aBtn,body[data-pad-side=right] #pad{right:calc(18px + env(safe-area-inset-right));left:auto}
+#pad{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));width:140px;height:140px;z-index:9;touch-action:none;border-radius:50%;background:radial-gradient(circle,#fffdf640 0 55%,#fffdf626 56% 100%);border:3px solid #2b2d4266;box-shadow:inset 0 0 0 10px #fffdf61a}
 #knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf6,#e9e2d0);border:3px solid var(--line);box-shadow:0 4px 0 var(--line);pointer-events:none;transition:transform .08s ease-out}
 #pad.on #knob{transition:none;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd84a)}
-#aBtn{position:fixed;right:calc(18px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;z-index:9;padding:0;font-size:30px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#b32635;background-image:linear-gradient(#c83e3c,#b32635);color:#fff;text-shadow:0 1px 2px #5d1016}
+#aBtn{position:fixed;bottom:calc(40px + env(safe-area-inset-bottom));width:84px;height:84px;border-radius:50%;z-index:9;padding:0;font-size:30px;line-height:1;display:flex;flex-direction:column;align-items:center;justify-content:center;background-color:#b32635;background-image:linear-gradient(#c83e3c,#b32635);color:#fff;text-shadow:0 1px 2px #5d1016}
 #aBtn small{font-size:12px;margin-top:2px}
 #aBtn.ready{animation:pulse .9s infinite alternate}
 @keyframes pulse{to{transform:scale(1.08);box-shadow:0 4px 0 var(--line),0 0 0 8px #ffe27a88}}
@@ -102,7 +117,7 @@ button.gold{background:linear-gradient(#ffe27a,#f5b82e)}
 .evo b{font-size:12px;font-weight:900;opacity:.75}
 .stat{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;text-align:left}.stat span{width:34px}.stat div{flex:1;height:9px;border-radius:5px;background:#0002;overflow:hidden}.stat div i{display:block;height:100%}
 .dexd .info{text-align:left;font-size:13px;font-weight:700;background:#fff;border:3px solid var(--line);border-radius:12px;padding:8px 10px;margin:8px 0}
-.dex>div{position:relative}.dex .ball{position:absolute;top:2px;right:4px;font-size:11px}
+.dex>button{position:relative}.dex .ball{position:absolute;top:3px;right:3px;width:16px;height:16px}
 /* The opening and the river share a horizon. Characters stand on the near bank. */
 :root{--midnight:#0c1838;--light:#fff5ce;--firefly:#ffdf67}
 button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 7px #255aca}
@@ -112,7 +127,7 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
 #title{background:var(--midnight) var(--river) center / cover no-repeat;overflow:hidden;color:var(--light);isolation:isolate}
 #title:before,#legend.story:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 #title:before{background:linear-gradient(transparent 66%,#06153822 74%,#061532e8 100%)}
-#logo{position:absolute;top:max(calc(5vh + env(safe-area-inset-top)),20px);width:min(86vw,61vh,490px);filter:drop-shadow(0 5px 6px #00133777)}
+#logo{position:absolute;top:max(calc(5vh + env(safe-area-inset-top)),20px);width:min(89vw,72vh,556px);filter:drop-shadow(0 5px 6px #00133777)}
 #logo svg{width:100%;display:block}
 #logo small{display:flex;gap:clamp(6px,1vw,12px);white-space:nowrap;align-items:center;justify-content:center;font-size:clamp(15px,min(4.9vw,2.85vh),25px);font-weight:900;letter-spacing:.12em;text-indent:.12em;text-shadow:0 2px 5px #08234d;color:#fff6cc}
 #logo small:before,#logo small:after{content:"";width:12%;height:2px;background:linear-gradient(90deg,transparent,var(--firefly))}
@@ -278,9 +293,6 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
   .tabs{gap:4px}
   .tabs button{white-space:nowrap;font-size:14px;padding:3px 1px}
 }
-@media(max-width:530px){
-  #writing .afterPause{display:block}
-}
 @media(max-aspect-ratio:4/5) and (max-height:660px){
   #moment.studies[data-scene="study"] #artboard{top:4%;height:calc(66% - env(safe-area-inset-bottom));cursor:default}
 }
@@ -316,6 +328,21 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
   #moment:has(#sketchPage:not([hidden])) #momentActions button{font-size:15px;padding-inline:9px}
 }
 
+/* Two players lift one bucket. On a short screen the hands need the full height. */
+#moment.hoist #artboard.grip{cursor:grab}
+#moment.hoist #artboard.grip:active{cursor:grabbing}
+#moment.hoist #momentText{white-space:pre-line;font-size:clamp(16px,2.2vw,23px);line-height:1.48}
+#moment.hoist #momentUI{bottom:max(calc(3.4% + env(safe-area-inset-bottom)),12px)}
+#moment.hoist #momentText{margin-bottom:clamp(8px,1.8vh,16px)}
+#momentActions button.inkSkip{color:#ffefcf;background:#332337b0;border:1px solid #fbecc087;box-shadow:none;font-size:16px;font-weight:600}
+@media (min-aspect-ratio:3/2) and (max-height:499px) {
+  #moment.hoist #momentUI{left:57%;width:43%;bottom:0;height:100%;align-content:center;padding-inline:2.6vw max(2.6vw,env(safe-area-inset-right));background:linear-gradient(90deg,transparent,#06152a85 32%)}
+  #moment.hoist #momentText{font-size:clamp(16px,2vw,20px);margin-bottom:6vh}
+}
+@media (max-height:540px) and (max-aspect-ratio:3/2) {
+  #moment.hoist #momentText{white-space:normal}
+}
+
 /* The notebook's blue ink and cream paper carry through every decision. */
 #chap small{letter-spacing:clamp(2px,1vw,6px)}
 #toast.bookNotice .glyph{margin-right:7px}
@@ -323,6 +350,7 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
   #toast.bookNotice{top:calc(65px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));left:auto;transform:none;max-width:calc(28vw - 14px);font-size:14px;line-height:1.4;padding:6px 9px}
 }
 .memoryDesk{display:block;position:relative;isolation:isolate}
+.memoryDesk canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .memoryDesk svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 4px #23112469)}
 #pbody .album button{box-shadow:0 3px 6px #462a1638}
 #pbody .album button:active{box-shadow:0 1px 2px #462a1626}
@@ -566,21 +594,141 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
   #moment.creek:before{background:linear-gradient(#1836510f 31%,#0b1e40cb 64%,#081735 97%)}
 }
 
+/* The layout previews pair the same thumb pad and A key as the map. */
+.padSettings{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 2px}
+.padSettings>div{grid-column:1/-1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.padSettings output{font-size:14px;color:#3e4b62;font-weight:650}
+.padSettings button{position:relative;display:grid;justify-items:center;gap:5px;padding:10px 6px}
+.padSettings button[aria-pressed=true]{background:#ffe27a}
+.padSettings button[aria-pressed=true]::after{content:'';position:absolute;top:8px;right:8px;width:11px;height:6px;border:solid var(--ink);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+.padPreview{display:flex;align-items:center;justify-content:space-between;width:86px;height:42px}
+[data-pad=right] .padPreview{flex-direction:row-reverse}
+.padPreview i,.padPreview b{display:grid;place-items:center;border:2px solid var(--line);border-radius:50%;width:27px;height:27px;background:#b32635;color:white;line-height:1}
+.padPreview i{width:40px;height:40px;background:#d8e1ec;border-color:#66718a}
+.padPreview i::before{content:'';width:16px;height:16px;background:var(--paper);border:2px solid var(--line);border-radius:50%;box-shadow:0 2px 3px #242e4655}
+.padSettings button:focus-visible,.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:-6px;box-shadow:none}
+@media(max-width:335px){.tabs{gap:2px}}
+
+/* The fold-out map sits inside the same notebook as the player's own drawing. */
+#pbox:has(.walkbook){width:min(900px,100%);max-height:94vh;max-height:94dvh;background:#fff8e4}
+#pbox:has(.walkbook) #ptitle{margin:0 0 8px}
+.walkbook,.walkIntro,.walkRow,.endTrip,.birdStops{text-align:left}
+.walkbook{font-weight:650;line-height:1.45;color:#293b53}
+.walkbook button:focus-visible,#openIsland:focus-visible{outline:3px solid #2462af;outline-offset:-5px}
+.chartFold{max-width:440px;margin:auto}
+.chartFold svg{display:block;max-width:100%;height:auto}
+.chartFold>p{margin:5px 0 6px;display:flex;align-items:center;gap:7px;font-size:14px}
+.chartFold>p i{width:13px;height:13px;border-radius:50%;background:#ce4829;border:2px solid #fff8e4;box-shadow:0 0 0 1px #69432d;margin:0 2px}
+.walkIntro{margin:4px 0 9px;font-size:15px}
+.walkbook .walkTabs{display:flex;align-items:stretch;border-bottom:2px solid #506980;gap:2px}
+.walkbook .walkTabs button{flex:1;padding:6px 2px;min-height:44px;border:0;border-radius:9px 9px 0 0;background:transparent;box-shadow:none;line-height:1.3;font-size:clamp(14px,4.1vw,16px);font-weight:800;font-variant-numeric:tabular-nums}
+.walkbook .walkTabs b{display:inline-block;font-weight:700}
+.walkbook .walkTabs [aria-pressed="true"]{background:#254e7a;color:white}
+.walkRow,.endTrip{display:flex;gap:9px;align-items:center;padding:12px 1px;border-bottom:1px dashed #baa380}
+.walkRow>div,.endTrip>div{flex:1}
+.walkRow b,.endTrip b{font-weight:850;font-size:17px}
+.walkRow small,.endTrip small,#openIsland small{display:block;opacity:1;color:#485368;font-size:14px;line-height:1.5;font-weight:620}
+.walkRow button,.endTrip button,.birdStops button{flex-shrink:0;border:2px solid #2b4f76;border-radius:10px;box-shadow:0 2px 1px #78472126;background:#fffef3;min-height:44px;padding:5px 12px;font-size:15px;color:#144b86}
+.walkbook.beforeTicket{display:block;max-width:440px;margin:auto}
+.isleCount{font-size:15px;line-height:1.55;padding:12px 0;border-bottom:1px dashed #baa380}
+.isleCount small{color:#485368;font-size:14px}
+.walkRow.recorded{color:#42615a}
+.walkRow.recorded small{color:#516560}
+.walkRow .doneMark{width:29px;flex:none;color:#427763}
+.endTrip{border:0;padding-bottom:20px}
+.endTrip small{color:#854221}
+.birdStops{border-top:1px dashed #baa380;padding:8px 0 12px}
+.birdStops>div{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:6px}
+.birdStops button{font-size:14px;padding:5px 2px}
+#openIsland:has(span){width:100%;text-align:left;color:#194571;background:#fff5d2;border:2px solid #b49455;margin:6px 0 10px;padding:10px 14px}
+#openIsland span{float:right}
+#openIsland small{margin-top:3px}
+@media(min-width:720px){
+  .walkbook{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:23px}
+  .chartFold{position:sticky;top:0;align-self:start;margin:0}
+  .walkbook .walkLog{padding-right:5px}
+  .walkIntro{margin-top:0}
+}
+@media(max-height:554px) and (min-width:720px){
+  .chartFold{position:static}
+  .walkbook{grid-template-columns:minmax(0,.88fr) minmax(0,1.4fr)}
+}
+@media(max-width:355px){
+  #pbox:has(.walkbook){padding-inline:10px}
+  .walkbook .walkTabs button{font-size:14px}
+  .walkRow button,.endTrip button{padding-inline:9px}
+}
+
+/* The last page is kept apart from the overworld, including on reload. */
+.atSea{background:#265179 var(--sea-view) center/cover no-repeat}
+.atSea #cv,.atSea #pad,.atSea #aBtn{visibility:hidden}
+#moment[data-scene="voyage"]::before{background:linear-gradient(transparent 40%,#09356829 61%,#061432de 93%)}
+#postmark{position:absolute;left:max(4vw,calc(50% - 660px));top:48%;transform:translateY(-50%) rotate(-3deg);padding:clamp(18px,2.1vw,30px);width:clamp(310px,30vw,416px);text-align:left;background:linear-gradient(164deg,#fff9db,#ffedbd);border:1px solid #b9976c;box-shadow:0 7px 22px #18234863;color:#433c32;font:700 clamp(18px,1.7vw,24px)/1.45 "Kaiti SC",STKaiti,KaiTi,serif}
+#postmark:before{content:"";position:absolute;inset:6px;border:1px solid #b88143;pointer-events:none}
+#postmark header{display:flex;justify-content:space-between;align-items:center;color:#824029;border-bottom:2px solid #bf7959;padding:0 0 6px;letter-spacing:.08em}
+#postmark header b{font-weight:800}
+#postmark dl{display:grid;grid-template-columns:3em 1fr;font-size:.9em;gap:5px 0;margin:.7em 0}
+#postmark dt{color:#834a30}
+#postmark dd{position:relative;margin:0;border-bottom:1px solid #b9805a77}
+#postmark p{margin:0;color:#254876}
+#postmark em{position:absolute;right:.15em;bottom:-.22em;color:#b8311b;border:3px double;border-radius:50%;padding:.35em .2em;font-style:normal;transform:rotate(-16deg);font-size:.9em;opacity:.9}
+#moment[data-scene="voyage"] #momentText{letter-spacing:.09em}
+@media(max-width:840px) and (max-aspect-ratio:6/5){
+  #postmark{top:56%;left:50%;transform:translate(-50%,-50%) rotate(-2deg);width:min(84vw,382px);font-size:clamp(17px,4.7vw,21px)}
+  #moment[data-scene="voyage"] #momentUI{bottom:max(20px,calc(4vh + env(safe-area-inset-bottom)))}
+}
+@media(max-height:640px) and (max-aspect-ratio:6/5){
+  #postmark{top:51%;font-size:17px;padding:16px 18px}
+  #moment[data-scene="voyage"] #momentText{font-size:16px;letter-spacing:0;margin-bottom:12px}
+}
+@media(max-height:540px) and (min-aspect-ratio:6/5){
+  #postmark{font-size:clamp(14px,3.8vh,18px);width:min(45vw,330px);left:4vw;top:50%;padding:15px 17px}
+  #moment[data-scene="voyage"] #momentUI{right:0;width:50%;bottom:6vh}
+  #moment[data-scene="voyage"] #momentText{letter-spacing:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  #postmark{animation:liftPaper .55s ease-out}
+  @keyframes liftPaper{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
+}
+
+/* Long-distance sightings belong to the world guide. The island can be completed. */
+.dexFilter{display:flex;gap:3px;border-bottom:2px solid #506980}
+.dexFilter button{flex:1;min-height:44px;color:#254e7a;background:#fcf3d9;border:0;box-shadow:none;border-radius:9px 9px 0 0}
+.dexFilter button[aria-pressed=true]{color:white;background:#254e7a}
+.dexIntro{padding:9px 0 12px;font-size:16px}
+.dexIntro small{display:block;font-size:14px;color:#44556d;line-height:1.5;margin-top:3px}
+#pbody .dex>button{display:block;color:var(--line);font-size:14px;line-height:1.45;border:2px solid #8a705c;box-shadow:0 2px 2px #49361d21;background:#fffdf3}
+#pbody .dex>button small{display:block;color:#655542;font-size:12px}
+#pbody .dex img{display:block}
+#pbody .dex .unseen img{opacity:.42}
+#pbody .dexFilter button:focus-visible,#pbody .dex>button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+@media(max-width:390px){.dex{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* The same strokes the player left on the back of Ahe's drawing. */
+#ticketInset .rubbing{display:block;width:min(100%,64vh,344px);height:auto;max-height:31vh;margin:2px auto 9px;background:#fff0ce;color:#6c5a3b;border:1px solid #ba9257;box-shadow:0 2px 4px #54320c22;transform:rotate(-1.3deg)}
+
+#folio.keepLeaf .rubbing,#pbody .memoryDesk.souvenir svg{background:#fff2cf;color:#625439;transform:rotate(-2deg);border:1px solid #ba9257}
+#folio.keepLeaf .rubbing{width:min(89vw,126vh,830px);aspect-ratio:420/206}
+#pbody .memoryDesk.souvenir svg{margin:0;inset:9% 6%;width:88%;height:82%;max-height:none}
+#folio.seaLeaf.july .turtleTown{cursor:pointer}
+@media(max-height:540px) and (orientation:landscape){#folio.keepLeaf .rubbing{width:96%}}
+
 </style>
 <link rel="preload" as="image" href="./isle-assets/beta/vertical.ee188a33.webp" media="(max-aspect-ratio:4/5)">
 <link rel="preload" as="image" href="./isle-assets/beta/river.e2e34c5b.webp" media="not all and (max-aspect-ratio:4/5)">
 </head>
 <body>
-<canvas id="cv" aria-label="灵兽岛"></canvas>
-<div id="load" class="layer"><div>灵兽岛</div><div id="loadTxt" role="status">正在打开灵兽岛…</div><button id="retry" class="gold" hidden>点我重试</button></div>
+<canvas id="cv" aria-label="长风来信"></canvas>
+<div id="load" class="layer"><div>长风来信</div><div id="loadTxt" role="status">正在打开长风来信…</div><button id="retry" class="gold" hidden>点我重试</button></div>
 
 <div id="title" class="layer" hidden>
-  <div id="logo"><svg viewBox="0 0 424 154" role="img" aria-label="灵兽岛" xmlns="http://www.w3.org/2000/svg">
+  <div id="logo"><svg viewBox="0 0 552 158" role="img" aria-label="长风来信" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <g id="isleLetters" stroke-linejoin="round" stroke-linecap="round" fill="none">
-      <path transform="rotate(-6 95 80)" d="M54 32H132V74H51 M59 53H128 M93 86Q89 117 46 128 M94 97Q111 121 138 127 M54 91L63 100 M133 87L122 98"/>
-      <path d="M186 17L197 26 M239 16L228 26 M174 42H249V77H174Z M212 43V77 M176 59H248 M163 93H260 M180 133V110H244V133 M181 131H243"/>
-      <path transform="rotate(5 323 78)" d="M322 20L314 33 M289 80V35H367L364 61Q363 68 347 64 M314 52L320 57 M289 81H380L375 126Q374 136 356 131 M310 93V118 M284 102V119H337V101"/>
+      <path transform="rotate(-5 94 82)" d="M119 22Q106 38 82 47M43 70Q93 68 141 69M66 20V128L96 113M90 71Q106 106 141 122"/>
+      <path transform="rotate(1 212 74)" d="M158 128Q173 112 173 73V27Q209 24 244 25Q239 120 260 129L264 107M188 48Q216 74 232 104M228 47Q220 80 185 109"/>
+      <path transform="rotate(-2 331 81)" d="M293 35Q331 33 372 35M302 51L313 65M363 49L353 65M282 80Q329 78 381 80M332 17V132M324 83Q308 110 281 122M339 82Q353 107 382 118"/>
+      <path transform="rotate(4 458 81)" d="M425 24Q419 45 399 65M416 55V132M464 19L473 26M436 42H511M446 60H500M445 78H499M445 131V97H500V131M445 127H500"/>
     </g>
     <path id="glint" d="M0 -22 Q3 -4 17 0 Q3 3 0 22 Q-3 4 -17 0 Q-3 -4 0 -22Z"/>
   </defs>
@@ -590,9 +738,9 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
   <use href="#isleLetters" stroke="#fff5b5" stroke-width="12" y="-1"/>
   <use href="#isleLetters" stroke="#ffda51" stroke-width="10" y="1"/>
   <g fill="#ffe572" stroke="#132a54" stroke-width="4" stroke-linejoin="round">
-    <use href="#glint" transform="translate(22 68)"/>
-    <use href="#glint" transform="translate(399 33) scale(1.18)"/>
-    <use href="#glint" transform="translate(401 84) scale(.47)"/>
+    <use href="#glint" transform="translate(21 43) scale(.9)"/>
+    <use href="#glint" transform="translate(530 38)"/>
+    <use href="#glint" transform="translate(529 84) scale(.45)"/>
   </g>
 </svg>
 <small>第一章　送一条鱼上山</small></div>
@@ -616,13 +764,13 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
   </div>
 </section>
 
-<div id="hud" hidden><button id="goal"><span id="goalTxt"></span><i>带路</i></button><button aria-label="背包与手册" id="menuBtn" class="tb"></button><button aria-label="切换声音" id="muteBtn" class="tb" aria-keyshortcuts="M"></button></div>
+<div id="hud" hidden><button id="goal"><span id="goalTxt"></span><i>带路</i></button><button aria-label="背包、手册与操作设置" title="背包、手册与操作设置" id="menuBtn" class="tb"></button><button aria-label="切换声音" id="muteBtn" class="tb" aria-keyshortcuts="M"></button></div>
 <div id="pad" hidden><b id="knob"></b></div>
 <button id="aBtn" hidden>A<small>调查</small></button>
 <div id="chap" hidden><small></small><b></b></div>
 <div id="legend" class="layer" hidden><i style="left:14%;top:70%"></i><i style="left:30%;top:22%;animation-delay:-2s"></i><i style="left:72%;top:78%;animation-delay:-4s"></i><i style="left:84%;top:30%;animation-delay:-1s"></i><i style="left:52%;top:86%;animation-delay:-5s"></i><i style="left:8%;top:40%;animation-delay:-3s"></i><p id="legTxt" aria-live="polite"></p><small id="legTip">点击继续</small><button id="legSkip">跳过这段</button></div>
 <div id="zoneToast" hidden></div>
-<div id="dlg" hidden><div id="dlgName"></div><div id="ticketInset" hidden></div><div id="dlgText" aria-live="polite"></div><div id="impact" hidden></div><div id="dlgOpts"></div><div id="dlgMore">▼</div></div>
+<div id="dlg" hidden><div id="dlgName"></div><div id="ticketInset" hidden></div><div id="dlgText" aria-live="polite"></div><div id="impact" hidden></div><div id="dlgOpts"></div><div id="dlgMore" role="img" aria-label="点按继续"><svg aria-hidden="true" width="16" height="12" viewBox="0 0 16 12"><path d="M2 2h12L8 10Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg></div></div>
 <div id="bp" hidden><div id="bmsg"></div><div id="bbtns"></div><button id="fastBtn"></button></div>
 <div id="panel" class="layer" hidden><div id="pbox"><div id="ptitle"><span id="ptxt"></span><button id="pclose">关闭</button></div><div id="pbody"></div></div></div>
 <dialog id="movesheet" aria-labelledby="learnTitle"></dialog>
@@ -630,7 +778,7 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.CHAPTER={"river":"./isle-assets/beta/river.e2e34c5b.webp","grandma":"./isle-assets/beta/grandma.5a8571ab.webp","vertical":"./isle-assets/beta/vertical.ee188a33.webp","reach":"./isle-assets/beta/reach.38cb55f0.webp","morning":"./isle-assets/beta/morning.874c365b.webp","climb":"./isle-assets/beta/climb.f3d3b4f6.webp","summit":"./isle-assets/beta/summit.55f9a444.webp","pool":"./isle-assets/beta/pool.257706c5.webp","voyage":"./isle-assets/beta/voyage.7b878c9e.webp","study":"./isle-assets/beta/study.2c9d38ea.webp","desk":"./isle-assets/beta/desk.38081ee0.webp","stone":"./isle-assets/beta/stone.f2a1f730.webp"};window.PACKS={"heroes":"./isle-assets/beta/heroes.2815cc61.json","inn":"./isle-assets/beta/inn.378d743d.json","island":"./isle-assets/beta/island.b4996a97.json","cast":"./isle-assets/beta/cast.c9a49dbe.json","wild":"./isle-assets/beta/wild.5d1a04ec.json","dex":"./isle-assets/beta/dex.6e4e45e0.json","poses":"./isle-assets/beta/poses.0065e796.json"};window.MUSIC={"river":"./isle-assets/beta/music_river.255cc3f3.mp3","home":"./isle-assets/beta/music_home.7c139009.mp3","field":"./isle-assets/beta/music_field.5b6a564e.mp3","ink":"./isle-assets/beta/music_ink.8b2aa47b.mp3","ridge":"./isle-assets/beta/music_ridge.61f2f7ad.mp3","friend":"./isle-assets/beta/music_friend.23260551.mp3","sky":"./isle-assets/beta/music_sky.b84861ce.mp3","letter":"./isle-assets/beta/music_letter.696f25f9.mp3","duel":"./isle-assets/beta/music_duel.dd48d8ea.mp3","tide":"./isle-assets/beta/music_tide.399b837f.mp3","pier":"./isle-assets/beta/music_pier.75d0ca73.mp3"};window.BUILD_ID='20261221224512';window.BGS={"meadow":"./isle-assets/beta/bg_meadow.d6aa198b.webp","port":"./isle-assets/beta/bg_port.54255018.webp"}
+window.PP_CHANNEL='beta';window.CHAPTER={"river":"./isle-assets/beta/river.e2e34c5b.webp","grandma":"./isle-assets/beta/grandma.5a8571ab.webp","vertical":"./isle-assets/beta/vertical.ee188a33.webp","reach":"./isle-assets/beta/reach.38cb55f0.webp","morning":"./isle-assets/beta/morning.874c365b.webp","climb":"./isle-assets/beta/climb.f3d3b4f6.webp","summit":"./isle-assets/beta/summit.55f9a444.webp","pool":"./isle-assets/beta/pool.257706c5.webp","voyage":"./isle-assets/beta/voyage.7b878c9e.webp","study":"./isle-assets/beta/study.2c9d38ea.webp","desk":"./isle-assets/beta/desk.38081ee0.webp","stone":"./isle-assets/beta/stone.f2a1f730.webp"};window.PACKS={"heroes":"./isle-assets/beta/heroes.2815cc61.json","inn":"./isle-assets/beta/inn.378d743d.json","island":"./isle-assets/beta/island.8134c58b.json","cast":"./isle-assets/beta/cast.c7a92897.json","wild":"./isle-assets/beta/wild.ee3b1ebc.json","dex":"./isle-assets/beta/dex.6e4e45e0.json","poses":"./isle-assets/beta/poses.0065e796.json"};window.MUSIC={"river":"./isle-assets/beta/music_river.255cc3f3.mp3","home":"./isle-assets/beta/music_home.7c139009.mp3","field":"./isle-assets/beta/music_field.5b6a564e.mp3","ink":"./isle-assets/beta/music_ink.8b2aa47b.mp3","ridge":"./isle-assets/beta/music_ridge.61f2f7ad.mp3","friend":"./isle-assets/beta/music_friend.23260551.mp3","sky":"./isle-assets/beta/music_sky.b84861ce.mp3","letter":"./isle-assets/beta/music_letter.696f25f9.mp3","duel":"./isle-assets/beta/music_duel.dd48d8ea.mp3","tide":"./isle-assets/beta/music_tide.399b837f.mp3","pier":"./isle-assets/beta/music_pier.75d0ca73.mp3"};window.BUILD_ID='20261222014023';window.BGS={"meadow":"./isle-assets/beta/bg_meadow.d6aa198b.webp"}
 window.isleError=message=>{
   const loading=document.getElementById('load'),retry=document.getElementById('retry')
   loading.hidden=retry.hidden=false
@@ -642,6 +790,6 @@ window.addEventListener('error',e=>{if(e.message)window.isleError('游戏运行�
 window.addEventListener('unhandledrejection',e=>window.isleError(e.reason?.message||'游戏运行出错，请重新打开。'))
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="./isle-assets/beta/game.f61f8838.js" onerror="window.isleError('游戏没有下载完成，请检查网络。')"></script>
+<script type="module" src="./isle-assets/beta/game.9373af0f.js" onerror="window.isleError('游戏没有下载完成，请检查网络。')"></script>
 </body>
 </html>
