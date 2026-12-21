@@ -317,6 +317,7 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
 }
 
 /* The notebook's blue ink and cream paper carry through every decision. */
+#chap small{letter-spacing:clamp(2px,1vw,6px)}
 #toast.bookNotice .glyph{margin-right:7px}
 @media(orientation:landscape) and (max-height:540px){
   #toast.bookNotice{top:calc(65px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));left:auto;transform:none;max-width:calc(28vw - 14px);font-size:14px;line-height:1.4;padding:6px 9px}
@@ -547,6 +548,7 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
 #moment.creek{display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto;justify-items:center;padding:calc(16px + env(safe-area-inset-top)) 0 calc(max(5vh,20px) + env(safe-area-inset-bottom))}
 #moment.creek:before{background:linear-gradient(#18365116 46%,#0b1e40bd 76%,#081735 96%)}
 #moment.creek #artboard{position:relative;contain:size;min-width:0;inset:0;transform:none;width:100%;height:100%;grid-row:1;min-height:0}
+#moment.creek .drip{cursor:pointer}
 #moment.creek .pull{cursor:grab}
 #moment.creek .pull:active{cursor:grabbing}
 #moment.creek #momentUI{position:relative;bottom:auto;padding-inline:max(16px,env(safe-area-inset-left));grid-row:2}
@@ -628,7 +630,7 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.CHAPTER={"river":"./isle-assets/beta/river.e2e34c5b.webp","grandma":"./isle-assets/beta/grandma.5a8571ab.webp","vertical":"./isle-assets/beta/vertical.ee188a33.webp","reach":"./isle-assets/beta/reach.38cb55f0.webp","morning":"./isle-assets/beta/morning.874c365b.webp","climb":"./isle-assets/beta/climb.f3d3b4f6.webp","summit":"./isle-assets/beta/summit.55f9a444.webp","pool":"./isle-assets/beta/pool.257706c5.webp","voyage":"./isle-assets/beta/voyage.7b878c9e.webp","study":"./isle-assets/beta/study.2c9d38ea.webp","desk":"./isle-assets/beta/desk.38081ee0.webp","stone":"./isle-assets/beta/stone.f2a1f730.webp"};window.PACKS={"heroes":"./isle-assets/beta/heroes.2815cc61.json","inn":"./isle-assets/beta/inn.acc5a088.json","island":"./isle-assets/beta/island.b4996a97.json","cast":"./isle-assets/beta/cast.ff8f727e.json","wild":"./isle-assets/beta/wild.5d1a04ec.json","dex":"./isle-assets/beta/dex.6e4e45e0.json","poses":"./isle-assets/beta/poses.0065e796.json"};window.MUSIC={"river":"./isle-assets/beta/music_river.255cc3f3.mp3","home":"./isle-assets/beta/music_home.7c139009.mp3","field":"./isle-assets/beta/music_field.5b6a564e.mp3","ink":"./isle-assets/beta/music_ink.8b2aa47b.mp3","ridge":"./isle-assets/beta/music_ridge.61f2f7ad.mp3","friend":"./isle-assets/beta/music_friend.23260551.mp3","sky":"./isle-assets/beta/music_sky.b84861ce.mp3","letter":"./isle-assets/beta/music_letter.696f25f9.mp3","duel":"./isle-assets/beta/music_duel.dd48d8ea.mp3","tide":"./isle-assets/beta/music_tide.399b837f.mp3","pier":"./isle-assets/beta/music_pier.75d0ca73.mp3"};window.BUILD_ID='20261221210654';window.BGS={"meadow":"./isle-assets/beta/bg_meadow.d6aa198b.webp","port":"./isle-assets/beta/bg_port.54255018.webp"}
+window.PP_CHANNEL='beta';window.CHAPTER={"river":"./isle-assets/beta/river.e2e34c5b.webp","grandma":"./isle-assets/beta/grandma.5a8571ab.webp","vertical":"./isle-assets/beta/vertical.ee188a33.webp","reach":"./isle-assets/beta/reach.38cb55f0.webp","morning":"./isle-assets/beta/morning.874c365b.webp","climb":"./isle-assets/beta/climb.f3d3b4f6.webp","summit":"./isle-assets/beta/summit.55f9a444.webp","pool":"./isle-assets/beta/pool.257706c5.webp","voyage":"./isle-assets/beta/voyage.7b878c9e.webp","study":"./isle-assets/beta/study.2c9d38ea.webp","desk":"./isle-assets/beta/desk.38081ee0.webp","stone":"./isle-assets/beta/stone.f2a1f730.webp"};window.PACKS={"heroes":"./isle-assets/beta/heroes.2815cc61.json","inn":"./isle-assets/beta/inn.378d743d.json","island":"./isle-assets/beta/island.b4996a97.json","cast":"./isle-assets/beta/cast.c9a49dbe.json","wild":"./isle-assets/beta/wild.5d1a04ec.json","dex":"./isle-assets/beta/dex.6e4e45e0.json","poses":"./isle-assets/beta/poses.0065e796.json"};window.MUSIC={"river":"./isle-assets/beta/music_river.255cc3f3.mp3","home":"./isle-assets/beta/music_home.7c139009.mp3","field":"./isle-assets/beta/music_field.5b6a564e.mp3","ink":"./isle-assets/beta/music_ink.8b2aa47b.mp3","ridge":"./isle-assets/beta/music_ridge.61f2f7ad.mp3","friend":"./isle-assets/beta/music_friend.23260551.mp3","sky":"./isle-assets/beta/music_sky.b84861ce.mp3","letter":"./isle-assets/beta/music_letter.696f25f9.mp3","duel":"./isle-assets/beta/music_duel.dd48d8ea.mp3","tide":"./isle-assets/beta/music_tide.399b837f.mp3","pier":"./isle-assets/beta/music_pier.75d0ca73.mp3"};window.BUILD_ID='20261221224512';window.BGS={"meadow":"./isle-assets/beta/bg_meadow.d6aa198b.webp","port":"./isle-assets/beta/bg_port.54255018.webp"}
 window.isleError=message=>{
   const loading=document.getElementById('load'),retry=document.getElementById('retry')
   loading.hidden=retry.hidden=false
@@ -640,6 +642,6 @@ window.addEventListener('error',e=>{if(e.message)window.isleError('游戏运行�
 window.addEventListener('unhandledrejection',e=>window.isleError(e.reason?.message||'游戏运行出错，请重新打开。'))
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="./isle-assets/beta/game.52321ee0.js" onerror="window.isleError('游戏没有下载完成，请检查网络。')"></script>
+<script type="module" src="./isle-assets/beta/game.f61f8838.js" onerror="window.isleError('游戏没有下载完成，请检查网络。')"></script>
 </body>
 </html>
