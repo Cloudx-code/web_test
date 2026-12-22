@@ -269,7 +269,7 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
 @media(max-height:550px){
   #momentUI{bottom:calc(12px + env(safe-area-inset-bottom))}
   #momentText{font-size:16px;line-height:1.36;margin-bottom:8px}
-  #momentActions button{min-height:42px;font-size:15px;padding-block:5px}
+  #momentActions button{min-height:44px;font-size:15px;padding-block:5px}
   #moment[data-scene="stone"] #artboard,#moment[data-scene="study"] #artboard{top:0;height:72%}
   #writing{--rule:min(7.8vh,34px);top:36%;width:min(84vw,120vh);font-size:clamp(14px,4.3vh,19px);padding-block:calc(var(--rule) * .7);min-height:55vh;padding-inline:4vw}
   #writing .kai{margin-top:2px}
@@ -300,6 +300,12 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
 #dlgOpts:empty{display:none}
 #legSkip{min-height:44px}
 #dlgMore{pointer-events:none}
+/* Keep the bell, the artist and the threshold in the same shot. */
+@media (min-aspect-ratio:2/3), (max-height:480px){
+  #dlg.atDoor{top:calc(22px + env(safe-area-inset-top));bottom:auto;width:min(500px,calc(100% - 24px))}
+  #dlg.atDoor:has(#dlgPic:not([hidden])){padding-right:114px}
+  #dlg.atDoor #dlgPic{height:76px;bottom:7px;right:28px;max-width:78px}
+}
 /* Outbound crossing and the punched stub in the trainer's notebook. */
 .ticket{display:flex;gap:clamp(6px,2.3vw,18px);align-items:center;margin:3px 0 10px;padding:8px 12px;background:#e1f3f1;color:#1a4862;border:2px solid #387091;box-shadow:inset 0 0 0 3px #f7fff2;border-radius:8px;font-weight:700}
 .ticket svg{width:clamp(50px,12vw,82px);flex:0 0 auto}
@@ -341,6 +347,14 @@ button:focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0
 }
 @media (max-height:540px) and (max-aspect-ratio:3/2) {
   #moment.hoist #momentText{white-space:normal}
+}
+
+/* A second start point belongs to the title after the voyage. */
+#moment.retell #momentText {white-space:pre-line}
+@media(max-width:520px){
+  #moment.retell #momentActions{display:grid;grid-template-columns:1fr;gap:10px}
+  #moment.retell #momentActions button{min-width:min(15em,80vw)}
+  #moment.retell:before{background:linear-gradient(transparent 32%,#0b1637c9 72%,#061538e8)}
 }
 
 /* The notebook's blue ink and cream paper carry through every decision. */
@@ -713,6 +727,127 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
 #folio.seaLeaf.july .turtleTown{cursor:pointer}
 @media(max-height:540px) and (orientation:landscape){#folio.keepLeaf .rubbing{width:96%}}
 
+/* Loose printer's proof tucked inside the atlas. */
+#folio.proofLeaf svg,.entry .galley,.entry .tracePair {
+  width:min(89vw,87vh,700px);
+  aspect-ratio:452/313;
+  background:#fff2cd;
+  transform:rotate(-1.4deg);
+}
+#folio.proofLeaf .tracePair,.entry .tracePair{aspect-ratio:460/228;transform:rotate(1.45deg)}
+#moment:has(.proofLeaf) #momentText {white-space:pre-line;line-height:1.52}
+#moment:has(.proofLeaf) #momentUI{padding-top:24px}
+.entry .galley,.entry .tracePair{display:block;transform:none;width:min(98%,444px);margin:12px auto 2px;border:1px solid #ab935e}
+#moment.shallows #artboard{cursor:crosshair}
+#moment.shallows #momentText{white-space:pre-line}
+#moment.shallows #momentActions button[aria-pressed="true"]{background:#e0f2ff;color:#102540}
+@media (max-height:540px) and (orientation:landscape){
+  #folio.proofLeaf svg{width:96%}
+  #moment:has(.proofLeaf) #momentUI{padding-top:0}
+}
+@media (max-width:370px) and (min-height:500px){
+  #moment:has(.proofLeaf){padding-top:8%;padding-bottom:max(22px,env(safe-area-inset-bottom))}
+  #moment:has(.proofLeaf) #momentText{font-size:16px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .freshPrint .imprint{animation:writeCredit .85s ease-out backwards}
+  .takingTrace .graphite{animation:tracePair 1.58s ease-out backwards}
+  @keyframes writeCredit{0%{clip-path:inset(0 55% 0 0)}84%{clip-path:inset(0 17% 0 0)}100%{clip-path:inset(0)}}
+  @keyframes tracePair{0%{clip-path:inset(0 99% 0 0)}70%{clip-path:inset(0 27% 0 0)}100%{clip-path:inset(0)}}
+}
+
+/* The first copy and the inn's worn index share a physical margin. */
+#folio .galley{transform-origin:50% 50%;user-select:none}
+#folio.proofLeaf svg.directory{background:#f5e5ba}
+#folio.proofLeaf .updrop{transform:translate(347px,171px)}
+#folio.proofLeaf.damp svg{transform:rotate(69deg) scale(.73)}
+#folio.proofLeaf.damp .updrop{transform:translate(321px,177px)}
+@media (prefers-reduced-motion:no-preference){
+  .freshPrint .silverDust {animation:newSilver 1.48s ease-out}
+  #folio.proofLeaf.unseal .galley{animation:slideProof .58s ease-out backwards}
+  #folio.proofLeaf .addFish{animation:writeCredit .91s ease-in forwards}
+  #folio.proofLeaf.damp svg{transition:transform .48s ease-in-out}
+  #folio.proofLeaf.damp .updrop{transition:transform .87s .38s ease-out}
+  @keyframes newSilver{0%,100%{filter:brightness(1)}30%{filter:brightness(1.17) drop-shadow(1px 0 6px #dcffff)}}
+  @keyframes slideProof{0%{opacity:.35;transform:translateY(20px) rotate(4deg)}}
+}
+@media (max-height:570px) and (orientation:landscape){
+  #folio.proofLeaf.damp svg{transform:rotate(62deg) scale(.59)}
+}
+
+#moment.hoist[data-crossing] #momentActions button{min-width:0}
+#moment.hoist[data-crossing] #momentText{margin-bottom:12px;max-width:26em}
+#moment.hoist[data-crossing^="look-"] #momentText{font-size:clamp(17px,2.1vw,22px)}
+#moment.hoist[data-crossing] #momentText .effectLine{margin:9px auto 0;max-width:33em;font-size:clamp(14px,1.56vw,17px);color:#e5f3ff}
+#moment.hoist[data-crossing] .effectLine b{color:#ffe794}
+#moment.hoist[data-crossing="look-cloud"] #artboard{cursor:grab}
+@media (max-width:535px){
+  #moment.hoist[data-crossing] #momentActions{gap:8px}
+  #moment.hoist[data-crossing] #momentActions button{padding-inline:11px}
+  #moment.hoist[data-crossing^="look"] #momentUI{padding-inline:10px}
+  #moment.hoist[data-crossing^="look-"] #momentText{max-width:22em}
+}
+@media (max-height:650px) and (max-width:535px), (max-height:380px) and (orientation:landscape){
+  #moment.hoist[data-crossing^="look-"] #momentText{font-size:16px;line-height:1.36}
+  #moment.hoist[data-crossing] #momentText .effectLine{font-size:13px;line-height:1.42;gap:6px}
+  #moment.hoist[data-crossing] #momentActions button{font-size:15px;min-height:44px;padding-inline:8px}
+  #moment.hoist[data-crossing] #momentActions{gap:7px}
+}
+
+/* In a narrow side column keep directional controls aligned with the scene.
+   The middle gate button is initially hidden when someone is knocking. */
+@media (max-height:480px) and (min-aspect-ratio:1/1) {
+  #moment.livewell #momentActions:has(button:nth-child(3)) {
+    display:grid;
+    width:min(100%,390px);
+    grid-template-columns:1fr 1.2fr 1fr;
+    gap:8px;
+  }
+  #moment.livewell #momentActions:has(button:nth-child(3)) button {
+    padding-inline:2px;
+    min-width:0;
+    min-height:48px;
+  }
+  #moment.livewell #momentActions button:nth-child(3) { grid-column:3 }
+}
+
+/* The slots remain in the landscape. The four controls below it do the
+   same work for players who can't point at a particular piece of bark. */
+#moment.creek.rill{gap:0;align-items:stretch;padding:0;grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
+#moment.creek.rill::before{background:#091936}
+#moment.rill #momentUI{grid-column:1;grid-row:2;gap:clamp(8px,1.6vh,16px);padding:4px max(10px,env(safe-area-inset-right)) max(18px,calc(env(safe-area-inset-bottom) + 10px)) max(10px,env(safe-area-inset-left))}
+#moment.rill #momentText{font-size:clamp(16px,2.1vw,22px);min-height:3em;line-height:1.5;margin:0;max-width:27em;white-space:pre-line}
+#moment.rill #momentActions{min-height:50px;gap:clamp(6px,1.9vw,14px)}
+#moment.rill #momentActions button{min-width:0;padding-inline:clamp(8px,2.2vw,25px);font-size:clamp(16px,1.8vw,19px)}
+#moment.rill #momentActions button:disabled{color:#33435a;background:#c3cfdd;border-color:#72819a;opacity:1;box-shadow:none;cursor:default}
+#moment.rill #momentActions button:focus-visible{outline-offset:2px}
+@media(max-width:365px){
+  #moment.rill #momentActions button{padding-inline:5px;font-size:15px}
+}
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+  #moment.creek.rill{grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);grid-template-rows:100%}
+  #moment.rill #momentUI{grid-column:2;grid-row:1;align-content:center;gap:14px;padding:10px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) 5px}
+  #moment.rill #momentText{white-space:normal;min-height:4.5em}
+  #moment.rill #momentActions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,296px);min-height:104px}
+  #moment.rill #momentActions button{padding-inline:4px;font-size:16px}
+  #moment.rill #momentActions button:only-child{grid-column:1/-1}
+}
+
+#moment.underhill::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(transparent 64%,#03133069 76%,#031332ee 96%)}
+#moment.underhill #momentUI{bottom:max(18px,calc(3vh + env(safe-area-inset-bottom)));padding-inline:max(9px,env(safe-area-inset-left))}
+#moment.underhill #momentText{font-size:clamp(16px,2.1vw,22px);line-height:1.45;white-space:pre-line;margin-bottom:clamp(9px,1.8vh,17px)}
+#moment.underhill #momentActions button{min-width:clamp(80px,20vw,142px);min-height:48px;padding-inline:clamp(10px,2.6vw,24px)}
+#moment.underhill #momentActions button:disabled{opacity:1;background:#214465;color:#d8efff;border-color:#6c90a8;box-shadow:none;cursor:default}
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+  #moment.underhill::after{background:linear-gradient(90deg,transparent 45%,#041837bb 65%,#051332ec)}
+  #moment.underhill #momentUI{left:58%;width:42%;height:100%;align-content:center;bottom:0;padding:8px max(10px,env(safe-area-inset-right)) 8px 4px}
+  #moment.underhill #momentText{white-space:normal;margin-bottom:16px}
+  #moment.underhill #momentActions{gap:7px;width:100%;display:grid;justify-items:center}
+  #moment.underhill #momentActions button{min-width:68%;max-width:100%}
+  #moment.underhill #momentActions:has(button:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px}
+  #moment.underhill #momentActions:has(button:nth-child(3)) button{width:100%;min-width:0;padding-inline:2px}
+}
+
 </style>
 <link rel="preload" as="image" href="./isle-assets/beta/vertical.ee188a33.webp" media="(max-aspect-ratio:4/5)">
 <link rel="preload" as="image" href="./isle-assets/beta/river.e2e34c5b.webp" media="not all and (max-aspect-ratio:4/5)">
@@ -743,7 +878,7 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
     <use href="#glint" transform="translate(529 84) scale(.45)"/>
   </g>
 </svg>
-<small>第一章　送一条鱼上山</small></div>
+<small>第一章　只有一行的岛</small></div>
   <div id="heroes"></div>
   <div id="play">
     <button id="contBtn" class="gold" hidden>继续冒险</button>
@@ -778,7 +913,7 @@ button.moveRow{padding-right:34px;scroll-margin:6px}
 <div id="updBar" hidden>发现新版本，点我更新（进度已自动保存）</div>
 
 <script>
-window.PP_CHANNEL='beta';window.CHAPTER={"river":"./isle-assets/beta/river.e2e34c5b.webp","grandma":"./isle-assets/beta/grandma.5a8571ab.webp","vertical":"./isle-assets/beta/vertical.ee188a33.webp","reach":"./isle-assets/beta/reach.38cb55f0.webp","morning":"./isle-assets/beta/morning.874c365b.webp","climb":"./isle-assets/beta/climb.f3d3b4f6.webp","summit":"./isle-assets/beta/summit.55f9a444.webp","pool":"./isle-assets/beta/pool.257706c5.webp","voyage":"./isle-assets/beta/voyage.7b878c9e.webp","study":"./isle-assets/beta/study.2c9d38ea.webp","desk":"./isle-assets/beta/desk.38081ee0.webp","stone":"./isle-assets/beta/stone.f2a1f730.webp"};window.PACKS={"heroes":"./isle-assets/beta/heroes.2815cc61.json","inn":"./isle-assets/beta/inn.378d743d.json","island":"./isle-assets/beta/island.8134c58b.json","cast":"./isle-assets/beta/cast.c7a92897.json","wild":"./isle-assets/beta/wild.ee3b1ebc.json","dex":"./isle-assets/beta/dex.6e4e45e0.json","poses":"./isle-assets/beta/poses.0065e796.json"};window.MUSIC={"river":"./isle-assets/beta/music_river.255cc3f3.mp3","home":"./isle-assets/beta/music_home.7c139009.mp3","field":"./isle-assets/beta/music_field.5b6a564e.mp3","ink":"./isle-assets/beta/music_ink.8b2aa47b.mp3","ridge":"./isle-assets/beta/music_ridge.61f2f7ad.mp3","friend":"./isle-assets/beta/music_friend.23260551.mp3","sky":"./isle-assets/beta/music_sky.b84861ce.mp3","letter":"./isle-assets/beta/music_letter.696f25f9.mp3","duel":"./isle-assets/beta/music_duel.dd48d8ea.mp3","tide":"./isle-assets/beta/music_tide.399b837f.mp3","pier":"./isle-assets/beta/music_pier.75d0ca73.mp3"};window.BUILD_ID='20261222014023';window.BGS={"meadow":"./isle-assets/beta/bg_meadow.d6aa198b.webp"}
+window.PP_CHANNEL='beta';window.NORTH='./isle-assets/beta/north.557aa9aa.js';window.CHAPTER={"river":"./isle-assets/beta/river.e2e34c5b.webp","grandma":"./isle-assets/beta/grandma.5a8571ab.webp","vertical":"./isle-assets/beta/vertical.ee188a33.webp","reach":"./isle-assets/beta/reach.38cb55f0.webp","morning":"./isle-assets/beta/morning.874c365b.webp","climb":"./isle-assets/beta/climb.f3d3b4f6.webp","summit":"./isle-assets/beta/summit.55f9a444.webp","pool":"./isle-assets/beta/pool.257706c5.webp","voyage":"./isle-assets/beta/voyage.7b878c9e.webp","study":"./isle-assets/beta/study.2c9d38ea.webp","desk":"./isle-assets/beta/desk.38081ee0.webp","stone":"./isle-assets/beta/stone.f2a1f730.webp"};window.PACKS={"heroes":"./isle-assets/beta/heroes.2815cc61.json","inn":"./isle-assets/beta/inn.378d743d.json","island":"./isle-assets/beta/island.8134c58b.json","cast":"./isle-assets/beta/cast.c7a92897.json","wild":"./isle-assets/beta/wild.ee3b1ebc.json","dex":"./isle-assets/beta/dex.6e4e45e0.json","poses":"./isle-assets/beta/poses.0065e796.json"};window.MUSIC={"river":"./isle-assets/beta/music_river.255cc3f3.mp3","home":"./isle-assets/beta/music_home.7c139009.mp3","field":"./isle-assets/beta/music_field.5b6a564e.mp3","ink":"./isle-assets/beta/music_ink.8b2aa47b.mp3","ridge":"./isle-assets/beta/music_ridge.61f2f7ad.mp3","friend":"./isle-assets/beta/music_friend.23260551.mp3","sky":"./isle-assets/beta/music_sky.b84861ce.mp3","letter":"./isle-assets/beta/music_letter.696f25f9.mp3","duel":"./isle-assets/beta/music_duel.dd48d8ea.mp3","tide":"./isle-assets/beta/music_tide.399b837f.mp3","pier":"./isle-assets/beta/music_pier.75d0ca73.mp3"};window.BUILD_ID='20261222133219';window.BGS={"meadow":"./isle-assets/beta/bg_meadow.d6aa198b.webp"}
 window.isleError=message=>{
   const loading=document.getElementById('load'),retry=document.getElementById('retry')
   loading.hidden=retry.hidden=false
@@ -790,6 +925,6 @@ window.addEventListener('error',e=>{if(e.message)window.isleError('游戏运行�
 window.addEventListener('unhandledrejection',e=>window.isleError(e.reason?.message||'游戏运行出错，请重新打开。'))
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="./isle-assets/beta/game.9373af0f.js" onerror="window.isleError('游戏没有下载完成，请检查网络。')"></script>
+<script type="module" src="./isle-assets/beta/game.06f6ce35.js" onerror="window.isleError('游戏没有下载完成，请检查网络。')"></script>
 </body>
 </html>
