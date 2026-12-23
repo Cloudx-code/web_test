@@ -3,44 +3,50 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#20303a">
+<meta name="theme-color" content="#f3dfb8">
 <title>玩法试验场 · 测试版</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{font:16px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#fff}
-html,body{margin:0;height:100%;overflow:hidden;background:#20303a;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+:root{--ink:#4a3a2c;--cream:#fff4dc;font:16px/1.5 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+html,body{margin:0;height:100%;overflow:hidden;background:#f3dfb8;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 [hidden]{display:none!important}
-button{font:inherit;font-weight:900;color:#1b2327;background:#ffb03c;border:0;border-radius:12px;min-height:50px;padding:6px 24px;font-size:18px;cursor:pointer;touch-action:manipulation}
-button.g{background:#5b7480;color:#fff}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-#menu,#mid{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom));overflow-y:auto}
-#menu{background:#20303a}#menu>*{width:100%;max-width:440px}
-h1{margin:0;font-size:30px;line-height:1.2}#menu>p{margin:6px 0 14px;font-size:15px;font-weight:600;color:#c9d6dc}
-.gm{width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:#fff7e6;margin-bottom:12px;padding:14px;min-height:104px;border-radius:16px;white-space:normal}
-.gm i{font-style:normal;font-size:50px;line-height:1;flex:none;width:58px;text-align:center}.gm b{display:block;font-size:22px;line-height:1.25}.gm span{display:block;font-size:15px;font-weight:600;line-height:1.4}.gm small{display:block;font-size:13px;font-weight:700;color:#a0560a;margin-top:4px}
-#ver{text-align:center;font-size:12px;color:#9fb2bb;margin-top:auto;padding-top:8px}
-#mid{justify-content:center;background:#10181dcc}
-.panel{background:#20303a;border-radius:18px;padding:20px;width:min(380px,92vw);text-align:center}
-.panel h2{margin:0;font-size:28px;line-height:1.3}.panel p{margin:8px 0 16px;font-size:16px;font-weight:600;color:#dbe6ea}
-#rows{display:flex;justify-content:center;gap:22px;margin:14px 0}#rows div{font-size:13px;color:#c9d6dc}#rows b{display:block;font-size:22px;color:#ffcf3f;line-height:1.3}
-.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.ib{position:fixed;z-index:6;top:calc(6px + env(safe-area-inset-top));right:8px;width:42px;min-height:42px;padding:0;background:#10181d99;color:#fff;font-size:17px;border-radius:10px}#mute{right:56px}
-#toast{position:fixed;z-index:8;top:calc(108px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#1b2327;color:#fff;font-weight:900;font-size:19px;border-radius:12px;padding:8px 18px;white-space:nowrap;pointer-events:none;transition:opacity .2s}
-#load{position:fixed;inset:0;z-index:20;background:#20303a;display:grid;place-items:center;font-weight:900;text-align:center}
+button{font:inherit;font-weight:900;color:#fff;background:#ff9f1a;border:0;border-radius:15px;min-height:52px;padding:6px 26px;font-size:19px;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 0 #c46d08;text-shadow:0 1px 2px #8a4a0088}
+button.g{background:#4fb0ea;box-shadow:0 5px 0 #2a7fb8;text-shadow:0 1px 2px #12507a88}
+button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #c46d08}button:disabled{background:#b5a691;box-shadow:0 5px 0 #7e705c}button:focus-visible{outline:3px solid #4a3a2c;outline-offset:2px}
+#menu,#mid{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;padding:calc(18px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overflow-y:auto}
+#menu{background:#f3dfb8;-webkit-overflow-scrolling:touch;touch-action:pan-y}#menu>*{width:100%;max-width:460px;flex:none}
+h1{margin:0;font-size:32px;line-height:1.2;font-weight:900}#menu>p{margin:4px 0 14px;font-size:15px;font-weight:700;color:#7a6248}
+.gm{display:block;width:100%;padding:0;text-align:left;background:var(--cream);color:var(--ink);text-shadow:none;border-radius:20px;overflow:hidden;margin-bottom:18px;box-shadow:0 6px 0 #d2ae76}
+.gm:active:not(:disabled){box-shadow:0 2px 0 #d2ae76}.gm img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;background:#e2c898}
+.gm div{padding:10px 16px 13px}.gm b{display:block;font-size:23px;line-height:1.3}.gm span{display:block;font-size:15px;font-weight:700;line-height:1.4;color:#6b553e}.gm small{display:block;font-size:13px;font-weight:700;color:#b8660b;margin-top:3px}
+#ver{text-align:center;font-size:12px;color:#8a6f4e}
+#mid{justify-content:center;background:#2a1a0e99}
+.panel{background:var(--cream);border-radius:24px;padding:0 20px 24px;width:min(390px,94vw);text-align:center;box-shadow:0 8px 0 #c79f66,0 20px 50px #0006;overflow:hidden;flex:none}
+#pic{display:block;width:calc(100% + 40px);margin:0 -20px;aspect-ratio:2/1;object-fit:cover}
+.panel h2{margin:16px 0 0;font-size:30px;line-height:1.3;font-weight:900}.panel p{margin:8px 0 18px;font-size:16px;font-weight:700;color:#6b553e}
+#rows{display:flex;justify-content:center;gap:10px;margin:14px 0}#rows div{flex:1;font-size:13px;font-weight:700;color:#8a6f4e;background:#f8e5c0;border-radius:14px;padding:9px 4px}#rows b{display:flex;align-items:center;justify-content:center;min-height:38px;font-size:19px;color:#b8660b;line-height:1.2}#rows img{height:38px}#mp img{height:24px;vertical-align:-6px}
+.btns{display:flex;gap:12px;justify-content:center}.btns button{flex:1;padding:6px 10px}
+.ib{position:fixed;z-index:6;top:calc(7px + env(safe-area-inset-top));right:8px;width:42px;min-height:40px;padding:0;background:var(--cream);color:var(--ink);text-shadow:none;border-radius:13px;box-shadow:0 3px 0 #a9854f;display:grid;place-items:center}.ib:active:not(:disabled){box-shadow:0 1px 0 #a9854f;transform:translateY(2px)}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#mute{right:56px}
+#toast{position:fixed;z-index:8;top:calc(122px + env(safe-area-inset-top));left:0;right:0;margin:auto;width:max-content;max-width:92vw;display:flex;align-items:center;gap:8px;background:var(--cream);color:var(--ink);font-weight:900;font-size:19px;border-radius:16px;padding:6px 18px 6px 12px;pointer-events:none;box-shadow:0 4px 0 #c79f66,0 8px 20px #0004;animation:pop .25s cubic-bezier(.2,1.6,.4,1)}#toast img{height:40px;margin:-2px 0}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+#load{position:fixed;inset:0;z-index:20;background:#f3dfb8;display:grid;place-items:center;font-weight:900;text-align:center}
+@media(prefers-reduced-motion:reduce){#toast{animation:none}}
 </style>
 </head>
 <body>
 <canvas id="cv" aria-label="游戏画面"></canvas>
-<button id="back" class="ib" aria-label="退出" hidden>✕</button><button id="mute" class="ib" aria-label="声音" hidden>🔊</button>
+<button id="back" class="ib" aria-label="退出" hidden><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="mute" class="ib" aria-label="声音" hidden></button>
 <div id="toast" hidden></div>
-<div id="menu"><h1>玩法试验场</h1><p>三个粗糙的小样，画面先不管。每个玩一两局，看哪个让你想再来一把。</p><div id="list"></div><div id="ver"></div></div>
-<div id="mid" hidden><div class="panel"><h2 id="mt"></h2><div id="rows"></div><p id="mp"></p><div class="btns"><button id="mb" class="g"></button><button id="ma"></button></div></div></div>
+<div id="menu"><h1>玩法试验场</h1><p>三个新玩法，每个玩一两局，看哪个让你想再来一把。</p><div id="list"></div><div id="ver"></div></div>
+<div id="mid" hidden><div class="panel"><img id="pic" alt="" hidden><h2 id="mt"></h2><div id="rows"></div><p id="mp"></p><div class="btns"><button id="mb" class="g"></button><button id="ma"></button></div></div></div>
 <div id="load">加载中…</div>
 <script>
-window.PP_CHANNEL='beta';window.BUILD_ID='20261223170316'
+window.PP_CHANNEL='beta';window.BUILD_ID='20261223173722';window.PACK={"eat":{"cover":"/proto-lab-assets/beta/cover_eat.989b5300.webp","atlas":"/proto-lab-assets/beta/eat.2246bcb1.webp","bg":null,"music":"/proto-lab-assets/beta/eat.85c20ac3.mp3","map":{"🏢":[2,2,245,350],"🏫":[251,2,347,350],"🗼":[602,2,200,350],"🏰":[806,2,302,350],"🎡":[1112,2,321,350],"🏥":[1437,2,350,314],"🏠":[2,356,290,284],"🚒":[296,356,290,269],"c0a":[590,356,300,268],"c0b":[894,356,300,265],"🌳":[1198,356,223,250],"⛲":[1425,356,246,250],"🚌":[1675,356,290,233],"⛺":[2,644,290,215],"🐕":[296,644,186,210],"🛒":[486,644,198,210],"c4a":[688,644,230,207],"🛵":[922,644,210,206],"c2a":[1136,644,230,206],"c4b":[1370,644,230,206],"c1a":[1604,644,230,204],"c1b":[2,863,230,204],"c2b":[236,863,230,204],"c5a":[470,863,230,204],"c5b":[704,863,230,204],"🚕":[938,863,250,198],"c3a":[1192,863,230,190],"c3b":[1426,863,230,189],"🚗":[1660,863,250,185],"🪑":[2,1071,210,181],"🌼":[216,1071,130,150],"🍓":[350,1071,132,150],"🌵":[486,1071,104,150],"🍉":[594,1071,150,142],"🍙":[748,1071,150,138],"🧶":[902,1071,150,125],"🐭":[1056,1071,150,125],"🐟":[1210,1071,150,78]}},"mine":{"cover":"/proto-lab-assets/beta/cover_mine.b48d7f9c.webp","atlas":"/proto-lab-assets/beta/mine.c2a860b3.webp","bg":"/proto-lab-assets/beta/mine_bg.acd70642.webp","music":"/proto-lab-assets/beta/mine.ac664830.mp3","map":{"hamD":[2,2,138,230],"hamUp":[144,2,141,230],"hamR":[289,2,230,226],"hamX":[523,2,230,202],"💎":[757,2,130,190],"☠️":[891,2,64,130],"⛏️":[2,236,126,130],"🫧":[132,236,91,130],"🎒":[227,236,122,130],"🍀":[353,236,75,130],"🎁":[432,236,130,127],"bD":[566,236,128,125],"bS":[698,236,128,125],"bH":[830,236,128,124],"bO":[2,370,128,124],"o6":[134,370,128,120],"❤️":[266,370,130,114],"🪢":[400,370,130,111],"🪙":[534,370,91,110],"o1":[629,370,128,107],"o0":[761,370,128,105],"o2":[893,370,128,102],"o4":[2,498,128,102],"o3":[134,498,128,101],"o5":[266,498,128,97],"mix":[398,498,128,91]}},"squad":{"cover":"/proto-lab-assets/beta/cover_squad.6c1964d9.webp","atlas":"/proto-lab-assets/beta/squad.a2e21f70.webp","bg":"/proto-lab-assets/beta/squad_bg.570dddb4.webp","music":"/proto-lab-assets/beta/squad.40ee750a.mp3","map":{"🐉":[2,2,294,237],"🐢":[300,2,210,230],"🐻":[514,2,199,230],"🦔":[717,2,227,230],"🐸":[948,2,215,230],"🐱":[2,243,203,230],"🐗":[209,243,199,230],"🦂":[412,243,213,230],"🐲":[629,243,230,229],"👹":[863,243,255,228],"🦉":[2,477,230,227],"🐯":[236,477,230,226],"🐘":[470,477,230,225],"🐺":[704,477,230,223],"🦊":[938,477,230,221],"👻":[2,708,230,217],"🦅":[236,708,230,189],"🦇":[470,708,230,141],"🪙":[704,708,91,110],"❤️":[799,708,90,79]}}}
 window.addEventListener('error',e=>{if(!e.message)return;const l=document.getElementById('load');l.hidden=false;l.innerHTML='出错了：'+String(e.message).slice(0,140)+'<br><button onclick="location.reload()">点我重试</button>'})
 </script>
 <script src="/pp-wallet.js"></script>
-<script type="module" src="/proto-lab-assets/beta/game.873a8d78.js" onerror="document.getElementById('load').innerHTML='程序下载失败<br><button onclick=&quot;location.reload()&quot;>点我重试</button>'"></script>
+<script type="module" src="/proto-lab-assets/beta/game.7d9879ca.js" onerror="document.getElementById('load').innerHTML='程序下载失败<br><button onclick=&quot;location.reload()&quot;>点我重试</button>'"></script>
 </body>
 </html>
