@@ -37,6 +37,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 | `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 「9锅开涮」**测试版**（下一版迭代，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/meow-beta.html` + `public/meow-assets/beta/` | 「三喵弹弹乐」**测试版**（新游戏，弹球打砖块，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/paw-parry-beta.html` + `public/paw-parry-assets/beta/` | 「猫爪弹反」**测试版**（新游戏，节奏弹反动作，存档 key `pawparry_beta_v1`，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 `games/paw-parry` |
+| `public/proto-lab-beta.html` + `public/proto-lab-assets/beta/` | 「玩法试验场」**测试版**（三个玩法原型，选中后单独做成游戏，其余下线，存档 key `protolab_beta_v1`） | yunxiong。**不要手改**，源码在 yunxiong 本地 `games/proto-lab` |
 | `public/isle-beta.html` + `public/isle-assets/beta/` | 「灵兽岛」**测试版**（新游戏，宝可梦式探索收集对战，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/marble.html` + `public/marble-assets/stable/` | 小游戏「平衡球」**正式版**（Three.js + cannon-es 的 3D 滚球，8 关，程序和配乐文件名带内容哈希，存档 key `marble_v1`；测试版已按规则删除，再迭代时重新发 `marble-beta.html` + `marble-assets/beta/`） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `vercel.json` 里的 `headers` | yunxiong 的游戏素材目录（`hotpot-assets`、`marble-assets`、`jiuguo-assets`）长期缓存 `max-age=31536000, immutable`：里面的文件名都带内容哈希，内容变了文件名就变。**往这些目录放文件必须带哈希** | yunxiong |
