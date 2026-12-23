@@ -18,7 +18,7 @@
   },
   "headers": [
     {
-      "source": "/(hotpot|marble|jiuguo|meow|isle)-assets/(.*)",
+      "source": "/(hotpot|marble|jiuguo|meow|isle|proto-lab|paw-parry)-assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
