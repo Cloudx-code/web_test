@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="roy-assets/phone.4acc88dd67.webp" media="(orientation:portrait)">
 <link rel="preload" as="image" href="roy-assets/cover.2d3fa94552.webp" media="(orientation:landscape)">
 <meta name="theme-color" content="#092542">
-<title>丧尸清道夫Roy v5.1 · 测试版</title>
+<title>丧尸清道夫Roy v5.3 · 测试版</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 :root{--ink:#081e39;--cream:#fff7da;--sun:#ffda31;--gutter:clamp(12px,3.1vmin,42px);--safe:max(var(--gutter),env(safe-area-inset-top));--base:max(var(--gutter),env(safe-area-inset-bottom));--side:max(var(--gutter),env(safe-area-inset-right),env(safe-area-inset-left));--orb:clamp(42px,6.5vmin,70px)}
@@ -966,8 +966,228 @@ h2{font-size:2.06em;line-height:1.1;letter-spacing:.05em;-webkit-text-stroke:.04
 #dialog.book50 p{text-wrap:pretty}
 #dialog.settle .surfStats{text-wrap:balance}
 
+/* The existing cover and combat HUD are unchanged. */
+#dialog.stages .modes52{gap:.17em;font-size:1.24em;max-width:94%}
+#dialog.stages .modes52 button{gap:.31em;padding:.48em .93em .54em}
+#dialog.stages .modes52 button[aria-pressed=false]:last-child{color:#ffe393}
+#dialog.skyPicker .guide52{margin:1.48em auto 0;color:#fff4ce;font-size:.97em}
+#dialog.skyPicker .district .preview{aspect-ratio:1.74}
+.rate52{position:absolute;bottom:.42em;left:.52em;color:#ffdb33;font:1000 1.35em/1 system-ui;text-shadow:0 .14em var(--ink);-webkit-text-stroke:.2em var(--ink);paint-order:stroke fill}
+.empty52{color:#99a8b7}
+.rate52>span{display:inline-block;background:#092039c4;border-radius:.7em;padding:.1em .34em .19em;letter-spacing:.12em;-webkit-text-stroke:0;text-shadow:0 .08em #001b30}
+@media(max-aspect-ratio:1/1){
+ #dialog.stages .modes52{font-size:.959em;margin-bottom:1.06em}
+ #dialog.stages .modes52 button{padding:.68em .54em .7em;gap:.26em}
+ #dialog.skyPicker .district .preview{aspect-ratio:auto}
+}
+#sky52{position:fixed;left:0;top:0;transform-origin:0 0;isolation:isolate;z-index:6;background:#08243a;overflow:hidden;font-size:var(--s);--rim:#152138;--shell:#fff1c6;--edge:max(.9em,env(safe-area-inset-left),env(safe-area-inset-right));color:var(--shell);font-weight:900;font-variant-numeric:tabular-nums;line-height:1.13}
+#sky52.rot52{--edge:max(.82em,env(safe-area-inset-top),env(safe-area-inset-bottom))}
+.skyBleed52,.field52{position:absolute;background-size:100% 100%;background-position:center;background-repeat:no-repeat;pointer-events:none}
+.skyBleed52{inset:-3%;filter:blur(14px) brightness(.58);background-size:cover;z-index:-2}
+.field52{width:var(--bw);height:var(--bh);left:50%;top:var(--by);transform:translateX(-50%);box-shadow:0 0 2em #05152990}
+#board52{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;pointer-events:auto}
+#sky52:before,#sky52:after{content:"";display:block;position:absolute;left:0;right:0;height:5.8em;pointer-events:none;z-index:1}
+#sky52:before{top:0;background:linear-gradient(#05162e80,transparent)}
+#sky52:after{bottom:0;background:linear-gradient(transparent,#071425bd)}
+.skyTop52,.skyBot52{z-index:2;pointer-events:none;position:absolute;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+#sky52 button{pointer-events:auto;cursor:pointer;font-weight:950;transition:filter .1s,transform .1s}
+#sky52 button:active{transform:scale(.95) translateY(.09em)}
+.skyTop52{top:max(.56em,env(safe-area-inset-top));align-items:flex-start}
+.rot52 .skyTop52{top:.55em}
+.wallet52,.meter52,.tool52,.pilot52 button,.send52,#roster52,.paper52,.actions52 button{
+ background:linear-gradient(#254c64,#102a42 75%);box-shadow:inset 0 .13em #fff4d153,inset 0 -.18em #092039,0 .16em 0 var(--rim),0 .26em .4em #08132261;
+ border:.19em solid var(--rim);border-radius:.89em;color:var(--shell)
+}
+.wallet52,.meter52,.fast52{display:flex;align-items:center;gap:.75em}
+.wallet52,.meter52{height:3.18em;box-shadow:0 .17em 0 #0a1021d1,0 .28em .56em #02193361,inset 0 .12em #ffdf9380;border-color:#071c36;padding:0 1em}
+.wallet52 span{display:flex;align-items:center;gap:.29em;font:950 1.46em/1 'Avenir Next',system-ui}
+.wallet52 span+span{border-left:1.8px solid #fff5bd59;padding-left:.56em;color:#ffe27e;min-width:3.7em}
+.wallet52 svg{width:1.27em;height:1.27em}
+.wallet52 span:first-child svg{color:#ff5d5d;filter:drop-shadow(0 .1em #a02328)}
+.wallet52 b{font-weight:1000;text-shadow:0 .09em #041428}
+.meter52{position:absolute;left:50%;transform:translateX(-50%);min-height:2.92em;max-width:calc(100% - 30em);border-radius:1.6em;gap:.85em;background:linear-gradient(#163450f8,#10253df8)}
+#sky52 button.meter52:hover{transform:translateX(-50%)}
+#sky52 button.meter52:active{transform:translateX(-50%) scale(.96)}
+#wave52{font-size:1.12em;color:#fff4dc}
+.meter52 i{width:1px;height:1.34em;background:#ffd27673}
+#name52{font-size:1em;color:#ffdb63}
+.fast52{gap:.51em}
+.tool52{width:3.12em;height:3.12em}
+.tool52 svg{width:1.7em;height:1.7em}
+#sky52 .tool52[data-act=speed]{width:2.85em;font-family:'Avenir Next',system-ui;font-size:1.22em;height:2.55em;color:#ffec99}
+#sky52 .yellow52,.tool52:last-child,.send52,.tabs52 [aria-pressed=true]{background:linear-gradient(#fff69a 0%,#ffdd4c 45%,#ffcb2e 55%,#ffb228);box-shadow:inset 0 .15em #fffaca,inset 0 -.2em #e57c1e,0 .18em 0 var(--rim),0 .26em .38em #0d172755;color:#2f241e}
+.skyBot52{bottom:max(.64em,env(safe-area-inset-bottom));align-items:flex-end;gap:.62em}
+.rot52 .skyBot52{bottom:.6em}
+.pilot52{display:flex;gap:.54em}
+.pilot52 button{width:5.6em;height:4.8em;flex-direction:column;gap:.17em;padding-bottom:.2em}
+.pilot52 svg{width:2.14em;height:2.14em}
+.aid52{background:linear-gradient(#2dd3ff,#0088c9 60%,#0266a2);text-shadow:0 .12em #023858;color:#fffed5}
+.lock52[aria-pressed=true]{background:linear-gradient(#45c8ac,#088f87 60%,#036861);text-shadow:0 .12em #083633}
+.pilot52 span{font-size:.95em}
+#sky52 .dim{filter:saturate(.5) brightness(.75)}
+#roster52{display:flex;gap:.39em;align-items:center;padding:.31em .42em .43em;pointer-events:auto;min-height:5.12em;background:linear-gradient(#765438,#513524);box-shadow:0 .15em 0 #1e1321,0 .26em .38em #09162851,inset 0 .14em #ba8953}
+.tabs52{display:grid;gap:.24em}
+.tabs52 button{height:2.19em;width:5.77em;border:.14em solid #392b26;border-radius:.52em;background:#422e27;color:#ffe5bf;font-size:.96em;box-shadow:inset 0 .12em .1em #2b1c1b}
+#sky52 .card52{position:relative;height:4.05em;width:5.48em;border-radius:.55em;background:linear-gradient(#ffe99f,#fff4c7);border:.12em solid #291e1e;box-shadow:inset 0 -.22em #c5823c,0 .14em #2e231c;justify-content:flex-end;flex-direction:column;color:#302821}
+.card52 img{position:absolute;bottom:1.48em;width:3.81em;height:3.81em;object-fit:contain;pointer-events:none;filter:drop-shadow(0 .09em .05em #3b201b66)}
+.card52 b{position:absolute;bottom:1.28em;right:-.15em;border:.1em solid #1e2c41;color:#fffbec;line-height:1.2;font-size:.94em;padding:.07em .27em;background:#172945f2;border-radius:.36em;pointer-events:none}
+.card52 small,.unitPanel52 button span{display:flex;justify-content:center;align-items:center;gap:.06em;font-size:1em;letter-spacing:0;padding-bottom:.13em;line-height:1.1}
+.nut52{width:1.14em;height:1.14em}
+#sky52 .card52[aria-pressed=true]{outline:.2em solid #fff48f;background:#ffd54a;box-shadow:0 0 1.4em .3em #eac74580;transform:translateY(-.37em)}
+.send52{flex-direction:column;height:4.72em;width:9.7em;gap:.28em;flex:none;padding-bottom:.25em}
+.send52 b{font-size:1.31em;letter-spacing:.02em}
+.send52 small{font-size:.93em;font-weight:850}
+.send52:not(.busy) small:before{content:"▶";margin-right:.33em;font-size:.85em}
+.send52.busy{color:#ffd351;background:linear-gradient(#294760,#09243a);box-shadow:inset 0 .12em #ffd26a80,0 .17em var(--rim)}
+.send52.busy small{color:var(--shell)}
+#note52,#warn52{white-space:normal;text-wrap:balance;font-size:1.06em;line-height:1.3;padding:.27em .18em .34em;text-align:center}
+#note52:empty,#warn52:empty,#warn52:not(:empty)~*,#note52:not(:empty)~*{display:none}
+#warn52{color:#ffe269}
+.unitPanel52,.unitFace52{display:flex;gap:.5em;align-items:center}
+.unitFace52{margin-right:.25em;min-width:12.3em}
+.unitFace52 img{width:4.1em;height:4.1em;object-fit:contain}
+.unitFace52 b{font-weight:950;font-size:1.04em}
+.unitFace52 small{display:block;color:#ffe39a;font-size:.86em;margin:.32em 0}
+.tiny52,.out52{background:#fff2ca;color:#102039;border-radius:.55em;border:.15em solid #251919;min-width:4.48em;height:3.74em;box-shadow:0 .11em #351b15,inset 0 -.22em #c58f4d;display:flex;flex-direction:column;gap:.1em;font-size:1em}
+.max52{font-size:.97em;color:#ffdf76}
+.tiny52 span{color:var(--ink)}
+#sky52 .out52{min-width:3.1em;height:3.15em}
+.out52 svg{width:1.55em;height:1.55em}
+.sell52{background:#ffac7d}
+.blue52{background:#79ddff}
+#skyPop52{position:absolute;display:flex;align-items:center;justify-content:center;inset:0;z-index:5;background:#041a359c;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.paper52{background:linear-gradient(#fff8dc 20%,#ffe3a5);border:.29em solid var(--rim);color:var(--rim);border-radius:1.56em;text-align:center;padding:1.45em 1.82em 1.66em;box-shadow:inset 0 .29em #fffdf1,inset 0 -.44em #eda446,0 .35em var(--rim),0 1em 2em #06152863;max-width:89%;max-height:93%;overflow:auto;touch-action:pan-y;min-width:28em}
+.paper52 h2{font-size:2em;font-weight:1000;letter-spacing:.05em;margin-bottom:.4em}
+.paper52 p{font-size:1.04em;line-height:1.46;margin:.45em auto .78em;color:#364462}
+.paper52 .actions52{display:flex;align-items:center;justify-content:center;gap:.54em;margin-top:1.03em}
+.actions52 button,.supply52 button{font-size:1.02em;display:flex;gap:.22em;padding:.73em 1.05em .86em;border-radius:.8em}
+.actions52 button{min-height:3.05em}
+.actions52 button svg{width:1.3em;height:1.3em}
+.paper52 .manual52{max-width:40em}
+.manual52 p{text-align:left;display:flex;gap:.72em}
+.manual52 svg{width:1.6em;height:1.6em;color:#006676}
+.supply52,.stats52,.list52{display:flex;justify-content:center;align-items:stretch;gap:.76em}
+.supply52 button{color:var(--ink);background:linear-gradient(#fffdf2,#ffefb2);width:11.2em;border:.18em solid var(--ink);flex-direction:column;justify-content:flex-start;gap:.43em;box-shadow:inset 0 -.24em #e9a546,0 .19em #18233a}
+.supply52 img,.supply52 button svg{height:5.3em;width:5.3em;object-fit:contain;color:#10a2dc}
+.supply52 strong{font-size:1.2em}
+.supply52 span{white-space:normal;line-height:1.45;font-size:.92em}
+.stats52 div,.list52 div{padding:.9em 1em;border-radius:.65em;background:#f6d289;box-shadow:inset 0 .12em #d4a970}
+.stats52 div{flex:1}
+.stats52 small{display:block;font-size:.95em;margin-bottom:.18em;font-weight:900}
+.stats52 b{font-size:1.64em;font-weight:1000}
+.list52{flex-wrap:wrap;max-width:38em}
+.stars52{font-size:2.68em;letter-spacing:.11em;color:#ffc735;-webkit-text-stroke:.135em #9b411b;paint-order:stroke fill;text-shadow:0 .08em #6f290b}
+@media(max-width:800px),(max-height:520px){
+ #sky52 .card52{width:5em}
+ .pilot52 button{width:4.99em}
+ .send52{width:8.6em}
+ .skyTop52{top:.42em}
+ .tabs52 button{width:5.12em}
+}
+@media(max-height:470px) and (orientation:landscape){
+ .skyBot52{bottom:max(.48em,env(safe-area-inset-bottom))}
+}
+@media(orientation:landscape) and (max-aspect-ratio:7/5){
+ #sky52{background:#0b2947}
+}
+@media(prefers-reduced-motion:reduce){#sky52 *{transition:none!important}}
+.pathUnit52{display:flex;align-items:center;justify-content:center;gap:.75em;text-align:left}
+.pathUnit52 img{width:5.8em;height:5.8em;object-fit:contain}
+.pathUnit52 b{display:block;font-size:1.18em;margin-bottom:.4em}
+.pathUnit52 small{display:block;font-size:1em;color:#6c4b29}
+.paths52{display:flex;align-items:stretch;gap:1em;margin-top:1em}
+#sky52 .paths52 button{display:flex;flex-direction:column;align-items:center;padding:1em 1.28em .95em;background:linear-gradient(#fffeeb,#fff4bd);width:18.8em;border:.2em solid #172945;border-radius:1em;justify-content:flex-start;gap:.65em;color:#163755;box-shadow:inset 0 -.28em #d69d4c,0 .18em #643e27}
+.paths52 button b{display:flex;align-items:center;gap:.3em;font-size:1.37em;color:#047467}
+.paths52 button+button b{color:#7437a1}
+.paths52 button b svg{width:1em;height:1em}
+.paths52 button span{font-size:1.07em;line-height:1.44;white-space:normal;text-wrap:balance}
+.paths52 em{display:flex;align-items:center;justify-content:center;gap:.23em;border-radius:.6em;font-size:1.12em;font-style:normal;background:#ffce42;color:#442a17;padding:.43em .88em;margin-top:auto}
+#sky52 .paths52 button:disabled{opacity:1;cursor:default}
+.paths52 button:disabled em{background:#c2b5a2}
+#sky52 .paths52 button:not(:disabled):hover{background:#fff9d3;box-shadow:inset 0 -.28em #e6c13a,0 .18em #643e27,0 0 0 .2em #fc9914}
+#sky52 .meter52{transition:left .24s ease,transform .1s}
+#sky52 button.card52{cursor:grab}
+#sky52 button.card52:active{cursor:grabbing}
+#sky52 .card52 img{-webkit-user-drag:none}
+@media(prefers-reduced-motion:reduce){#sky52 .meter52{transition:none}}
+
+.meter.hp53:after{content:"";position:absolute;top:0;bottom:0;left:85%;width:2px;background:linear-gradient(#ffea6d 30%,transparent 30% 70%,#ffea6d 70%);pointer-events:none}
+#dialog.surfHelp .instructions{gap:.51em}
+#dialog.surfHelp .instructions div{line-height:1.43}
+@media(max-height:520px) and (orientation:landscape){
+ #dialog.surfHelp .instructions div:first-child{padding-right:2.1em}
+}
+@media(orientation:portrait) and (max-height:720px){
+ #dialog.surfHelp{font-size:min(3.55vw,1.94vh)}
+}
+/* A wide seventh spot keeps the original six portraits at their old size. */
+.roster .stock.party6 button[data-partner=liu]{
+ grid-column:1/-1;display:flex;flex-direction:row;align-items:center;justify-content:center;
+ padding:.12em .5em .32em;gap:.78em;min-height:3.8em
+}
+.roster .stock.party6 button[data-partner=liu]:not([aria-pressed=true]){
+ background:linear-gradient(115deg,#ffe799,#fff7d8 60%,#ffe394);box-shadow:inset 0 -.22em #e9a243,0 .13em var(--ink)
+}
+.roster .stock.party6 button[data-partner=liu] .tileArt{width:auto;height:4.05em;max-width:39%;aspect-ratio:auto}
+.roster .stock.party6 button[data-partner=liu] strong:after{content:' · 替补大前锋';font-size:.78em}
+.roster .coach53 .showcase{
+ background:radial-gradient(ellipse at 49% 53%,#fff9c4 0%,#ffe280 22%,#57cfc2 52%,#1d8595 82%,#136276);
+ box-shadow:inset 0 0 0 .1em #fff5af
+}
+.alias53{position:absolute;top:.65em;right:.7em;background:#122b40;color:#fff4be;border-radius:1em;
+ font-size:.72em;line-height:1.3;padding:.27em .65em;letter-spacing:.05em;border:.1em solid #ffdb7d;z-index:2}
+.roster .coach53 .showcase .tileArt{height:99%;max-height:99%}
+.tryRow.party6{grid-template-columns:repeat(8,minmax(0,1fr));gap:.43em}
+.tryRow.party6 button{grid-column:span 2}
+.tryRow.party6 button:nth-child(5){grid-column:2/span 2}
+.tryRow.party6 strong{font-size:.96em}
+.tryRow.party6 .tileArt{max-width:100%;height:4.05em}
+#roster52:has([data-card=liu]){gap:.31em}
+#sky52 #roster52:has([data-card=liu]) .card52{width:4.73em}
+@media(min-aspect-ratio:1001/1000){
+ .roster .stock.party6{gap:.48em}
+ .roster .stock.party6 button:not([data-partner=liu]){padding:.16em .12em .35em;gap:0}
+ .roster .stock.party6 button:not([data-partner=liu]) .tileArt{height:3.15em}
+ .roster .stock.party6 button[data-partner=liu] .tileArt{height:3.12em}
+ .roster .stock.party6 button[data-partner=liu]{min-height:3.45em}
+ #dialog.storeBox .roster:has(.party6) .detail .showcase{height:10.45em}
+}
+@media(max-aspect-ratio:1/1){
+ #dialog.storeBox:has(.stock.party6){font-size:min(3.94vw,1.885vh,22px)}
+ .roster .stock.party6 button[data-partner=liu]{min-height:3.09em;padding:.07em .45em .18em;gap:.7em}
+ .roster .stock.party6 button[data-partner=liu] .tileArt{height:3.05em}
+ .roster .stock.party6 button[data-partner=liu] span{display:flex;align-items:center;gap:.8em}
+ .roster .stock.party6 button[data-partner=liu] small{display:inline-flex}
+}
+@media(max-width:800px),(max-height:520px){
+ #sky52 #roster52:has([data-card=liu]) .card52{width:4.27em}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #dialog.trialPicker .tryRow.party6{gap:.37em}
+ #dialog.trialPicker .tryRow.party6 .tileArt{height:4.12em}
+}
+
 /* Mobile hit targets and the loading screen. */
 button,input{min-width:40px;min-height:40px}
+#board52,#roster52{touch-action:none}
+#sky52 button{min-height:40px;min-width:40px}
+#sky52 .meter52{min-height:max(2.92em,40px)}
+/* Make room for the upper bends on the bay and night maps. */
+#sky52.ridge52 .meter52{max-width:min(27%,calc(78% - max(30em,274px)));min-width:0;white-space:normal;line-height:1.18}
+#sky52.ridge52 :is(#note52,#warn52){font-size:1em;padding-block:.1em}
+#sky52 .actions52 button{min-height:max(3.05em,40px)}
+#sky52 .out52{min-width:max(3.1em,40px)}
+#sky52 #roster52{min-width:0}
+#sky52 .tabs52{display:flex;gap:.24em}
+#sky52 .tabs52 button{height:max(4.05em,40px);width:4.9em}
+#sky52.compact52 .tabs52 button{width:40px}
+#sky52.compact52 .tabs52{gap:1px}
+#sky52.compact52 #roster52{gap:1px;padding:.31em 2px}
+#sky52.compact52 .pilot52{gap:3px}
+#sky52.compact52 .pilot52 button{width:40px}
+#sky52.compact52 .send52{width:68px}
+#sky52.compact52 .skyBot52{gap:3px}
+
 .tool50{min-height:max(2.96em,40px)}
 #dialog .orb{z-index:2}
 #overlay{overflow-y:auto;align-items:safe center;overscroll-behavior:contain}
@@ -1003,10 +1223,31 @@ button,input{min-width:40px;min-height:40px}
  #dialog.pause44 :is(#resume,#again){display:inline-flex;vertical-align:middle;min-width:46%;margin:.35em 1%;font-size:1.08em}
  #dialog.pause44 .plain{margin-top:.35em}
 }
+
+/* Web-only compact shop */
+#dialog.storeBox .stock.party6 button[data-partner=liu]{min-height:40px}
+@media(max-height:640px) and (orientation:portrait){
+ #dialog.storeBox:has(.stock.party6){padding-block:.9em .45em}
+ #dialog.storeBox:has(.stock.party6) .shopFoot{margin-top:.12em}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #dialog.storeBox:has(.stock.party6){padding-block:.96em .35em}
+ #dialog.storeBox:has(.stock.party6) .shopFoot{margin-top:.3em}
+ #dialog.storeBox .roster .stock.party6 button .tileArt{height:2.9em}
+}
+@media(max-height:349px) and (orientation:landscape){
+ #dialog.storeBox .roster .cardBadge,#dialog.storeBox .alias53{top:.32em}
+ #dialog.storeBox .roster :is(#tryBtn,#watch46){bottom:.36em}
+ #dialog.storeBox:has(.stock.party6){padding-block:.5em .24em}
+ #dialog.storeBox:has(.stock.party6) .shopFoot{margin-top:0}
+ #dialog.storeBox .roster .stock.party6 button .tileArt{height:2.54em}
+ #dialog.storeBox .roster:has(.party6) .detail .showcase{height:7.65em}
+}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true"><defs>
+ <symbol id="i-tower" viewBox="0 0 32 32"><path d="M3 3h6v6h4V3h6v6h4V3h6v10l-4 4 2 9h2v4H3v-4h2l2-9-4-4zm10 23h6v-5a3 3 0 0 0-6 0z" fill-rule="evenodd"/></symbol>
  <symbol id="i-play" viewBox="0 0 32 32"><path d="M6 5q0-4 4-2l18 11q3 2 0 4L10 29q-4 2-4-2Z"/></symbol>
  <symbol id="i-pause" viewBox="0 0 32 32"><rect x="6" y="5" width="7.5" height="22" rx="2"/><rect x="19" y="5" width="7.5" height="22" rx="2"/></symbol>
  <symbol id="i-on" viewBox="0 0 32 32"><path d="M2 11h6l9-8v26l-9-8H2z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M21 11q4.4 5 0 10M25 6q8.5 10 0 20"/></symbol>
@@ -1053,7 +1294,7 @@ button,input{min-width:40px;min-height:40px}
  <canvas id="game" aria-label="海岛街区战场"></canvas>
  <div id="hud">
   <div class="health">
-   <div class="meter"><div id="hp"></div><span id="life"></span></div>
+   <div class="meter hp53" title="小药包和盐汽水最多补到 85%"><div id="hp"></div><span id="life"></span></div>
    <div class="meter small"><div id="xp"></div></div>
    <div id="momentum" aria-label="乘风破浪"><div id="drive"></div></div>
    <div class="avatar"><canvas id="head" width="142" height="142"></canvas></div><b id="lv"></b>
@@ -1085,13 +1326,15 @@ button,input{min-width:40px;min-height:40px}
   <button class="orb" id="full" aria-label="切换全屏" title="切换全屏" hidden><svg><use href="#i-full"/></svg></button>
  </div>
  <div id="homeWallet"><svg><use href="#i-coin"/></svg><span id="wallet">0</span></div>
- <small id="version">v5.1 · 测试版</small>
+ <small id="version">v5.3 · 测试版</small>
  <div id="record" hidden><svg><use href="#i-trophy"/></svg><span></span></div>
  <h1><img id="logo" alt="丧尸清道夫Roy" draggable="false"></h1>
  <div id="launch"><button id="start" class="primary" disabled><svg><use href="#i-play"/></svg><span>正在加载</span></button><button class="secondary" id="store" disabled><svg><use href="#i-shop"/></svg>商城</button></div>
  <div id="how" class="guide"></div>
 </main>
 <div id="overlay" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden><div id="dialog"></div></div>
+<section id="sky52" hidden aria-label="塔防模式"></section>
+
 </div>
 <div id="loadScreen" hidden>
  <svg aria-hidden="true"><use href="#i-wave"/></svg>
@@ -1137,6 +1380,18 @@ const ART={
  "duck": "roy-assets/duck.0f8cdc9b7b.webp",
  "flower": "roy-assets/flower.1463d23a36.webp",
  "beat": "roy-assets/beat.054194a143.webp",
+ "lagoon": "roy-assets/lagoon.456e85f034.webp",
+ "lagoonMini": "roy-assets/lagoonMini.b64acd3815.webp",
+ "milltrail": "roy-assets/milltrail.6fe1ebd61a.webp",
+ "milltrailMini": "roy-assets/milltrailMini.8249eb2adf.webp",
+ "lantern": "roy-assets/lantern.69c52af4fb.webp",
+ "lanternMini": "roy-assets/lanternMini.f39b561c3b.webp",
+ "garrison": "roy-assets/garrison.07ffb62f6f.webp",
+ "skytowers": "roy-assets/skytowers.af371aabc4.webp",
+ "skyPose": "roy-assets/skyPose.3d50a5d519.webp",
+ "liu": "roy-assets/liu.737490bdeb.webp",
+ "liuPoses": "roy-assets/liuPoses.71dbfa3765.webp",
+ "liuMini": "roy-assets/liuMini.a1371f24ed.webp",
  "poses47": "roy-assets/poses47.9f235af457.webp"
 };
 const loadScreen=document.getElementById('loadScreen');
@@ -1587,6 +1842,18 @@ window.addEventListener('unhandledrejection',e=>showFailure(e.reason?.message));
     switch (name) {
       case 'tap': tone(t, 580, .085, .093, 'sine', 840); break;
       case 'start': jingle(t, [62, 66, 69, 74]); break;
+      case 'sight53':
+        tone(t,950,.043,.047,'triangle',1540);tone(t+.057,1210,.055,.04,'sine',1650);
+        break;
+      case 'cover53':
+      case 'repeat53':{
+        const gain=name==='cover53'?1:.64;
+        sample('shot',t);
+        tone(t,186,.21,.17*gain,'triangle',43);
+        hiss(t,2800,.108,.131*gain);
+        tone(t+.155,780,.055,.05*gain,'triangle',430);
+        break;
+      }
       case 'shot':
         tone(t, 630 + Math.random() * 90, .095, .072, 'sine', 155);
         hiss(t, 2300, .064, .073);
@@ -1891,7 +2158,7 @@ const islands=[
    [31,900,104,951],[252,913,350,950],[379,910,428,932],[503,909,585,950],[886,914,992,950],[1172,911,1273,950],[1356,904,1404,952]
   ],
   jobs:[['case',372,439,1],['radio',1226,441,10],['nest',714,275,410]],
-  supplies:[[420,128],[1307,585],[318,859],[725,665],[101,511],[1064,194],[1056,864]],
+  packSlots:[1,3],supplies:[[420,128],[1307,585],[318,859],[725,665],[101,511],[1064,194],[1056,864]],
  },
  {art:'resort',name:'浪花度假村',difficulty:'进阶',summary:'清扫广场，破坏尸巢，守住电台。',start:[718,542],exit:[1226,945],captain:[1017,781],
   bounds:[46,35,1400,986],walls:[
@@ -1906,7 +2173,7 @@ const islands=[
    [132,876,291,899],[51,865,88,910],[227,819,295,849],[510,889,617,927],[801,851,894,899],[930,878,970,909],[1062,833,1129,866],[1319,853,1377,881]
   ],
   jobs:[['clear',721,533,18],['nest',217,455,650],['radio',691,878,13]],
-  supplies:[[1200,182],[637,225],[1106,458],[1008,713],[325,921],[334,354],[627,663]]
+  packSlots:[3,5],supplies:[[1200,182],[637,225],[1106,458],[1008,713],[325,921],[334,354],[627,663]]
  },
  {art:'harbor',name:'深水货港',difficulty:'挑战',summary:'穿越货场，摧毁双巢，呼叫救援。',start:[633,527],exit:[444,947],captain:[613,799],
   bounds:[53,58,1396,994],walls:[
@@ -1918,7 +2185,7 @@ const islands=[
    [0,762,524,885],[146,714,463,838],[217,674,346,770],[52,679,151,783],[446,734,490,806]
   ],
   jobs:[['nest',136,494,810],['radio',759,238,15],['nest',1094,563,810]],
-  supplies:[[601,421],[922,410],[505,201],[509,628],[1304,886],[954,947],[690,762]]
+  packSlots:[1,3],supplies:[[601,421],[922,410],[505,201],[509,628],[1304,886],[954,947],[690,762]]
  }
 ];
 const taskNames={
@@ -1936,7 +2203,8 @@ const partners={
  cai:{id:'cai',name:'菜菜',skill:'闪光定格',price:280,color:'#70d6ff',range:420,interval:[14,14,14],angle:[90,180,360],damage:35},
  yun:{id:'yun',name:'云云',skill:'蛛网捕捉',price:280,color:'#c7a4ff',range:430,interval:[16,16,16],angle:[360,360,360],net:[130,180,230],damage:6},
  qi:{id:'qi',name:'小七',skill:'送你返乡',price:500,color:'#77f0df',range:350,interval:[15,15,15],threshold:[25,35,50],boss:[2,4,6]},
- bao:{id:'bao',name:'元宝',skill:'笔笔有返',price:500,color:'#ffd54f',range:330,interval:[0,0,0],need:[20,15,10],damage:35}
+ bao:{id:'bao',name:'元宝',skill:'笔笔有返',price:500,color:'#ffd54f',range:330,interval:[0,0,0],need:[20,15,10],damage:35},
+ liu:{id:'liu',name:'刘锅',alias:'替补大前锋',skill:'一线生路',price:420,color:'#ffc749',range:405,interval:[18,14,10],damage:1050}
 };
 const talents={
  surf:{id:'surf',name:'踏浪突围',short:'冲浪',icon:'wave',tint:'#67e9fc',duration:[2.6,3.3,4],speed:[1.6,1.8,2],power:[.65,.82,1],distance:3800},
@@ -2091,7 +2359,7 @@ function drawEquipped(p,pose,w,h,anchor,riding){
 
 // dog.js
 // Partners share Roy's clearance and navigation graph. They do not block
-// streets or take aggro and never push Roy or change his movement energy.
+// streets and never push Roy or change his movement energy.
 const dogStep=18,dogReach=21;
 function dogSeat(g,d){
  const p=g.p,angle=p.angle+Math.PI;
@@ -2110,6 +2378,7 @@ function createPartner(g,id,level=1){
   range:spec.range,interval:spec.interval[level-1],lastCast:-Infinity,casts:0,affected:0,
   damage:0,kills:0,walk:0,moving:false,catching:false,stuck:0,
   nextHit:0,scan:0,target:null,start:0,mark:null,netShot:null,netFlying:false};
+ if(id==='liu')return OneLine.attach(g,d);
  if(id==='qi')d.gate=null;
  if(id==='bao')Object.assign(d,{need:spec.need[level-1],copper:0,coppers:[],balls:[],
   shield:0,blocked:0,blockedAt:-Infinity,swallowedAt:-Infinity,prize:null,
@@ -2121,6 +2390,7 @@ function partnerBoost(g){return g.skill==='rest'&&g.act>0?g.amp:1}
 function partnerWait(g,d,boost){
  const base=partners[d.id].interval[d.level-1];
  if(d.id==='dog')return base/boost;
+ if(d.id==='liu'&&g.up.bondB)return base*.85;
  if(g.up.restDeal&&d.id==='qi')return base*.6;
  if(g.up.restDeal&&d.id==='yun')return base*.7;
  return base;
@@ -2314,7 +2584,7 @@ function baoPrize(g,d,kind){
  }
  let amount=0,overflow=0;
  if(kind==='heal'){
-  amount=Math.min(15,p.max-p.hp);p.hp+=amount;
+  amount=recovery53.heal(g,15);
  }else if(kind==='shield'){
   // In later endless waves one draw can refill the shield every 24 s.
   // Keep both charges intact on extra draws, paying out marbles instead.
@@ -2460,6 +2730,7 @@ function dogFollow(g,d,dt,range){
 function advanceDog(g,dt){
  const d=g.pet,p=g.p;
  if(!d||g.done||g.offers)return;
+ if(d.id==='liu'){OneLine.advance(g,dt);return}
  const x=d.x,y=d.y,range=dist(d,p);
  const dog=d.id==='dog',boost=partnerBoost(g);
  if(g.up.restDeal&&(d.id==='qi'||d.id==='yun')){
@@ -2502,6 +2773,174 @@ function advanceDog(g,dt){
   else partnerArea(g,d);
  }
 }
+
+// cover53.js
+// Liu's shot resolves once on a map-spanning line. No camera coordinates,
+// bullet pierce budget, gold, self-healing, or damage falloff are involved.
+const OneLine=(()=>{
+ const {damage,range:seek}=partners.liu,half=62,wind=.40,radius=435,guard=3;
+ const live=e=>e.hp>0&&e.spawn<=0;
+ const ordinary=e=>e.k>=0&&e.k<=4&&!e.elite&&!e.rival;
+ function attach(g,d){
+  const p=g.p,angle=p.angle,q={x:p.x-Math.cos(angle)*114,y:p.y-Math.sin(angle)*114};
+  return Object.assign(d,g.nav.clear(p,q,18)?q:dogSeat(g,d),{
+   h:120,face:Math.cos(angle)<0?-1:1,anchorUntil:-1,aim:null,last:null,
+   pending:[],echo:null,hits:0,moved:0,drawn:0,holding:0
+  });
+ }
+ function axis(g,angle){
+  const {x,y}=g.p,dx=Math.cos(angle),dy=Math.sin(angle),b=g.nav.bounds;
+  const edge=(a,b,v)=>Math.abs(v)<1e-8?Infinity:(v>0?b:-a)/v;
+  const front=Math.min(edge(x-b.l,b.r-x,dx),edge(y-b.t,b.b-y,dy));
+  const rear=Math.min(edge(x-b.l,b.r-x,-dx),edge(y-b.t,b.b-y,-dy));
+  return {x,y,dx,dy,angle,rear,front,half:half+(g.up.bondA?20:0)};
+ }
+ function hitLine(l,e){
+  return live(e)&&Math.abs((e.x-l.x)*l.dy-(e.y-l.y)*l.dx)<=l.half+e.r;
+ }
+ function road(g,l){
+  let len=0;
+  for(let f=54;f<=486;f+=54){
+   if(!g.nav.clear(g.p,{x:l.x+l.dx*f,y:l.y+l.dy*f},18))break;
+   len=f;
+  }
+  return len;
+ }
+ // A stationary Roy gets the best passable outlet. Moving Roy has priority
+ // over the crowd score. Don't spend his long cooldown in an empty street.
+ function choose(g,forced=false){
+  const p=g.p;
+  let best=-1,out=null;
+  const moving=p.moving||forced;
+  for(let i=0;i<(moving?1:24);i++){
+   const l=axis(g,p.angle+i*TAU/24),len=road(g,l);
+   if(!moving&&len<108)continue;
+   let soon=false,score=0;
+   for(const e of g.enemies){
+    if(!hitLine(l,e))continue;
+    const f=(e.x-p.x)*l.dx+(e.y-p.y)*l.dy;
+    const close=f>=-e.r&&f<=Math.min(seek,len+e.r)&&g.nav.clear(p,e,1);
+    if(close)soon=true;
+    score+=close?5+(seek-f)/seek:f>0?.58:.13;
+   }
+   if(!soon)continue;
+   score+=len/240+Math.cos(l.angle-p.angle)*.22;
+   if(score>best){best=score;out=l}
+  }
+  return out;
+ }
+ function shove(g,l,e,n){
+  const nx=-l.dy,ny=l.dx,s=(e.x-l.x)*nx+(e.y-l.y)*ny;
+  const sign=Math.abs(s)>.5?Math.sign(s):(n%2?1:-1);
+  const gap=l.half+e.r+35,amount=gap-Math.abs(s);
+  let v=sign*amount;
+  // Choose the open side if this is a wall or a narrow passage.
+  const free=q=>g.nav.clear(e,{x:e.x+nx*q,y:e.y+ny*q},e.size);
+  if(!free(v)&&free(-sign*(gap+Math.abs(s))))v=-sign*(gap+Math.abs(s));
+  e.guardSlide={x:nx*v,y:ny*v,start:g.t,part:0};
+  e.dashLeft=e.dashWarn=e.fuse=e.pushX=e.pushY=0;
+  e.dashCool=.9;e.turnTicks=1;
+  e.freeze51=Math.max(e.freeze51||0,g.t+.32);
+ }
+ function shoot(g,l,echo=false){
+  const d=g.pet,boost=echo?l.boost:partnerBoost(g),amount=damage*boost*(echo?.5:1);
+  const event={...l,echo,t:g.t,count:0,down:0,pushed:0,drawn:0,marks:[],
+   amount:Math.round(amount*(g.up.restDeal?1.6:1)),at:{x:d.x,y:d.y}};
+  for(const e of g.enemies){
+   if(!hitLine(l,e))continue;
+   event.count++;
+   const mx=e.x,my=e.y;
+   partnerHit(g,d,e,amount,l.dx,l.dy);
+   const dead=e.hp<=0;
+   if(dead)event.down++;
+   if(!dead&&d.level>=2&&e.k!==5){
+    shove(g,l,e,event.pushed++);
+   }
+   event.marks.push({x:mx,y:my,dead});
+  }
+  d.hits+=event.count;d.affected+=event.count;d.moved+=event.pushed;
+  // A second volley is a delayed effect, never a second skill activation.
+  if(echo){d.echo=event;g.emit('cover',event);return event}
+  d.aim=null;
+  if(!event.count)return null;
+  d.casts++;d.lastCast=g.t;d.interval=partnerWait(g,d,boost);
+  d.nextHit=g.t+d.interval;d.last=event;
+  if(g.up.bondA&&g.up.bondB)d.pending.push({...l,boost,at:g.t+1.2});
+  d.angle=l.angle;d.moving=false;
+  d.anchorUntil=g.t+(d.level===3?guard:.46);
+  g.emit('cover',event);
+  return event;
+ }
+ function guardCrowd(g){
+  const d=g.pet;
+  const active=d.level===3&&g.t<d.anchorUntil&&d.last;
+  let n=0;
+  for(const e of g.enemies){
+   if(!live(e))continue;
+   if(e.guardSlide){
+    const slide=e.guardSlide,t=clamp((g.t-slide.start)/.235,0,1);
+    const s=1-(1-t)**3,delta=s-slide.part;
+    g.nav.move(e,slide.x*delta,slide.y*delta,e.size);
+    slide.part=s;
+    if(t>=1)e.guardSlide=null;
+   }
+   if(active&&ordinary(e)&&(e.guardTarget===d||(dist(d,e)<=radius&&g.nav.clear(d,e,3)))){
+    if(!e.guardTarget){e.guardTarget=d;e.turnTicks=2}
+    if(e.guardCast!==d.casts){e.guardCast=d.casts;d.last.drawn++;d.drawn++}
+    n++;
+   }else if(e.guardTarget){
+    e.guardTarget=null;e.turnTicks=3;e.courseX=e.courseY=0;
+   }
+  }
+  d.holding=n;
+ }
+ function follow(g,d,dt){
+  const p=g.p,ang=d.aim?d.aim.angle:p.angle;
+  const behind={x:p.x-Math.cos(ang)*113,y:p.y-Math.sin(ang)*113+6};
+  const goal=g.nav.clear(p,behind,18)?behind:dogSeat(g,d);
+  const gap=dist(d,goal);
+  d.moving=false;
+  if(gap>3){
+   const vec=g.nav.steer(d,goal,18);
+   const speed=Math.min(gap,dt*Math.min(870,Math.max(268,gap*5)));
+   let x=d.x,y=d.y;
+   g.nav.move(d,vec.x*speed,vec.y*speed,18);
+   const moved=Math.hypot(d.x-x,d.y-y);
+   d.moving=moved>.1;d.walk+=Math.min(moved*.054,dt*21);
+   if(d.moving&&gap>140&&!d.aim)d.angle=Math.atan2(vec.y,vec.x);else d.angle=ang;
+  }else d.angle=ang;
+ }
+ function advance(g,dt){
+  const d=g.pet;
+  if(!d||g.done)return;
+  const interval=partnerWait(g,d,partnerBoost(g));
+  if(interval!==d.interval){
+   if(d.nextHit>g.t)d.nextHit=g.t+(d.nextHit-g.t)*interval/d.interval;
+   d.interval=interval;
+  }
+  if(d.pending.length&&g.t+1e-8>=d.pending[0].at)shoot(g,d.pending.shift(),true);
+  if(d.echo&&g.t-d.echo.t>1)d.echo=null;
+  if(!d.aim&&g.surf<=0&&g.t+1e-8>=Math.max(d.nextHit,d.scan)){
+   const a=choose(g);
+   d.scan=g.t+.065;
+   if(a){d.aim={...a,start:g.t};g.emit('aimCover',a)}
+  }
+  if(d.aim){
+   const start=d.aim.start;
+   d.aim={...axis(g,g.p.moving?g.p.angle:d.aim.angle),start};
+   d.angle=d.aim.angle;
+   if(g.t+1e-8>=start+wind){
+    // Cancel the wind-up if Roy reversed into empty space, with no cooldown.
+    const final=g.enemies.some(e=>hitLine(d.aim,e))?d.aim:null;
+    if(final)shoot(g,final);else{d.aim=null;d.scan=g.t+.08}
+   }
+  }
+  if(g.t<d.anchorUntil||(d.aim&&g.t-d.aim.start>.13))d.moving=false;else follow(g,d,dt);
+  if(Math.abs(Math.cos(d.angle))>.04)d.face=Math.sign(Math.cos(d.angle));
+  guardCrowd(g);
+ }
+ return {damage,half,wind,radius,guard,seek,attach,axis,hitLine,choose,shoot,advance,guardCrowd};
+})();
 
 // crowd.js
 // Static world collision goes through StreetNav. A separate, reusable grid
@@ -2610,15 +3049,15 @@ function advanceCrowd(g,dt) {
     if(e.dashWarn>0)continue;
     e.dashLeft=e.dashLen/710;
     e.dashCool=3.6+(e.slot%5)*.13;
-   }else if(!surf&&!(e.repelUntil>g.t)&&!e.dashLeft&&!e.dashCool&&d2>=92**2&&d2<(g.endless&&g.canFlank()?325:243)**2&&nav.clear(e,p,e.size)){
+   }else if(!surf&&!(e.repelUntil>g.t)&&!e.dashLeft&&!e.dashCool&&d2>=92**2&&d2<(g.canFlank()?(g.endless?325:287):243)**2&&nav.clear(e,p,e.size)){
     // Aim once, then hold still. Clip the warning and lunge to the same
     // unobstructed segment so stepping around a corner reliably works.
     let tx=dx,ty=dy;
-    const lead=g.endless&&g.canFlank()&&p.moving;
+    const lead=g.canFlank()&&p.moving;
     if(lead){
      // Pick an interception point once. The advertised line stays locked
      // even if Roy stops or reverses direction during the wind-up.
-     const maxLead=Math.min(248,144+g.waveNo*16);
+     const maxLead=g.endless?Math.min(248,144+g.waveNo*16):138;
      for(let d=maxLead;d>50;d-=48){
       const q={x:p.x+Math.cos(p.angle)*d,y:p.y+Math.sin(p.angle)*d};
       if(dist(q,e)>65&&nav.clear(p,q,18)&&nav.clear(e,q,e.size)){
@@ -2654,7 +3093,9 @@ function advanceCrowd(g,dt) {
    // faster, while distant crowds reuse their course for up to 8 ticks.
    const mask=d2<180**2?1:d2<500**2?3:7;
    if(e.turnTicks>0||!((pack.tick+e.slot)&mask)){
-    const v=nav.steer(e,p,e.size);
+    // Only nearby ordinary zombies pursue the coach. Collision damage
+    // still checks Roy, including while he stands next to his partner.
+    const v=nav.steer(e,e.guardTarget||p,e.size);
     // A sharp turn can lie between two scheduled samples. Temporarily
     // track it every step, so a runner cannot ping-pong past the corner.
     if(e.turnTicks>0)e.turnTicks--;
@@ -2704,6 +3145,19 @@ const districtBosses=[
 ];
 function makeZone(kind,center,r,ttl,duration,extra){
  return {kind,x:center.x,y:center.y,r,ttl,warn:ttl,life:duration,duration,...extra};
+}
+// The visible body and contact range stay large. Only the route under its
+// feet can narrow. A 40-unit projection may fall BEHIND an entire warehouse
+// when Roy can fit along its edge. Then use the same passages Roy can walk.
+// Never enlarge the footprint inside a wall or change a telegraphed dash.
+function bossClearance(nav,b,p){
+ const wide=40,feet=18;
+ if(!nav.free(b.x,b.y,wide))return feet;
+ const q=nav.project(p,wide);
+ if(q===p)return wide;
+ if(!nav.clear(p,q)||dist(p,q)>b.r-8)return feet;
+ if(b.size===feet&&!nav.clear(b,q,wide))return feet;
+ return wide;
 }
 // Check the entire dash against walls, including map edges, before drawing the warning.
 function crabLane(g,b,p,fast){
@@ -2760,6 +3214,10 @@ function tidalRing(g,b,p,fast){
 }
 function startBossAttack(g){
  const b=g.boss,p=g.p;
+ if(b&&b.hp>0&&!b.locked&&!g.bossDown){
+  const size=bossClearance(g.nav,b,p);
+  if(size!==b.size){b.size=size;b.turnTicks=2}
+ }
  if(!b||b.hp<=0||g.bossDown||b.spawn>0||g.t<g.nextSlam||g.zones.length||dist(b,p)>793)return;
  const fast=b.hp<b.max*.5;
  if(g.foe.kind==='dash'){
@@ -2768,7 +3226,16 @@ function startBossAttack(g){
   if(!lane){g.nextSlam=g.t+.25;return}
   g.zones.push(lane);b.face=lane.dx>0?-1:1;
  }else if(g.foe.kind==='pool')g.zones=flowerSpots(g,b,p,fast);
- else g.zones.push(tidalRing(g,b,p,fast));
+ else{
+  const ring=tidalRing(g,b,p,fast);
+  // In a single-file passage the only reachable gap can cover a player
+  // who never moved. Don't stop the pursuit for an unavoidable miss.
+  const angle=Math.atan2(p.y-b.y,p.x-b.x);
+  if(Math.cos(angle-ring.gap)>=Math.cos(ring.half)){
+   g.nextSlam=g.t+.46;return;
+  }
+  g.zones.push(ring);
+ }
  const first=g.zones[0];
  b.casts++;b.locked=true;
  g.nextSlam=g.t+first.ttl+first.duration+(fast?.85:1.34);
@@ -2835,7 +3302,7 @@ const {initMarathon,stepMarathon,drawMarathon}=(()=>{
    onKill(e){
     if(this.rival!==e||e.hp>0)return;
     this.rival=null;this.wins++;g.credit(5);
-    g.loot.push({kind:'heart',n:18,age:0,x:e.x,y:e.y});
+    recovery53.drop(g,e.x,e.y);
     fx(g,'splash',e,.52,170,e.color);
     announce(g,'击败'+e.title+' · 金币 +5，换牌 +1','select');
    }
@@ -2975,15 +3442,36 @@ const {initMarathon,stepMarathon,drawMarathon}=(()=>{
   if(a.id==='power')charge(g,a);
   if(a.id==='eddy')vortex(g,a,dt);
  }
+ // A blind bend may have no straight line long enough for an entrance.
+ // Walk back along a real street from Roy, keeping the usual buffer.
+ // The sprite can emerge around the corner, never on top of Roy.
+ function streetEntry(g){
+  const p=g.p,nav=g.nav;
+  for(const origin of [point(g.map.start),g.escape,point(g.map.captain)]){
+   const route=nav.path(origin,p,18);
+   let covered=0;
+   for(let i=route.length-1;i>0&&covered<640;i--){
+    const a=route[i],b=route[i-1],len=dist(a,b);
+    if(!len)continue;
+    for(let t=Math.max(0,300-covered);t<=len&&covered+t<=640;t+=16){
+     const x=a.x+(b.x-a.x)*t/len,y=a.y+(b.y-a.y)*t/len;
+     const q=nav.nearest(x,y,27);
+     if(dist(q,p)>=278&&Math.hypot(x-q.x,y-q.y)<32&&nav.clear(q,{x,y},18))return q;
+    }
+    covered+=len;
+   }
+  }
+ }
  function summon(g,m){
-  const q=candidate(g,g.p,g.p.angle+Math.random()*2-1,278,365,27);
+  const direct=candidate(g,g.p,g.p.angle+Math.random()*2-1,278,365,27);
+  const q=direct||streetEntry(g);
   if(!q){m.nextRival=g.t+.4;return}
   if(g.enemies.length>=g.limit)g.retire();
   if(g.enemies.length>=g.limit){m.nextRival=g.t+.4;return}
   const spec=deal(m.rivals,villains);
   const e=m.rival=g.add(spec.k,q.x,q.y);
   const hp=g.enemyMax(spec.k,true,true);
-  Object.assign(e,spec,{elite:true,type:'elite',size:27,max:hp,hp,d:g.waveDamage(14),attack:null,next:g.t+1.1});
+  Object.assign(e,spec,{elite:true,type:'elite',size:direct?27:18,max:hp,hp,d:g.waveDamage(19),attack:null,next:g.t+1.1});
   m.nextRival=20+60*(1+Math.floor((g.t-20+1e-7)/60));
   announce(g,e.title+' · '+e.hint,'boss');
  }
@@ -3695,6 +4183,11 @@ const buddies50=(()=>{
    bondB:card('忘川甘露','每引渡一只回复 2 点生命，每次最多回复 8 点'),
    duo:card('归途魂火','每引渡一只唤出一道魂火追击近敌，最多 5 道')
   },
+  liu:{
+   bondA:card('掩护走廊','一线生路的弹道宽度从 124 扩大到 164'),
+   bondB:card('快速装填','一线生路的冷却缩短 15%'),
+   duo:card('二次掩护','1.2 秒后沿原弹道补射，伤害减半，驻守不延长')
+  },
   bao:{
    bondA:card('招财磁场','吸金范围扩大 50%，每吞 3 枚铜钱多记 1 枚'),
    bondB:card('开门红','每次开奖额外向前发射 2 枚弹珠'),
@@ -3775,8 +4268,7 @@ const buddies50=(()=>{
   return !!t.caught||t.pulses.length>0;
  }
  function souls(g,d,n,boost){
-  const gain=Math.min(g.p.max-g.p.hp,8,2*n);
-  if(gain>0){g.p.hp+=gain;g.emit('heal',gain)}
+  recovery53.heal(g,Math.min(8,2*n),false,true);
   if(g.up.bondA)queue(d,{type:'spirits',at:g.t+.5,left:Math.min(5,n),boost});
  }
  function spirit(g,d,t){
@@ -4698,7 +5190,7 @@ const links51=(()=>{
   vest51:badge('救生衣','挡一次伤害，消耗后每过 28 秒可再次抵挡','护盾',sea),
   watch51:badge('潜水表','每次释放主动技能，接下来 5 秒射速加快 60%','爆发',sun),
   urchin51:badge('刺刺海胆','受伤时向四周发射 12 根穿透尖刺并推开近敌','反击',rose),
-  drink51:badge('盐汽水','每击杀 45 只丧尸，回复 6 点生命','续航',sea),
+  drink51:badge('盐汽水','每击杀 60 只回复 4 点，最多补到 85%','续航',sea),
   pearl51:badge('月光珍珠','每次升级时，把附近的敌人冰封 2 秒，首领除外','控制',sky),
   flare51:badge('信号弹','击杀重装或精英时引爆信号弹，间隔 0.15 秒','清场',sun),
   turbo51:badge('红线引擎','生命不超过一半时，射速提高 55%，水弹增伤 25%','逆境',rose)
@@ -4752,10 +5244,9 @@ const links51=(()=>{
  }
  function kill(g,e){
   const s=g.link51,p=g.p;
-  if(g.up.drink51&&++s.heals>=45){
+  if(g.up.drink51&&++s.heals>=60){
    s.heals=0;
-   const n=Math.min(6,p.max-p.hp);
-   if(n>0){p.hp+=n;g.emit('heal',n)}
+   recovery53.heal(g,4,true);
   }
   if(g.up.flare51&&(e.elite||e.k===7)&&s.flare<=g.t){
    s.flare=g.t+.15;pulse(g,e,182,68,'heavy',.12);
@@ -5140,7 +5631,7 @@ const rogue50=(()=>{
    const q=r.quest;
    if(g.kills-q.start>=q.need){
     r.quest=null;r.won++;r.lastReward='hunt';r.rolls++;
-    g.p.hp=Math.min(g.p.max,g.p.hp+20);draft(g,'reward');return;
+    recovery53.heal(g,20);draft(g,'reward');return;
    }
    if(g.t>=q.until){r.quest=null;g.emit('notice','悬赏到期 · 未完成')}
    else if(g.t>=q.next){
@@ -5176,10 +5667,29 @@ const kit = {
 const CHARGE=heroes.roy.energy;
 // health, movement speed, collision radius, sprite height, contact damage
 const stats=[
- [24,41,20,74,10], [24,47,19,71,10], [20,100,18,72,10],
- [30,44,21,77,10], [135,33,29,92,15], [14800,52,158,740,22],
- [58,86,20,81,14], [330,33,32,104,20], [49,66,22,84,19]
+ [24,41,20,74,14], [24,47,19,71,14], [20,100,18,72,15],
+ [30,44,21,77,14], [135,33,29,92,20], [14800,52,158,740,28],
+ [58,86,20,81,19], [330,33,32,104,27], [49,66,22,84,25]
 ];
+// Field healing is intentionally smaller than a string of contacts.
+// Keep the invulnerability window, rare survival builds and earned rewards.
+const recovery53={pack:18,heart:8,task:8,radio:6,
+ fieldLimit:p=>Math.floor(p.max*.85),
+ // Only drop while injured. Never keep an invisible or already flying
+ // pack in reserve, including when another source crosses the line.
+ drop(g,x,y){
+  if(g.p.hp>=this.fieldLimit(g.p))return;
+  g.loot.push({x,y,age:0,kind:'heart',n:this.heart});
+ },
+ heal(g,n,field=false,notify=false){
+  const p=g.p,limit=this.fieldLimit(p);
+  const gain=Math.max(0,Math.min(n,(field?limit:p.max)-p.hp));
+  p.hp+=gain;
+  if(p.hp>=limit&&g.loot.some(i=>i.kind==='heart'))g.loot=g.loot.filter(i=>i.kind!=='heart');
+  if(gain&&(field||notify))g.emit('heal',gain);
+  return gain;
+ }
+};
 class Run {
  constructor(aspect,emit,index=0,hero=heroes.roy,options={}){
   this.emit=emit;this.index=index;this.map=islands[index];this.foe=districtBosses[index];
@@ -5209,7 +5719,7 @@ class Run {
    return {...point([x,y]),type,i,title:this.plan.titles?.[i]||title,hint:this.plan.hints?.[i]||hint,sprite,done:false,progress:0,need,r:type==='clear'?325:type==='radio'?165:58};
   });
   this.focus=this.endless?3:0;this.completed=0;this.escape={...point(this.map.exit),title:'登船撤离',hint:'移动到救生圈处撤离',sprite:5,r:72};
-  this.supplies=this.map.supplies.map((p,i)=>({...point(p),sprite:i%2?3:4,taken:false})).filter((s,i)=>s.sprite===3||i===2+2*index);
+  this.supplies=this.map.supplies.map((p,i)=>({...point(p),sprite:i%2?3:4,taken:false})).filter((s,i)=>this.map.packSlots.includes(i)||i===2+2*index);
   this.away=0;this.bossDown=false;this.spawnId=0;
   for(let i=0;i<26+index*3;i++){
    const a=i===0?0:TAU*i/(26+index*3);
@@ -5288,7 +5798,7 @@ class Run {
     const max=this.enemyMax(e.k,e.elite,e.rival);
     e.hp=max*(e.hp/e.max);e.max=max;
    }
-   e.d=this.waveDamage(e.rival?14:stats[e.k][4]);
+   e.d=this.waveDamage(e.rival?19:stats[e.k][4]);
   }
  }
  add(k,x,y,live=false){
@@ -5306,7 +5816,11 @@ class Run {
  // Give a new boss the stage. If it is left behind, normal flanking
  // resumes between casts rather than granting permanent safe laps.
  canFlank(){
-  return this.endless&&this.waveNo>=2&&(!this.boss||
+  if(this.trial||this.bossDown||this.waveNo<2)return false;
+  // Once the second horde arrives, a straight run is less safe. Leave
+  // all campaign boss wind-ups readable, even at the higher spawn rate.
+  if(!this.endless)return !this.boss;
+  return (!this.boss||
    (this.t-this.boss.arrived>=30&&!this.zones.length&&dist(this.p,this.boss)>490));
  }
  spawn(kind,range=1,angle=null,elite=false){
@@ -5316,13 +5830,13 @@ class Run {
    this.retire();
   }
   for(let i=0;i<28;i++){
-   const flank=angle===null&&i<8&&p.moving&&this.canFlank()&&Math.random()<.35;
+   const flank=angle===null&&i<8&&p.moving&&this.canFlank()&&Math.random()<(this.endless?.35:.20);
    const a=flank?p.angle+(Math.random()<.5?-1:1)*(.35+Math.random()*.96):
     angle!==null&&i<12?angle+(Math.random()-.5)*1.05:Math.random()*TAU;
    const r=(flank?365+Math.random()*183:445+Math.random()*345)*range,x=p.x+Math.cos(a)*r,y=p.y+Math.sin(a)*r;
    if(!this.nav.free(x,y,28)||this.enemies.some(e=>(e.x-x)**2+(e.y-y)**2<42**2))continue;
    const f=Math.random(),late=Math.min(3,this.waveNo),armour=.031+.008*this.index+.014*late;
-   const runner=this.canFlank()?Math.min(.135,.018*this.waveNo):0;
+   const runner=this.canFlank()?Math.min(.135,(this.endless?.018:.011)*this.waveNo):0;
    const k=kind??(this.t>16&&f<armour?7:this.t>20&&f<armour+.044?8:
     this.t>9&&f<armour+.105+runner?6:this.t>8&&f<.21+runner?4:this.t>4&&f<.33+runner?2:pick([0,1,3]));
    const e=this.add(k,x,y);
@@ -5357,7 +5871,7 @@ class Run {
  complete(t){
   if(t.done)return;
   t.done=true;t.progress=t.need;this.completed++;this.stage++;
-  this.p.hp=Math.min(this.p.max,this.p.hp+12);this.p.inv=1.25;
+  recovery53.heal(this,recovery53.task);this.p.inv=Math.max(this.p.inv,1.25);
   this.xp+=6+this.completed*2;
   this.credit(5);this.emit('task',t);
   if(this.completed===3){
@@ -5371,8 +5885,7 @@ class Run {
   for(const s of this.supplies){
    if(s.taken||dist(s,p)>58)continue;
    if(s.sprite===3){
-    if(p.hp===p.max)continue;
-    const n=Math.min(26,p.max-p.hp);p.hp+=n;this.emit('heal',n);
+    recovery53.heal(this,recovery53.pack,false,true);
    }else{this.boost=5;this.emit('boost',s)}
    s.taken=true;
   }
@@ -5382,7 +5895,7 @@ class Run {
    const inside=d<=q.r&&this.nav.clear(p,q);
    if(inside&&q.type!=='nest'&&!q.active){
     q.active=true;this.track(q.i);
-    if(q.type==='radio'){p.inv=Math.max(p.inv,1.8);p.hp=Math.min(p.max,p.hp+12)}
+    if(q.type==='radio'){p.inv=Math.max(p.inv,1.8);recovery53.heal(this,recovery53.radio)}
     this.emit('engage',q);
     for(let i=0;i<(q.type==='case'?8:16);i++)this.spawn(i%4===0?2:undefined,.77);
    }
@@ -5540,7 +6053,7 @@ class Run {
   if(e.rival){this.marathon?.onKill?.(e);this.rogue.rolls++}
   for(const q of this.tasks)if(q.type==='clear'&&!q.done&&dist(this.p,q)<q.r)q.progress++;
   if(e.k===5){
-   this.credit(30);this.bosses++;this.zones.length=0;this.p.inv=2;
+   this.credit(30);this.bosses++;this.zones.length=0;this.p.inv=Math.max(this.p.inv,2);
    if(this.endless){
     this.boss=null;this.routeAt=0;this.emit('defeat',e);
    }else{
@@ -5549,8 +6062,8 @@ class Run {
    return;
   }
   this.loot.push({x:e.x,y:e.y+10,age:0,kind:'gem',n:e.elite?9:e.k===7?4:e.k===4?3:1});
-  if(this.kills%90===0 || (!burst&&Math.random()<.002)){
-   this.loot.push({x:e.x+14,y:e.y,age:0,kind:'heart',n:12});
+  if(!e.rival&&(this.kills%120===0||(!burst&&Math.random()<.0015))){
+   recovery53.drop(this,e.x+14,e.y);
   }
  }
  burst(){
@@ -5640,13 +6153,16 @@ class Run {
   for(const item of this.loot){
    item.age+=dt;
    const d=dist(p,item),gem=item.kind==='gem';
-   if(!gem&&(p.hp===p.max||!this.nav.clear(p,item)))continue;
-   if(d>=(gem?150:76)*(1+Math.min(2,this.up.fin||0))&&!(gem&&item.age>5.5)&&!item.fly)continue;
+   if(!gem&&p.hp>=recovery53.fieldLimit(p)){item.taken=true;continue}
+   if(!gem&&!this.nav.clear(p,item)){item.fly=false;continue}
+   // Gems still home in. A heart takes a deliberate pass, even with fins.
+   const fins=Math.min(2,this.up.fin||0),pull=gem?150*(1+fins):76+22*fins;
+   if(d>=pull&&!(gem&&item.age>5.5)&&!item.fly)continue;
    item.fly=true;
    if(d<30){
     if(gem){this.xp+=item.n;this.emit('gem',item)}
     else{
-     const n=Math.min(item.n,p.max-p.hp);p.hp+=n;this.emit('heal',n);
+     recovery53.heal(this,item.n,true);
     }
     item.taken=true;
    }else{
@@ -5654,7 +6170,8 @@ class Run {
     item.x+=(p.x-item.x)*k;item.y+=(p.y-item.y)*k;
    }
   }
-  this.loot=this.loot.filter(item=>!item.taken&&item.age<22);
+  const keepSmall=p.hp<recovery53.fieldLimit(p);
+  this.loot=this.loot.filter(item=>!item.taken&&item.age<22&&(keepSmall||item.kind!=='heart'));
   if(this.xp>=this.need&&this.lock<=0&&this.act<=0){
    this.xp-=this.need;this.level++;
    const n=this.level-1;
@@ -5669,7 +6186,7 @@ class Run {
   if(id==='master')this.hero=configureRoy(heroes.roy,this.skill,this.hero.level+1,this.pet);
   if(id==='heart'){
    const late=this.up.heart>4;
-   this.p.max+=late?8:20;this.p.hp=Math.min(this.p.max,this.p.hp+(late?22:35));
+   this.p.max+=late?8:20;recovery53.heal(this,late?22:35);
   }
   this.p.inv=Math.max(this.p.inv,1);this.offers=null;this.lock=1;
   this.emit('select',id);
@@ -6229,12 +6746,13 @@ function draw(){
  drawWake();
  if(game.burstTime>0&&game.landing)drawLanding(game.landing);
  // Show friendly effects below the danger cues, even in a dense horde.
+ if(game.pet?.id==='liu')CoverArt.ground(game);
  skillArt.ground();
  pairArt.ground();
  guide();
  for(const q of game.tasks)if(!q.done||!game.boss)flag(q);
  for(const q of game.supplies)if(!q.taken&&visible(q)&&!behind(q)){
-  const tag=dist(q,game.p)<255?(q.sprite===3?'回复生命':'极速散射'):'';
+  const tag=dist(q,game.p)<255?(q.sprite===3?(game.p.hp===game.p.max?'满血 · 经过消耗':'生命 +'+recovery53.pack):'极速散射'):'';
   placeItem(q,49,true,tag);
  }
  if(game.bossDown)flag(game.escape);
@@ -6248,12 +6766,15 @@ function draw(){
  const p=game.p;
  for(const b of game.bullets)if(b.dy<-.5&&dist(p,b)>38)drawShot(b);
  const list=[...game.enemies,p].sort((m,n)=>(m.y+m.h*.48)-(n.y+n.h*.48));
- if(game.pressure?.site){list.splice(list.indexOf(p),1);list.push(p)}
+ if(game.pressure?.site||game.pet?.id==='liu'){list.splice(list.indexOf(p),1);list.push(p)}
  // The companion never covers Roy, even during a tight turn at a wall.
  if(game.pet)list.splice(list.indexOf(p),0,game.pet);
  for(const e of list){
   if(e===p)drawRoy(p);
-  else if(e===game.pet)skillArt.partner(e);
+  else if(e===game.pet){
+   if(e.id==='liu')CoverArt.impact(game);
+   skillArt.partner(e);
+  }
   else if(e.k!==5&&e.hp>0&&visible(e)&&!behind(e))drawEnemy(e);
  }
  for(const b of game.bullets){
@@ -6449,6 +6970,234 @@ function drawLanding(o){
  }
  c.restore();
 }
+
+// coach53.js
+// Complete, registered action drawings. The original coach card is reserved
+// for the menu. Gameplay never hinges arms or stretches a single cutout.
+const CoachDraw=(()=>{
+ const sheet={"w":408,"h":348,"s":2.68,"baseX":161,"baseY":332,"cols":4,"anchors":[{"nozzle":[55.647000000000006,-40.075],"height":118},{"nozzle":[66.9,-73.813],"height":115},{"nozzle":[64.462,-56.356],"height":98},{"nozzle":[43.384,-33.473],"height":95},{"nozzle":[65.925,-57.6],"height":115},{"nozzle":[64.96000000000001,-54.432],"height":115},{"nozzle":[68.015,-57.757],"height":114},{"nozzle":[63.869,-56.355000000000004],"height":113},{"nozzle":[33.22,-48.62],"height":113},{"nozzle":[40.275,-51.300000000000004],"height":115},{"nozzle":[0.597,-46.964000000000006],"height":102},{"nozzle":[-33.078,-69.042],"height":114},{"nozzle":[-33.522,-69.486],"height":114},{"nozzle":[25.216,-64.22200000000001],"height":101},{"nozzle":[36.66,-47],"height":120},{"nozzle":[29.718,-63.882000000000005],"height":120},{"nozzle":[61.879999999999995,-68.544],"height":122},{"nozzle":[41.391999999999996,-83.616],"height":106},{"nozzle":[46.864000000000004,-40.400000000000006],"height":103},{"nozzle":[43.656,-35.903999999999996],"height":104}]};
+ function pose(d,g){
+  const face=d.face||1,age=d.last?g.t-d.last.t:1e3;
+  const lock=age>=0&&g.t<d.anchorUntil&&!!d.last;
+  const aim=!!d.aim;
+  const sy=Math.sin(d.angle),upright=Math.abs(sy)>.78;
+  const phase=Math.floor((d.walk+.45)*2/Math.PI)%4;
+  const kick=age>=0&&age<.19&&!reduced?Math.exp(-age*21)*6:0;
+  let n=0,lift=0;
+  if(aim||lock){
+   const into=aim?g.t-d.aim.start:0,remaining=d.anchorUntil-g.t;
+   if(upright&&(aim||age<.47||remaining<.26)){
+    n=aim&&into<.13||!aim&&remaining<.12?(sy<0?15:14):(sy<0?13:10);
+   }else if(aim)n=into<.13?1:into<.26?16:2;
+   else if(age<.096)n=2;
+   else if(age<.215)n=17;
+   else if(remaining<.118)n=1;
+   else if(remaining<.25)n=16;
+   else if(age<.34)n=2;
+   else if(age<.61)n=18;
+   else if(age<1.51)n=19;
+   else if(age<1.72)n=18;
+   else if(age<2.37)n=3;
+   else n=2;
+  }else if(d.moving&&!reduced){
+   n=upright?(sy>0?8:11)+(phase%2):4+phase;
+   lift=upright?Math.sin(d.walk*2)*1.45:phase%2===0?5:0;
+  }else n=upright?(sy<0?15:14):0;
+  // Keep the toy on the same side during the gesture and the headset check.
+  const mirror=n>=8&&n<=15?1:face;
+  return {n,mirror,lift,kick,age};
+ }
+ function cel(ctx,n){
+  const {cols,w,h,baseX,baseY,s}=sheet;
+  const frame=assets.liuPoses||assets.liuMini,sw=frame.width/cols,sh=frame.height/5;
+  ctx.drawImage(frame,(n%cols)*sw,Math.floor(n/cols)*sh,sw,sh,-baseX/s,-baseY/s,w/s,h/s);
+ }
+ function draw(d,g){
+  const {n,lift,kick,mirror,age}=pose(d,g);
+  const wide=n===1||n===2||n===3||n===4||n===6||n>=16?46:34;
+  c.save();
+  ellipse(0,0,wide,9,'#1a294566');ellipse(0,0,wide+3,11,'#ffa72a44','#743c0f',3);ellipse(0,0,wide+3,11,null,'#ffdf57',1.7);
+  c.translate(-Math.cos(d.angle)*kick,-lift-Math.sin(d.angle)*kick);
+  c.scale(mirror*1.055,1.055);
+  c.imageSmoothingQuality='high';
+  cel(c,n);
+  if(age>=0&&age<.095){
+   const f=1-age/.095,[u,v]=sheet.anchors[n].nozzle;
+   star(u,v,21*f,8,0,'#ffce29','#fff4be',1.6);ellipse(u,v,8*f,6*f,'#fffdf2');
+  }
+  c.restore();
+ }
+ // The shop and the raised tower pads draw in local, foot-anchored space.
+ function local(ctx,d,t,scale){
+  const {n,mirror,lift,kick,age}=pose(d,{t});
+  ctx.save();ctx.translate(-Math.cos(d.angle)*kick,-lift-Math.sin(d.angle)*kick);
+  ctx.scale(scale*mirror,scale);ctx.imageSmoothingQuality='high';cel(ctx,n);
+  if(age>=0&&age<.10){
+   const [x,y]=sheet.anchors[n].nozzle;
+   ctx.beginPath();
+   for(let j=0;j<16;j++){
+    const r=j%2?7:18,a=j*Math.PI/8;
+    ctx.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);
+   }
+   ctx.closePath();ctx.lineWidth=2.8;ctx.strokeStyle='#ff8e10';ctx.fillStyle='#fffbd7';
+   ctx.stroke();ctx.fill();
+  }
+  ctx.restore();
+ }
+ function demo(ctx,seconds,reduce){
+  const t=seconds%5.5,shot=1.75;
+  const d={face:1,angle:0,walk:t*13,moving:!reduce&&(t>.49&&t<1.33||t>4.85),
+   aim:t>=shot-.4&&t<shot?{start:shot-.4}:null,last:t>=shot?{t:shot}:null,anchorUntil:shot+3};
+  ctx.save();ctx.translate(-5,0);
+  ctx.beginPath();ctx.ellipse(0,-1,28,4,0,0,2*Math.PI);ctx.fillStyle='#09224340';ctx.fill();
+  local(ctx,d,t,.712);ctx.restore();
+ }
+ function tower(ctx,u,t){
+  const preparing=u.aim53;
+  const a=preparing?preparing.angle:u.angle;
+  local(ctx,{face:Math.cos(a)<0?-1:1,angle:a,walk:0,moving:false,
+   aim:preparing,last:Number.isFinite(u.lastCast)?{t:u.lastCast}:null,
+   anchorUntil:u.lastCast+(u.branch===1?1.95:.78)},t,.99);
+ }
+ return {draw,pose,cel,local,demo,tower};
+})();
+
+// Friendly floor markers stay under enemy warnings. The gold line is
+// a direction cue, not a safe zone or an extra collision surface.
+const CoverArt=(()=>{
+ const ink='#071d37',gold='#ffdb3b',cream='#fffae2';
+ function lane(g,l,age,aim,top){
+  const r=l.half;
+  c.save();c.translate(l.x,l.y);c.rotate(l.angle);
+  const a=-l.rear,b=l.front,w=b-a;
+  const line=(y,size,color,from=a,to=b)=>{
+   c.beginPath();c.moveTo(from,y);c.lineTo(to,y);c.strokeStyle=color;c.lineWidth=size;c.stroke();
+  };
+  if(!top&&aim){
+   c.globalAlpha=.92;c.fillStyle='#ffbd2b59';c.fillRect(a,-r,w,2*r);
+   c.setLineDash([19,13]);c.lineDashOffset=reduced?0:-g.t*90;
+   for(const y of [-r,r]){line(y,6,'#512519a8');line(y,3,'#ffe372')}
+   c.setLineDash([]);line(0,2.6,'#ff8a15');
+  }else if(!top&&!aim){
+   const alpha=clamp(1-(age-.28)/1.9,0,1);
+   c.globalAlpha=alpha*.88;
+   const hue=c.createLinearGradient(0,-r,0,r);
+   hue.addColorStop(0,'#fff6ae22');hue.addColorStop(.18,'#ffe67d99');hue.addColorStop(.5,'#fff6b8a8');
+   hue.addColorStop(.82,'#ffe67d99');hue.addColorStop(1,'#fff6ae22');
+   c.fillStyle=hue;c.fillRect(a,-r,w,r*2);
+   for(const y of [-r,r]){line(y,6,'#95512299');line(y,3.2,'#fff6b8')}
+   {
+    for(let j=0;j<12;j++){
+     const u=108+((j*104+(reduced?0:age*80))%1210);if(u+28>=b)break;
+     c.beginPath();c.moveTo(u,-14);c.lineTo(u+14,0);c.lineTo(u,14);
+     c.strokeStyle='#a1541c';c.lineWidth=9;c.stroke();c.strokeStyle=cream;c.lineWidth=5.5;c.stroke();
+    }
+   }
+  }else if(aim){
+   c.globalAlpha=.72;line(0,3,'#fff2a4',63,b);line(0,2,'#fff2a4',a,-156);
+  }else if(age<.48){
+   const k=clamp(1-(age-.05)/.43,0,1);
+   c.globalAlpha=k*(reduced?.52:.94);
+   line(0,40*k+6,'#ff682557');line(0,21*k+3,'#ffb921');line(0,9*k+2,'#fffde6');
+   if(!reduced){
+    for(let j=-9;j<13;j++){
+     const xx=j*149+(age*520%149);if(xx<a||xx>b-96)continue;
+     path([xx,0,xx+78,-5*k,xx+96,0,xx+78,5*k],'#fffdeb');
+    }
+   }
+  }
+  c.restore();
+ }
+ function bursts(g,e,age){
+  if(age>.58)return;
+  c.save();
+  const k=clamp(1-age/.58,0,1);
+  let i=0;
+  for(const m of e.marks){
+   const j=i++;if(!visible(m))continue;
+   const col=m.dead?'#ffe058':'#55ddff';
+   c.globalAlpha=k;
+   const dx=Math.cos(j*7+1),dy=Math.sin(j*7+1);
+   if(!reduced&&age<.31){
+    star(m.x+dx*4,m.y+dy*8,(14+j%4*5)*(.85+age),6,j*.37,'#fff7c3','#f58217',3.2);
+    ellipse(m.x,m.y,24+age*49,24+age*49,null,cream,3.3*k);
+   }
+   if(!reduced)for(let z=0;z<4;z++){
+    const r=age*(88+(z*67+j)%111),a=4.14*j+z*1.57;
+    const x=m.x+Math.cos(a)*r,y=m.y+Math.sin(a)*r-19*age;
+    path([x-6*k,y,x,y-7*k,x+6*k,y,x,y+7*k],col,'#fff9da',1.6*k);
+   }
+   if(j%7===3){
+    c.font='italic 1000 27px system-ui';c.strokeStyle=ink;c.lineWidth=5;c.fillStyle=gold;
+    c.strokeText(String(e.amount),m.x,m.y-42-age*49);c.fillText(String(e.amount),m.x,m.y-42-age*49);
+   }
+  }
+  c.restore();
+ }
+ function anchor(g,d,time){
+  const k=clamp(time*3,0,1),r=OneLine.radius;
+  c.save();c.globalAlpha=k;
+  const f=c.createRadialGradient(d.x,d.y,0,d.x,d.y,r);
+  f.addColorStop(0,'#fa882837');f.addColorStop(.86,'#fa88280d');f.addColorStop(1,'#ffab2c46');
+  ellipse(d.x,d.y,r,r,f);
+  c.setLineDash([12,15]);c.lineDashOffset=reduced?0:-85*g.t;
+  ellipse(d.x,d.y,r,r,null,'#77371393',5);ellipse(d.x,d.y,r,r,null,'#ffd86b',3);
+  c.setLineDash([]);
+  for(let i=0;i<3;i++){
+   const q=reduced?.65:((g.t-d.last.t)*.8+i/3)%1;
+   c.globalAlpha=k*(.32+.56*q);
+   const rr=54+(1-q)*110;
+   ellipse(d.x,d.y+25,rr,rr*.64,null,'#fce595',3.1);
+  }
+  c.restore();
+ }
+ function attract(e,d,g){
+  if(!e.guardTarget||dist(d,e)<78||e.slot%3!==0)return;
+  const a=Math.atan2(d.y-e.y,d.x-e.x);
+  const q=reduced?0:(g.t*2.6+e.slot)%1;
+  c.save();c.translate(e.x,e.y);c.rotate(a);c.translate(28+q*19,0);
+  c.globalAlpha=.78;
+  path([-7,-9,7,0,-7,9,-2,0],'#ffdf34','#84391b',2.1);
+  c.restore();
+ }
+ function nameTag(o,txt,fill,y,scale){
+  c.save();c.translate(o.x,o.y+y);c.scale(scale,scale);
+  c.font='900 18px "PingFang SC",system-ui,sans-serif';c.textBaseline='middle';c.textAlign='center';
+  const w=c.measureText(txt).width+17;
+  c.beginPath();c.roundRect(-w/2,-14,w,28,8);c.fillStyle=ink;c.fill();
+  path([-6,11,0,19,6,11],ink);c.fillStyle=fill;c.fillText(txt,0,.65);c.restore();
+ }
+
+ function ground(g){
+  const d=g.pet,age=d.last?g.t-d.last.t:Infinity;
+  const left=d.anchorUntil-g.t;
+  if(d.level===3&&left>0&&d.last)anchor(g,d,left);
+  if(age<2.2)lane(g,d.last,age,false,false);
+  if(d.aim)lane(g,d.aim,0,true,false);
+  if(d.pending.length&&d.pending[0].at-g.t<.35)lane(g,d.pending[0],0,true,false);
+ }
+ function impact(g){
+  const d=g.pet;
+  c.save();c.textAlign='center';
+  if(d.aim)lane(g,d.aim,0,true,true);
+  for(const shot of [d.last,d.echo]){
+   if(!shot||g.t-shot.t>=.62)continue;
+   lane(g,shot,g.t-shot.t,false,true);
+   bursts(g,shot,g.t-shot.t);
+  }
+  if(d.level===3&&g.t<d.anchorUntil&&d.last){
+   for(const e of g.enemies)if(e.hp>0&&e.guardTarget===d&&visible(e))attract(e,d,g);
+   if(visible(d,0)){
+    const big=partnerBoost(g)>1;
+    const age=g.t-d.last.t;
+    const above=dist(d,g.p)<160&&g.p.y<d.y&&Math.abs(d.x-g.p.x)<110;
+    if(d.casts!==1||age>.80)nameTag(d,'断后 '+(d.anchorUntil-g.t).toFixed(1)+'s',gold,above?111:big?-200:-99,1.19);
+   }
+  }
+  c.restore();
+ }
+ return {ground,impact};
+})();
 
 // animal46.js
 // Character-space quadruped rig. Y = 0 is the planted foot,
@@ -7557,7 +8306,8 @@ const cast46=(()=>{
  function whole(c,d,s){
   const scale=(d.h||86)/288;
   c.scale(s.face,1);
-  c.drawImage(assets.poses47,360*s.frame,312*timing[d.id][0],360,312,
+  const sheet=assets.poses47||assets.skyPose,w=sheet.width/4,h=sheet.height/4;
+  c.drawImage(sheet,w*s.frame,h*timing[d.id][0],w,h,
    -180*scale,-300*scale,360*scale,312*scale);
  }
  const skin='#ffbb7b',sun='#ffe0a0',shade='#cb6342',rim='#301c29';
@@ -7899,7 +8649,7 @@ const cast46=(()=>{
   c.save();c.lineJoin='round';c.lineCap='round';
   if(d.id==='bao')bao48.pose(c,d,s);
   else if(d.id==='dog')animal46(c,d,s);
-  else if(assets.poses47&&(s.frame||!s.move))whole(c,d,s);
+  else if((assets.poses47||assets.skyPose)&&(s.frame||!s.move))whole(c,d,s);
   else run(c,d,s);
   c.restore();
  }
@@ -7946,6 +8696,7 @@ const reviewTimes47={
  yun:[.75,1.08,1.49],qi:[.73,1.06,1.50]
 };
 function demoFrame46(c,id,seconds,reduce=false){
+ if(id==='liu')return CoachDraw.demo(c,seconds,reduce);
  if(id==='bao')return bao48.demo(c,seconds,reduce);
  const cuts=reviewTimes47[id];
  if(cuts){
@@ -8074,22 +8825,23 @@ const skillArt=(()=>{
   if(!visible(d,195))return;
   const big=game.skill==='rest'&&game.act>0;
   const person=d.id!=='dog',h=d.h||(person?86:59),size=big?2:1;
-  c.save();c.translate(d.x,d.y+(person&&d.id!=='bao'?38:34));
+  c.save();c.translate(d.x,d.y+(d.id==='liu'?51:person&&d.id!=='bao'?38:34));
   // Anchor the transformation at the feet. Roy and enemy collision checks
   // stay at their actual coordinates regardless of the size bonus.
   c.scale(size,size);
   if(big)aura(h);
-  drawPartner46(c,d,big);
+  if(d.id==='liu')CoachDraw.draw(d,game);
+  else drawPartner46(c,d,big);
   c.restore();
   if(!person)return;
   if(d.id==='bao'){pairArt.gauge(d,big);return}
   // Short charge gauge below the ally, separate from enemy HP above heads.
   const fraction=clamp(1-(d.nextHit-game.t)/d.interval,0,1);
-  const w=(big?70:49),x=d.x-w/2,y=d.y+(big?67:52);
+  const w=(big?70:49),x=d.x-w/2,y=d.y+(d.id==='liu'?big?85:68:big?67:52);
   c.save();
   c.beginPath();c.roundRect(x-3,y-3,w+6,11,5.5);
   c.fillStyle=ink;c.fill();
-  c.fillStyle=d.id==='jiu'?'#ffb92f':d.id==='yun'?violet:sky;c.fillRect(x,y,w*fraction,5);
+  c.fillStyle=d.id==='jiu'||d.id==='liu'?'#ffb92f':d.id==='yun'?violet:sky;c.fillRect(x,y,w*fraction,5);
   if(fraction>=1)glint(x+w-4,y+2,6,cream);
   c.restore();
  }
@@ -9432,7 +10184,7 @@ const soundBtn=() => '<button class="plain sound">'+icon(muted?'off':'on')+(mute
 const homeBtn='<button class="plain" id="back">返回首页</button>';
 const infoBtn='<button class="plain" id="tips">玩法说明</button>';
 const goBtn=(id,text,symbol='play')=>'<button class="primary" id="'+id+'">'+icon(symbol)+text+'</button>';
-let team={dog:0,jiu:0,cai:0,yun:0,qi:0,bao:0},companion='none',training={surf:1,rest:1,gym:1},selectedSkill='surf',trails=[false,false,false];
+let team={dog:0,jiu:0,cai:0,yun:0,qi:0,bao:0,liu:0},companion='none',training={surf:1,rest:1,gym:1},selectedSkill='surf',trails=[false,false,false];
 const pointsFree=()=>cleared.filter(Boolean).length+trails.filter(Boolean).length-Object.values(training).reduce((sum,n)=>sum+n-1,0);
 let endless=false,owned=['pistol'],weapon='pistol',endurance={seconds:0,kills:0,wave:0},persisted=true;
 const SAVE_KEY='roy.beta.v44',MIGRATION_KEY='roy.beta.wallet.v41';
@@ -9610,7 +10362,7 @@ function requireArt(keys,label,proceed){
   loadRetry.focus();
   if(ready){
    loadBack.hidden=false;
-   loadBack.onclick=()=>{setLoading(false);toMenu()};
+   loadBack.onclick=()=>{setLoading(false);if(mode==='td52')skyUI.leave();toMenu()};
   }
  });
  return false;
@@ -9660,6 +10412,7 @@ const hasPoses=id=>['jiu','cai','yun','qi'].includes(id);
 function runArt(index,partner,withRivals,skill,trial=false){
  const needed=[islands[index].art,districtBosses[index].art,...sharedArt];
  if(partner!=='none')needed.push(partner);
+ if(partner==='liu'&&!assets.liuPoses)needed.push(trial?'liuPoses':'liuMini');
  if(trial&&hasPoses(partner))needed.push('poses47');
  // Upgrade cards use the equipped skill, including after resuming from a save.
  if(skill!=='surf')needed.push(skill);
@@ -9672,7 +10425,8 @@ function stages(){
  const previews=islands.flatMap((m,i)=>[m.art+'Mini',districtBosses[i].art+'Mini']);
  const hasPreview=requireArt(previews,'关卡预览',stages);
  // Warm common sprites while choosing a district. start() checks them again.
- for(const key of sharedArt)loadArt(key).catch(()=>{});
+ for(const key of ['hero','zombies','variants'])loadArt(key).catch(()=>{});
+ if(companion==='liu')loadArt('liuMini').catch(()=>{});
  if(!hasPreview)return;
  if(game)remember();
  game=null;record();scene('stages');
@@ -9693,13 +10447,14 @@ function stages(){
   (endless?'挑战无尽':rewards(i))+icon('play')+'</em></div></button>').join('');
  const tip=endless?'每波敌人更强，开局三选一，普通强化可持续升级。'+(endurance.seconds?'<br>最长生存 '+fmt(endurance.seconds)+'　最高波次 '+endurance.wave+'　最高击杀 '+endurance.kills:'<br>第 2 波起小心毒液伏击，每三波迎战首领。'):['每 60 秒一波，完成三项任务后可提前迎战。','每 36 秒一波，取货后 13 秒内送达可多换一次牌。','每 48 秒一波，利用场景陷阱反杀丧尸。'][route51];
  modal('<button class="orb" id="close" aria-label="返回首页">'+icon('close')+'</button><h2 id="dialogTitle" class="sr">选择模式</h2>'+
-  '<div class="switcher"><button id="adventure" aria-pressed="'+!endless+'">'+icon('play')+'闯关模式</button><button id="endless" aria-pressed="'+endless+'">'+icon('infinity')+'无尽模式</button></div>'+
+  skyUI.switcher(endless?'endless':'adventure')+
   tabs+'<p>'+tip+'</p><button id="kitBtn">'+icon(talents[selectedSkill].icon)+talents[selectedSkill].name+' Lv.'+training[selectedSkill]+'　·　'+(partners[companion]?.name||'未带伙伴')+'　›</button><div class="districts">'+buttons+'</div>','stages');
  $('close').onclick=toMenu;
  document.querySelectorAll('[data-trip]').forEach(b=>b.onclick=()=>{route51=Number(b.dataset.trip);stages()});
  $('kitBtn').onclick=()=>shop(weapon,'hero',selectedSkill,true);
  $('adventure').onclick=()=>{if(endless){endless=false;stages()}};
  $('endless').onclick=()=>{if(!endless){endless=true;stages()}};
+ $('defense').onclick=skyUI.picker;
  document.querySelectorAll('.district').forEach(b=>b.onclick=()=>{start(Number(b.dataset.index))});
 }
 function start(index=stageIndex){
@@ -9709,6 +10464,7 @@ function start(index=stageIndex){
  // Do not block play on a cold cache. The shop and trial still require the
  // full sheet, with the normal retry UI if a background fetch failed.
  if(hasPoses(companion))loadArt('poses47').catch(()=>{});
+ if(companion==='liu')loadArt('liuPoses').catch(()=>{});
  stageIndex=index;
  if(game)remember();
  game=new Run(innerWidth/innerHeight,onEvent,stageIndex,heroes.roy,{endless,route:route51,weapon,partner:companion,partnerLevel:team[companion],skill:selectedSkill,skillLevel:training[selectedSkill]});
@@ -9750,8 +10506,9 @@ function help(){
   row('fan','<b>移动瞄准</b>　拖动或按方向键移动，松开后朝最后的方向持续射击。捡晶石可升级。')+
   row('fin','<b>'+h.passive+' · 被动</b>　移动积攒金色动量。每满一格依次获得移速 +5%、射速 +10%、伤害 +15%，满格后每 5 轮追加一道浪。')+
   row(h.spec.icon,'<b>'+h.active+' · 主动</b>　'+(h.id==='surf'?'步行蓄能，冲浪 '+h.duration+' 秒。能穿越冲锋和海浪，毒池仍会伤人。':h.id==='rest'?'每 '+Number(h.wait.toFixed(1))+' 秒自动充满。只强化伙伴并重置其冷却。':'步行蓄能，近身自动挥拳、击退并减伤。')+'点右下角或按空格释放。')+
+  row('heart','<b>战地补给</b>　小药包 +8，和盐汽水最多补到 85%。达到 85% 时小药包全部消失。红色急救包 +18，满血经过也消耗。')+
   row('star','<b>本局融合</b>　两张同系卡融合，两系融合后解锁合击。移动蓄满脚下金环，主弹命中触发。5 级起每 4 级选遗物。')+
-  row('zap',game?.endless?'<b>无尽模式</b>　每波敌人更强。第 2 波起离开毒圈，侧移躲开冲锋。每升 4 级必有一次主动技能选项。':'<b>海岛撤离</b>　做完三个任务可提前迎战，击败三波精英和首领后登船。走进紫圈参加奇遇。')+
+  row('zap',game?.endless?'<b>无尽模式</b>　每波敌人更强。第 2 波起离开毒圈，侧移躲开冲锋。每升 4 级必有一次主动技能选项。':'<b>海岛撤离</b>　做完任务可提前迎战。第 2 波起留意侧翼冲锋，消灭三波精英和首领后登船。')+
   '</div>'+goBtn('ok',fromPlay?'返回暂停':'知道了'),'surfHelp');
  const pose=document.querySelector('.pose');
  pose.style.backgroundImage='url('+ART[h.id]+')';if(h.id!=='surf')pose.style.backgroundSize='contain';
@@ -9798,6 +10555,7 @@ function upgradeInfo(g,k){
 }
 function levelUp(){draft50.show()}
 function partnerReport(pet){
+ if(pet.id==='liu')return '开路 '+pet.casts+' 次　·　击杀 '+pet.kills+' 只'+(pet.level===3?'　·　引走 '+pet.drawn+' 只':'');
  if(pet.id==='bao')return '返现 '+pet.casts+' 次　·　挡伤 '+pet.blocked+' 次';
  if(pet.id==='qi')return '开门 '+pet.casts+' 次　·　引渡 '+pet.kills+' 只';
  return pet.name+'出手 '+pet.casts+' 次　·　击杀 '+pet.kills;
@@ -9848,6 +10606,11 @@ function onEvent(name,d){
    snd.sfx('select');ripple(d,175,'#75ffbd',.52,15);toast(d.title+'完成  ·  '+game.completed+'/3',1.65);break;
   case 'escape':toast('击败了'+game.foe.name+'，快去救生圈撤离！',2.6);break;
   case 'engage':if(d.type!=='case')toast(d.type==='radio'?'电台补给 · 离圈保留进度':d.hint,2);break;
+  case 'aimCover':snd.sfx('sight53');break;
+  case 'cover':
+   snd.sfx(d.echo?'repeat53':'cover53');
+   if(!d.echo&&game.pet.casts===1)caption({x:game.pet.x,y:game.pet.y-80},'你先走，我架着。','#ffec9c',24);
+   break;
   case 'boost':snd.sfx('ready');toast('极速散射  5 秒');ripple(d,133,'#ffde45',.4,14);break;
   case 'shot':spray(d.x,d.y,2,sprayColors,.5);break;
   case 'hit':
@@ -9865,7 +10628,12 @@ function onEvent(name,d){
    caption({x:game.p.x,y:game.p.y+(game.hazard51?.sites.some(site=>!site.done)?122:-68)},d.name,'#ffe854',25);
    snd.sfx('select');break;
   case 'gem':spray(d.x,d.y,3,sprayColors,.4);break;
-  case 'heal':caption(game.p,'+'+d,'#80ff8a',28);break;
+  case 'heal':
+   caption(game.p,'+'+d,'#80ff8a',28);
+   if(!game.limitHint53&&game.p.hp===recovery53.fieldLimit(game.p)&&!game.boss&&toastTime<=0){
+    game.limitHint53=true;toast('已到 85% · 红色急救包可继续回血',2.25);
+   }
+   break;
   case 'hurt':
    if(game.p.hp>0&&game.p.hp<=game.p.max*.28&&game.charge>=game.hero.energy&&!game.tipped){
     game.tipped=true;toast(coarse?'血量告急 · 点击技能':'血量告急 · 按空格',1.6);
@@ -10310,6 +11078,7 @@ function shop(selected=weapon,tab='weapon',choice=null,returnToStages=false){
  }
  const needed=Object.keys(tab==='hero'?talents:tab==='pet'?partners:gear);
  if(tab==='pet'&&hasPoses(choice||companion))needed.push('poses47');
+ if(tab==='pet'&&(choice||companion)==='liu')needed.push('liuPoses');
  if(!ready||!requireArt(needed,'商城',()=>shop(selected,tab,choice,returnToStages)))return;
  if(game)remember();
  game=null;record();scene('shop');
@@ -10370,10 +11139,10 @@ function coreCode51(){
  const ids=Object.keys(gear);
  const values=[ids.reduce((n,id,i)=>n+(owned.includes(id)?1<<i:0),0),ids.indexOf(weapon),best,
   cleared.reduce((n,b,i)=>n+(b?1<<i:0),0),endurance.seconds,endurance.kills,endurance.wave,
-  team.dog+4*team.jiu+16*team.cai+64*team.yun+256*team.qi+1024*team.bao,['none','dog','jiu','cai','yun','qi','bao'].indexOf(companion),
+  team.dog+4*team.jiu+16*team.cai+64*team.yun+256*team.qi+1024*team.bao+4096*team.liu,['none','dog','jiu','cai','yun','qi','bao','liu'].indexOf(companion),
   training.surf+4*training.rest+16*training.gym,['surf','rest','gym'].indexOf(selectedSkill),
   trails.reduce((n,b,i)=>n+(b?1<<i:0),0)];
- const raw='roy43b-'+values.map(n=>n.toString(36)).join('-');
+ const raw=(team.liu?'roy53b-':'roy43b-')+values.map(n=>n.toString(36)).join('-');
  return (raw+'-'+checksum(raw)).toUpperCase();
 }
 function readCode(s){
@@ -10390,19 +11159,20 @@ function readCode(s){
 function readCore51(s){
  s=s.toLowerCase().replace(/\s/g,'');
  const units=s.split('-'),tag=units.pop();
- const prefix=units[0],legacy=prefix==='roy4',v43=prefix==='roy43'||prefix==='roy43b';
- const web=prefix==='roy42b'||prefix==='roy43b';
- const length=legacy?10:web?13:v43||prefix==='roy42'?14:0;
+ const prefix=units[0],legacy=prefix==='roy4';
+ const v43=prefix==='roy43'||prefix==='roy43b',v53=prefix==='roy53'||prefix==='roy53b';
+ const web=prefix==='roy42b'||prefix==='roy43b'||prefix==='roy53b';
+ const length=legacy?10:web?13:v43||v53||prefix==='roy42'?14:0;
  if(units.length!==length||checksum(units.join('-'))!==tag)return;
  if(!units.slice(1).every(a=>/^[0-9a-z]{1,8}$/.test(a)))return;
  const [mask,slot,best,flags,seconds,kills,wave,pet,buddy,levels,pickSkill,tasks]=units.slice(web?1:2).map(a=>parseInt(a,36));
- if(pet>(legacy?2:v43?4095:255)||mask>7||!(mask&1)||slot>2||!(mask&(1<<slot))||flags>7||seconds>1e9||kills>1e9||wave>1e7)return;
+ if(pet>(legacy?2:v53?16383:v43?4095:255)||mask>7||!(mask&1)||slot>2||!(mask&(1<<slot))||flags>7||seconds>1e9||kills>1e9||wave>1e7)return;
  const ids=Object.keys(gear);
  const cleared=[0,1,2].map(i=>!!(flags&(1<<i)));
  const data={owned:ids.filter((_,i)=>mask&(1<<i)),weapon:ids[slot],best,muted,stageIndex,cleared,endurance:{seconds,kills,wave}};
  if(legacy)return {...data,petOwned:pet>0,petActive:pet===2};
- if(buddy>(v43?6:4)||levels>63||pickSkill>2||tasks>7||(flags&tasks)!==flags)return;
- const team={dog:pet&3,jiu:(pet>>2)&3,cai:(pet>>4)&3,yun:(pet>>6)&3,qi:(pet>>8)&3,bao:pet>>10},companion=['none','dog','jiu','cai','yun','qi','bao'][buddy];
+ if(buddy>(v53?7:v43?6:4)||levels>63||pickSkill>2||tasks>7||(flags&tasks)!==flags)return;
+ const team={dog:pet&3,jiu:(pet>>2)&3,cai:(pet>>4)&3,yun:(pet>>6)&3,qi:(pet>>8)&3,bao:(pet>>10)&3,liu:(pet>>12)&3},companion=['none','dog','jiu','cai','yun','qi','bao','liu'][buddy];
  const training={surf:levels&3,rest:(levels>>2)&3,gym:levels>>4},selectedSkill=['surf','rest','gym'][pickSkill];
  const trails=[0,1,2].map(i=>!!(tasks&(1<<i)));
  if((buddy&&!team[companion])||(!buddy&&pickSkill===1)||Object.values(training).includes(0))return;
@@ -10474,7 +11244,7 @@ function growthArt(id){
  if(id==='surf'||id==='dog')return '<span aria-hidden="true" class="tileArt '+id+'Art42" style="background-image:url('+ART[id]+')"></span>';
  return '<img class="tileArt" alt="" draggable="false" src="'+ART[id]+'">';
 }
-const partnerCosts={dog:[120,80,140],jiu:[280,120,200],cai:[280,120,200],yun:[280,120,200],qi:[500,120,200],bao:[500,120,200]};
+const partnerCosts={dog:[120,80,140],jiu:[280,120,200],cai:[280,120,200],yun:[280,120,200],qi:[500,120,200],bao:[500,120,200],liu:[partners.liu.price,120,200]};
 function growthView(hero,id){
  const models=hero?talents:partners,levels=hero?training:team,current=hero?selectedSkill:companion;
  const mark=hero?'skill':'partner',coin=icon('coin'),model=models[id];
@@ -10495,6 +11265,7 @@ function growthView(hero,id){
   yun:['蛛网捕捉','召唤机械小蜘蛛，向尸群喷网定身 2 秒。升级扩大网兜，躺平增强伤害和定身时长。',['网兜半径','定身','冷却'],['130','2 秒','16 秒'],['180','2 秒','16 秒'],['230','2 秒','16 秒']],
   qi:['送你返乡','开鬼门关，送走周围血量达到引渡线的丧尸。躺平提高引渡血线，首领除外。',['引渡血线','首领血线','冷却'],['25%','2%','15 秒'],['35%','4%','15 秒'],['50%','6%','15 秒']],
   bao:['笔笔有返','吞铜钱换回血、护盾或弹球。撤离金币 +15%。无尽第 2 波起，护盾每 24 秒可补一次。',['返现所需','护盾','回血'],['20 枚','2 次','15'],['15 枚','2 次','15'],['10 枚','2 次','15']],
+  liu:['一线生路','AWM 顺着 Roy 的走向贯穿全图，停步自动选路。二级击退沿途丧尸，首领除外。满级留守 3 秒，引走普通丧尸。',['单发伤害','效果','冷却'],['1,050','贯穿','18 秒'],['1,050','卡位','14 秒'],['1,050','断后','10 秒']],
   cai:['闪光定格','朝前方闪光，减速 50% 持续 2 秒。升级换镜头，躺平增强伤害和减速时长。',['镜头','视角','冷却'],['标准','90°','14 秒'],['广角','180°','14 秒'],['全景','360°','14 秒']]
  };
  const r=rows[id],stats=r[2].map((label,i)=>'<div><small>'+label+'</small><b>'+r[3+k][i]+'</b></div>').join('');
@@ -10509,11 +11280,11 @@ function growthView(hero,id){
    btn('takePartner',short?coin+'还差 '+(cost-coins)+' 金币':coin+cost+'　购买并出战',short);
  }
  const nodes=r.slice(3).map((values,n)=>{
-  const stat=id==='cai'?values[1]:id==='dog'?values[1]:id==='jiu'?values[2]:id==='gym'?values[2]:id==='rest'?values[1]:values[0];
+  const stat=id==='liu'?values[2]:id==='cai'?values[1]:id==='dog'?values[1]:id==='jiu'?values[2]:id==='gym'?values[2]:id==='rest'?values[1]:values[0];
   return '<div class="'+(n<lv?'got':'')+(n===k?' at':'')+'"><i>'+ (n+1)+'</i>'+stat+'</div>';
  }).join('');
- return '<div class="stock'+(hero?'':' party6')+'">'+choice+'</div><div class="detail'+(feature?' collab43 '+id+'43':'')+'" style="--tint:'+(model.color||model.tint)+';--light:#fffbd6">'+
-  '<div class="showcase"><div class="shine"></div>'+(feature?specialBackdrop(id):'')+growthArt(id)+
+ return '<div class="stock'+(hero?'':' party6')+'">'+choice+'</div><div class="detail'+(feature?' collab43 '+id+'43':id==='liu'?' coach53':'')+'" style="--tint:'+(model.color||model.tint)+';--light:#fffbd6">'+
+  '<div class="showcase"><div class="shine"></div>'+(feature?specialBackdrop(id):id==='liu'?'<b class="alias53">你先走，我架着。</b>':'')+growthArt(id)+
   '<div class="cardBadge">'+(hero?'技能点 × '+pointsFree():!lv?'未招募':active?'出战中':'已拥有')+'</div>'+
   (hero&&Object.values(training).some(n=>n>1)?'<button id="resetTree">免费重置</button>':'')+
   (hero?'':'<canvas id="demo46" aria-label="'+model.name+' · '+r[0]+'动作演示" width="480" height="312"></canvas><button id="watch46" aria-pressed="false">看动作</button>')+
@@ -10579,12 +11350,26 @@ function beginTrial(){
  const g=game=new Run(innerWidth/innerHeight,onEvent,0,heroes.roy,{endless:true,trial:true,weapon,skill,skillLevel:3,partner:id,partnerLevel:3});
  g.trial=true;g.charge=g.hero.energy;g.need=Infinity;g.p.inv=2;
  // Use an open intersection with a varied crowd, enough space to test both directions.
- Object.assign(g.p,point([750,713]));
+ if(id==='liu')Object.assign(g.p,point([614,552]),{angle:0,aim:0});
+ else Object.assign(g.p,point([750,713]));
  g.pet=createPartner(g,id,3);g.enemies.length=0;
- for(let i=0;i<52;i++)g.spawn(i%7===0?4:i%9===0?7:i%4,.44+Math.random()*.36);
+ for(let i=0;i<(id==='liu'?32:52);i++)g.spawn(i%7===0?4:i%9===0?7:i%4,(id==='liu'?.67:.44)+Math.random()*.36);
  if(id==='qi')g.enemies.forEach((e,i)=>{if(i%3===0)e.hp=e.max*.35});
  if(id==='bao')g.pet.copper=8;
- g.pet.nextHit=skill==='rest'?2:1.1;
+ if(id==='liu'){
+  // Seed a line across the open intersection, plus two flanking groups.
+  // A stationary first-time player gets to see both the volley and taunt.
+  for(const x of [228,296,364,432,500,568,636]){
+   for(const dy of [-32,33]){
+    const k=x===364&&dy<0?7:0;
+    if(g.nav.free(g.p.x+x,g.p.y+dy,27))g.add(k,g.p.x+x,g.p.y+dy,true);
+   }
+  }
+  for(const [x,y] of [[-232,-260],[-179,229],[-209,288],[-63,-284],[-302,-193],[-326,223]]){
+   if(g.nav.free(g.p.x+x,g.p.y+y,18))g.add(0,g.p.x+x,g.p.y+y,true);
+  }
+ }
+ g.pet.nextHit=id==='liu'?.66:skill==='rest'?2:1.1;
  $('hint').textContent='满级试用 · '+g.hero.active+' + '+g.pet.name;
  toastTime=0;$('toast').textContent='';prepareButton();scene('play');resizeGame();hud();snd.sfx('start');
  if(document.hidden)pause();
@@ -10816,6 +11601,1578 @@ const draft50=(()=>{
  home.className='orb';home.id='guide50';home.title='融合图鉴';home.setAttribute('aria-label',home.title);
  home.innerHTML=emblem50('guide');$('tools').prepend(home);home.onclick=()=>book();
  return {show,book,close,hud,selected,summary,result};
+})();
+
+// skyData.js
+// All values are local to tower defence. The seven guests have their own
+// fixed prices here, independent of weapons, permanent levels or wallet.
+const skyData=(()=>{
+ const spec=(name,skill,cost,r,delay,dmg,tint,tip,cap)=>({name,skill,cost,r,delay,dmg,tint,tip,cap});
+ const units={
+  coco:spec('青椰连射塔','连射',80,228,.27,11,'#89f571','优先扫射快要漏掉的丧尸。','每 4 轮射出一颗三倍伤害的金弹'),
+  pulp:spec('菠萝重炮','范围',115,274,1.75,58,'#ffc03c','抛射炮弹，炸伤一片，穿透重甲。','爆炸半径扩大至 155'),
+  snow:spec('冰晶塔','减速',85,211,1.45,18,'#7aeaff','冰环降低周围敌人 42% 移速，持续 2 秒。','每 3 轮额外冰封 0.8 秒'),
+  arc:spec('雷鸣塔','连锁',130,234,1.07,31,'#df9bff','电弧弹跳 4 个目标，击中减速敌人增伤 40%。','连锁增至 6 个目标'),
+  post:spec('海岸救援站','驻防',95,248,.75,19,'#ff9263','派两名救援员拦截小怪，点集结旗调动。','增派第 3 名救援员'),
+  dog:spec('肉小圆','截击',90,268,1.3,33,'#ffd08c','飞扑拦截，普通和疾跑丧尸一口解决。','扑击后再扑一次'),
+  jiu:spec('九锅','破甲',110,240,2.35,47,'#ffb461','抛圈震退一片，震碎重装护甲。','震退距离加倍'),
+  cai:spec('菜菜','曝光',90,254,2.25,26,'#83f1ff','闪光标记一片敌人，3 秒内受到伤害 +35%。','曝光增伤提高至 60%'),
+  yun:spec('云云','蛛网',95,271,3.7,48,'#d3a6ff','机械蜘蛛在路面铺网，缠住踏入的敌人。','织出更大的网，持续更久'),
+  qi:spec('小七','遣返',115,267,2.18,90,'#71ffda','将领头怪送回一段路，每只限一次。对首领加倍伤害。','额外遣返一个目标'),
+  bao:spec('元宝','招财',100,237,1.16,35,'#ffe55e','金弹弹跳赚齿轮，全队初始每波最多 12 枚。','全队每波最多赚 24 齿轮，每次命中赚 2 枚'),
+  liu:spec('刘锅','贯穿',145,335,4.9,104,'#ffcb53','锁定圈内目标，AWM 沿直线穿透全图，无视护甲。','弹道贯穿全图')
+ };
+ const towers=['coco','pulp','snow','arc','post'],buddies=['dog','jiu','cai','yun','qi','bao','liu'];
+ // These upgrades live only on the individual defender at a particular site.
+ // Multiple copies can specialise independently, even in the same wave.
+ const advance={
+  dog:['扑咬间隔由 1.3 秒缩至 1.1 秒','连环飞扑','接连扑向两个目标，普通小怪各一口解决','撕咬要害','集中扑咬一个目标，对重装、泳圈和首领造成双倍伤害'],
+  jiu:['震荡半径从 145 扩至 165','排山倒海','震退距离翻倍，适合把怪推回炮火里','原地震晕','击中后将小怪留在原地 1.3 秒，方便守住炮击区'],
+  cai:['曝光时长从 3 秒延至 4 秒','强光特写','被闪光罩住的敌人受到的伤害提高 60%','全景扫拍','闪光覆盖整个射程，范围内所有敌人受到的伤害提高 35%'],
+  yun:['蛛网半径从 112 扩至 134','巨型网兜','蛛网半径扩大至 157，网留在路上 3.3 秒','双蛛出动','再向另一处敌群发射一张网，优先覆盖另一条路'],
+  qi:['遣返距离从 470 增至 515','双人返乡','一次锁定两个目标，分别结算伤害和遣返','镇魂令','集中对付强敌，对首领造成四倍伤害，对已遣返的小怪造成双倍伤害'],
+  liu:['架枪间隔从 4.9 秒缩至 4 秒','关键一击','对首领、重装和泳圈丧尸造成双倍伤害','我来断后','留下 3 秒掩护线，穿过的非首领丧尸减速 50%'],
+  bao:['全队每波齿轮上限从 12 提至 18','聚宝盆','金弹每次赚 2 枚齿轮，全队每波上限提高至 24 枚','金珠连弹','金弹最多击中 4 个目标，保留全队每波 18 枚的收益上限']
+ };
+ for(const [id,u] of Object.entries(units)){
+  u.id=id;u.buddy=buddies.includes(id);
+  u.prices=[u.cost,Math.round(u.cost*.8/5)*5,Math.round(u.cost*1.22/5)*5];
+  if(u.buddy){
+   const [second,a,noteA,b,noteB]=advance[id];
+   u.second=second;u.paths=[{name:a,text:noteA},{name:b,text:noteB}];
+  }
+ }
+ const foes={
+  z:['花衫丧尸',0,86,126,4,1],r:['疾跑丧尸',2,65,215,4,1],
+  h:['重装丧尸',7,282,91,9,2],b:['泳圈丧尸',4,205,115,7,2],
+  s:['孢子丧尸',8,150,118,6,2],m:['小孢子',1,43,160,0,1],a:['领跑丧尸',6,135,184,6,1]
+ };
+ return {units,foes,towers,buddies};
+})();
+
+// skyMaps.js
+// Surveyed on the 16:9 paintings. Trails are also walkable, including
+// ramps and bridges. Polygons describe lawns between the tracks.
+function skyMaps(){
+ return [
+  {name:'灯塔湾',pic:'lagoon',style:'单线回环',summary:'丧尸绕过山脊，沿溪谷冲上木桥。',boss:'crab',bossName:'椰壳巨蟹',bossSkill:'巨钳合拢时减伤',funds:220,waves:8,spawn:[828,578],
+   lanes:[[[96,354],[103,372],[139,383],[181,384],[225,373],[289,339],[364,302],[409,272],[430,245],[434,202],[445,174],[476,151],[551,126],[612,116],[676,127],[721,141],[736,160],[730,183],[713,210],[722,230],[770,248],[860,266],[908,284],[936,306],[947,331],[938,358],[917,379],[916,395],[935,413],[994,430],[1091,447],[1126,458],[1136,485],[1167,501],[1225,511],[1288,506],[1384,491],[1428,490],[1474,501],[1513,520],[1536,545],[1542,580],[1528,613],[1505,633],[1452,651],[1394,661],[1329,656],[1217,634],[1167,630],[1114,634],[1071,647],[1043,665],[1017,700],[989,718],[957,724],[879,718],[779,712],[664,730],[594,728],[526,735],[458,753],[379,779],[299,783],[222,778],[167,763],[121,739],[99,713],[96,682],[109,653],[135,632],[179,611],[226,601],[267,602],[290,612],[302,630],[292,646]]],
+   slots:[[307,261,2],[340,402,2],[487,441,2],[789,345,2],[1049,350,1],[1151,306,1],
+    [895,508,1],[1268,461,2],[1434,442,1],[1317,587,1],[1150,727,0],
+    [904,661,0],[553,681,0],[405,720,0],[192,570,1]],
+   lawns:[[108,394,282,180,402,162,561,108,430,270,360,322,486,375,609,395,686,332,714,236,896,297,885,344,697,424,541,501,220,456,103,461],
+    [103,630,242,551,365,606,531,628,622,611,667,749,477,784,334,815,137,737],
+    [1020,246,1178,248,1108,394,1373,459,1489,447,1533,540,1456,643,1162,730,853,728,748,613,828,486,1012,417],
+    [1144,457,1218,421,1356,253,1467,184,1520,194,1384,261,1272,424,1219,466]],
+   holes:[[883,540,957,474,1055,477,1129,582,977,603,907,602]],
+   falls:[[912,40,927,158]],water:[[281,41],[1114,864],[1472,843],[754,835]],beacon:[1613,43]},
+
+  {name:'稻香水车谷',pic:'milltrail',style:'双口合流',summary:'两处山洞同时出怪，在石桥前合流。',boss:'jelly',bossName:'水母女王',bossSkill:'受伤时孵化疾跑丧尸',funds:245,waves:9,spawn:[803,446],
+   lanes:[[[1558,174],[1532,198],[1485,206],[1382,219],[1340,236],[1319,253],[1316,270],[1326,287],[1349,306],[1355,326],[1340,345],[1314,355],[1222,369],[1176,391],[1140,418]],
+    [[1588,494],[1560,521],[1512,521],[1456,515],[1401,519],[1340,540],[1299,549],[1250,548],[1206,535],[1174,514],[1149,489]]].map(v=>v.concat([[1124,444],[1113,417],[1121,392],[1142,368],[1147,351],[1131,336],[1086,319],[1054,316],[966,334],[923,333],[887,325],[837,298],[790,270],[744,252],[694,253],[613,289],[578,292],[443,290],[308,283],[217,287],[148,303],[94,325],[56,357],[37,390],[33,423],[51,455],[84,494],[133,525],[194,553],[291,573],[347,578],[425,575],[589,559],[651,559],[707,571],[750,601],[737,662],[704,702],[660,720],[562,716],[523,726],[463,752],[417,762],[306,749],[252,755],[198,770],[125,804]])),
+   slots:[[1408,298,2],[1217,319,2],[1285,459,2],[1468,584,2],[1005,468,1],[805,423,1],[837,251,2],
+    [480,238,2],[231,363,2],[161,475,1],[410,535,1],[600,523,1],[542,631,0],[352,679,0],[180,699,0]],
+   lawns:[[137,327,220,311,299,322,146,425,296,506,545,524,734,468,715,366,637,308,464,285,639,271,908,401,1046,415,1158,544,1498,505,1402,603,999,581,773,571,700,541,565,571,322,568,119,492],
+     [810,267,830,215,927,250,1005,317,1441,201,1550,251,1351,463,1320,520,1065,399],
+     [72,754,354,594,641,580,569,681,438,750,219,763],[1439,602,1335,552,1403,541,1556,542,1523,602]],
+   holes:[[866,469,933,456,978,552,850,555]],falls:[[348,197,359,219]],water:[[441,223],[521,854],[142,897]]},
+  {name:'月影海盗港',pic:'lantern',style:'双线夜战',summary:'船长走吊桥，留一队人守住下方河湾。',boss:'captain',bossName:'巨型船长',bossSkill:'擂鼓令两路敌人加速',funds:275,waves:10,spawn:[423,454],
+   lanes:[
+    [[181,231],[229,304],[287,299],[392,306],[436,293],[455,273],[513,176],[567,156],[620,147],[694,155],[775,182],[855,203],[920,207],[963,200],[988,184],[995,164],[963,146],[944,125],[952,105],[994,84],[1083,64],[1179,59],[1266,71],[1330,96],[1360,118],[1364,145],[1344,171],[1312,188],[1248,203],[1145,228],[1148,247],[1204,291],[1267,317],[1323,329],[1371,324],[1425,307],[1494,326],[1543,357],[1557,390],[1542,413],[1506,430],[1452,447],[1420,467],[1417,489],[1440,532],[1436,552]],
+    [[181,231],[219,306],[183,325],[153,350],[142,382],[159,414],[193,435],[252,451],[291,469],[309,490],[300,510],[265,523],[185,551],[145,571],[124,603],[128,630],[156,662],[204,677],[251,684],[344,671],[393,679],[417,705],[419,737],[436,757],[472,772],[523,778],[574,773],[618,759],[635,738],[615,694],[620,672],[648,657],[689,651],[734,657],[830,700],[900,685],[934,684],[1002,699],[1053,692],[1091,667],[1107,638],[1099,590],[1107,564],[1138,534],[1189,517],[1250,507],[1302,513],[1378,557]]
+   ].map(v=>v.concat([[1400,574],[1407,586],[1372,639],[1429,684]])),
+   slots:[[278,379,1],[561,339,1],[752,338,1],[943,260,2],[1092,163,2],[1282,142,2],[1465,270,2],
+    [1471,388,1],[1280,468,1],[1140,487,1],[978,642,0],[770,754,0],
+    [545,695,0],[336,761,0],[253,604,1],[406,504,1]],
+   lawns:[[166,408,239,312,471,294,697,296,769,386,853,404,734,463,532,449,426,416,341,371],
+    [212,450,450,439,500,480,427,529,206,607,144,623],
+    [483,195,686,133,812,141,911,182,1033,69,1334,79,1362,191,992,253,857,221,749,178],
+    [159,633,364,652,571,610,680,615,787,677,663,799,319,821],
+    [1000,671,1151,489,1300,468,1470,435,1510,358,1467,264,1523,293,1582,370,1534,422,1436,468,1394,576,1222,519,1121,564,1103,643,1043,695]],
+   holes:[[1102,122,1163,91,1236,154,1100,174],[467,427,615,386,563,462]],
+   falls:[[897,475,920,518],[1047,320,1056,358]],water:[[853,572],[1265,808],[1425,824],[1226,406]],lights:[[498,235],[432,208],[1111,228],[1166,208],[1418,275],[1550,539],[433,553],[50,132]]}
+ ];
+}
+
+// skyEngine.js
+// Independent fixed-step simulation. The road, position, range indicator and
+// projectile landing points share the same perspective coordinates.
+const skyFort=(()=>{
+ const W=1672,H=941;
+ const lim=(x,a,b)=>Math.max(a,Math.min(b,x)),mix=(a,b,p)=>a+(b-a)*p;
+ const at=(x,y)=>({x,y}),metric=(a,b)=>(a.x-b.x)**2+((a.y-b.y)/.84)**2;
+ const near=(a,b,r)=>metric(a,b)<=r*r;
+ function route(nodes){
+  const path=[],points=nodes.map(([x,y])=>at(x,y));
+  let length=0;
+  for(let j=1;j<points.length;j++){
+   const a=points[j-1],b=points[j],w=Math.hypot(b.x-a.x,b.y-a.y);
+   if(!w)continue;
+   path.push({a,b,start:length,w,angle:Math.atan2(b.y-a.y,b.x-a.x)});
+   length+=w;
+  }
+  function read(d,o={}){
+   d=lim(d,0,length);
+   let l=0,r=path.length-1;
+   while(l<r){const m=(l+r+1)>>1;if(path[m].start<=d)l=m;else r=m-1}
+   const s=path[l],v=(d-s.start)/s.w;
+   o.x=mix(s.a.x,s.b.x,v);o.y=mix(s.a.y,s.b.y,v);o.dir=s.angle;
+   return o;
+  }
+  return {length,read,points};
+ }
+ // Each bitmap cell corresponds to 5 px on the master painting. All road
+ // centrelines are traversable, including the raised bridges over the creek.
+ function field(m){
+  if(m.floor)return m.floor;
+  const w=Math.ceil(W/5),h=Math.ceil(H/5),bits=new Uint8Array(w*h);
+  function inside(x,y,v){
+   let hit=false;
+   for(let i=0,j=v.length-2;i<v.length;j=i,i+=2){
+    const ax=v[i],ay=v[i+1],bx=v[j],by=v[j+1];
+    if((ay>y)!==(by>y)&&x<(bx-ax)*(y-ay)/(by-ay)+ax)hit=!hit;
+   }
+   return hit;
+  }
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+   const x=i*5,y=j*5;
+   if(m.lawns.some(v=>inside(x,y,v))&&!m.holes.some(v=>inside(x,y,v)))bits[j*w+i]=1;
+  }
+  function circle(p,r){
+   const a=Math.round(p.x/5),b=Math.round(p.y/5);
+   for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
+    if(i*i+j*j<=r*r&&a+i>=0&&a+i<w)bits[(b+j)*w+a+i]=1;
+   }
+  }
+  for(const walk of m.paths)for(let d=0;d<walk.length;d+=6)circle(walk.read(d),6);
+  for(const pad of m.pads)circle(pad,8);
+  circle({x:m.spawn[0],y:m.spawn[1]},7);
+  return m.floor=(x,y)=>x>0&&x<W-2&&y>0&&y<H-2&&!!bits[Math.round(y/5)*w+Math.round(x/5)];
+ }
+
+ const levels=skyMaps();
+ const {units,foes,towers,buddies}=skyData;
+ const tactics=['最前','强敌','密集'];
+ for(const m of levels){
+  m.paths=m.lanes.map(route);
+  m.end=m.paths[0].read(Infinity);
+  m.pads=m.slots.map(([x,y,z],i)=>({x,y,z,i}));
+ }
+ const range=(spec,pad,lv=1)=>Math.round((spec.r+(lv-1)*12)*(1+.10*pad.z));
+ const maxHp=12;
+ const pages=[
+  ['沙滩先锋','碎步试探，先守一个弯道','zzzzzzzzzzzz'],
+  ['冲刺小队','疾跑丧尸擅长从空隙突破','zzzrrzzrrzzzrrzzr'],
+  ['泳圈肉盾','泳圈会挡住前三次轻击','bzzrzzbzzrbzzzzrrb'],
+  ['铁甲突击','重装减伤，试试重炮或九锅','hzzrzzhrrbzzrzhzzrrzhzz'],
+  ['孢子大军','孢子倒下时分裂出两只小怪','szsrzzbrsshrzzsrzzbrrs'],
+  ['百米接力','红头巾会为附近的同伴提速','arrrbzshazrrrsrzsharrrszz'],
+  ['重装纵队','装甲抱团，破甲后集中输出','hhsbzshrzrhbhssrrahrbhzsrh'],
+  ['暗夜疾行','领跑者混入孢子大军','arrssarbhraazrssahrbhsrzsarrr'],
+  ['双线围攻','疾跑与重装交替突围','bshaarrhrbsahrrsrrbhhasrraszha'],
+ ];
+ function plan(m,n){
+  const i=levels.indexOf(m),last=n===m.waves;
+  const [name,tip,line]=last?[m.bossName,m.bossSkill,[
+   'hzzrhzXzzbsrahrzrrsssbrzzzh','asrbzhXrrzrbhzzsrarzshsrrbzzh','harrsbhXrsharzhssbhrrarhsrabhsrh'
+  ][i]]:pages[n-1];
+  const q=[];let t=.24;
+  for(let j=0;j<line.length;j++){
+   const type=line[j],lane=m.paths.length===1||type==='X'&&i===2?0:(j+n-1)%2;
+   q.push({at:t,lane,type});
+   t+=(type==='X'?1.3:type==='h'?.75:type==='r'?.43:.57)*(1-.02*i);
+  }
+  return {name,tip,q,last};
+ }
+ const offers={
+  repair:['紧急维修','椰子号恢复 4 点耐久，再领 45 齿轮','box'],
+  gears:['齿轮箱','立刻获得 115 枚齿轮','box'],
+  hot:['烈日弹头','所有防御塔伤害提高 18%','pulp'],
+  sync:['并肩作战','伙伴出手速度加快 32%','dog'],
+  pulse:['顺风冲浪','应援冷却从 22 秒缩至 13 秒','wave'],
+  sight:['远眺镜','塔与伙伴的射程增加 15%','coco'],
+  stun:['冰镇汽水','所有减速额外延长 1.3 秒','snow']
+ };
+ class Battle{
+  constructor(index,emit=()=>{},seed=1){
+   this.idx=index;const m=this.map=levels[index];this.emit=emit;
+   this.walk=field(m);this.seed=seed;this.t=0;this.time=0;this.hp=maxHp;this.cash=m.funds;
+   this.foe={id:m.boss};this.boss=null;this.bossDown=false;
+   this.p={x:m.spawn[0],y:m.spawn[1],floor:1,aim:0,moving:false,walk:0,next:0,hop:null};
+   this.auto=true;this.aim=null;this.order=null;this.joy=null;this.charge=0;this.haste=0;
+   this.wave=0;this.phase='prep';this.rest=Infinity;this.next=plan(m,1);this.queue=[];
+   this.done=false;this.won=false;this.kills=0;this.missed=0;this.bonus=0;this.loot=[];this.crates=[];this.pick=null;
+   this.units=m.pads.map(()=>null);this.enemies=[];this.shots=[];this.nets=[];this.count=0;
+   this.stats={towers:0,buddies:0,roy:0};this.warnings=0;this.elapsed=0;
+  }
+  reach(spec,pad,lv=1){return Math.round(range(spec,pad,lv)*(this.loot.includes('sight')?1.15:1))}
+  build(i,id){
+   const spec=units[id],pad=this.map.pads[i];
+   if(!pad||this.done||this.pick||this.units[i]||!spec?.cost||this.cash<spec.cost)return false;
+   const h=id==='dog'?59:id==='bao'?68:id==='liu'?118:86;
+   this.cash-=spec.cost;
+   const u=this.units[i]={...pad,id,h,spec,level:1,branch:null,paid:spec.cost,damage:0,kills:0,casts:0,angle:0,
+    range:this.reach(spec,pad),lastCast:-100,start:0,walk:0,
+    swallowedAt:-Infinity,next:this.t+.12,priority:id==='pulp'||id==='cai'||id==='yun'||id==='liu'?2:0};
+   if(id==='post')this.team(u);this.emit('place',u);return true;
+  }
+  upgrade(i,branch=0){
+   const u=this.units[i];if(!u||this.done||this.pick||u.level>=3)return false;
+   const price=u.spec.prices[u.level];if(this.cash<price)return false;
+   if(u.level===2&&u.spec.buddy){
+    if(branch!==0&&branch!==1)return false;
+    u.branch=branch;
+   }
+   this.cash-=price;u.paid+=price;u.level++;u.range=this.reach(u.spec,u,u.level);
+   if(u.guards)this.team(u);this.emit('upgrade',u);return true;
+  }
+  value(u){return this.wave===0?u.paid:Math.floor(u.paid*.75)}
+  sell(i){
+   const u=this.units[i];if(!u||this.done||this.pick)return false;
+   this.cash+=this.value(u);this.units[i]=null;
+   this.emit('sold',u);return true;
+  }
+  playWave(){
+   if(this.done||this.pick||this.phase!=='prep'||!this.next||!this.units.some(Boolean))return false;
+   if(this.wave)this.cash+=Math.min(10,Math.ceil(this.rest));
+   this.wave++;this.bonus=0;this.phase='fight';this.rest=0;
+   this.cur=this.next;this.next=this.wave<this.map.waves?plan(this.map,this.wave+1):null;
+   this.queue=this.cur.q.slice();this.start=this.t;this.emit('wave',this.cur);return true;
+  }
+  finishWave(){
+   if(this.wave===this.map.waves){this.end(true);return}
+   const reward=40+this.wave*2;
+   this.cash+=reward;this.phase='prep';this.rest=10;
+   this.emit('clear',reward);
+   if(this.wave===3||this.wave===6){
+    let pool=['hot','sync','pulse','sight','stun'].filter(id=>!this.loot.includes(id));
+    if(!this.units.some(u=>u?.spec.buddy)&&pool.length>=3)pool=pool.filter(k=>k!=='sync');
+    if(!this.units.some(u=>u?.id==='snow')&&pool.length>=3)pool=pool.filter(k=>k!=='stun');
+
+    const take=()=>{this.seed=(Math.imul(1664525,this.seed)+1013904223)>>>0;return pool.splice(Math.floor(this.seed/4294967296*pool.length),1)[0]};
+    this.pick=[this.hp<=maxHp-3?'repair':'gears',take(),take()];this.emit('drop',this.pick);
+   }
+  }
+  take(id){
+   if(!this.pick||!this.pick.includes(id)||this.done)return false;
+   this.crates.push(id);
+   if(id==='repair'){this.hp=Math.min(maxHp,this.hp+4);this.cash+=45}
+   else if(id==='gears')this.cash+=115;
+   else this.loot.push(id);
+   if(id==='sight')for(const u of this.units)if(u)u.range=this.reach(u.spec,u,u.level);
+   if(id==='pulse')this.charge=Math.min(13,this.charge);
+   this.pick=null;this.emit('supply',id);return true;
+  }
+  end(won){
+   if(this.done)return;
+   this.done=true;this.won=won;this.phase='end';this.stars=won?1+(this.hp>=7)+(this.hp===maxHp):0;
+   this.emit(won?'win':'lose',this);
+  }
+  // A tap chooses a destination. A stick/keyboard move overrides it immediately.
+  // Passing from one shelf to another takes a ramp, or an explicit surf jump.
+  command(x,y){
+   const p=this.p;
+   let focus=null,min=1e9;
+   for(const e of this.enemies){
+    const d=metric(e,{x,y:y+(e.boss?58:29)});
+    if(e.hp>0&&d<min&&d<(e.boss?100:52)**2){min=d;focus=e}
+   }
+   this.aim=focus;
+   if(focus||!this.auto){
+    p.aim=Math.atan2((focus?.y??y)-p.y,(focus?.x??x)-p.x);return;
+   }
+   // Snap a tap on a parapet or in the water to the nearest clear landing.
+   for(let r=0;r<=170;r+=8)for(let j=0;j<28;j++){
+    const pt=at(x+Math.cos(j*2*Math.PI/28)*r,y+Math.sin(j*2*Math.PI/28)*r);
+    if(this.walk(pt.x,pt.y)){this.order=pt;return}
+   }
+  }
+  move(dt,axis){
+   const p=this.p,h=p.hop;
+   p.moving=false;
+   if(axis.x||axis.y)this.order=null;
+   if(h){
+    const u=lim((h.age+=dt)/h.ttl,0,1);
+    p.x=mix(h.x0,h.x,u);p.y=mix(h.y0,h.y,u);
+    p.moving=true;p.walk+=dt*15;
+    if(u>=1){p.hop=null;this.emit('land',p)}
+    return;
+   }
+   let dx=axis.x,dy=axis.y;
+   const o=this.order;
+   if(o){dx=o.x-p.x;dy=o.y-p.y;if(Math.abs(dx)<5&&Math.abs(dy)<5){this.order=null;return}}
+   const len=Math.hypot(dx,dy);if(!len)return;
+   const norm=Math.max(1,len);dx/=norm;dy/=norm;
+   const x=p.x+dx*dt*371,y=p.y+dy*dt*371;
+   if(!this.auto&&!this.aim)p.aim=Math.atan2(dy,dx);
+   if(this.walk(x,y)){p.x=x;p.y=y}
+   else{
+    // Keep walking on a bridge. If a cliff interrupts the intended vector,
+    // use the board to hop *between* two real landing points.
+    let dest=null;
+    // A tap has a verified dry destination. On the long night crossing,
+    // continue looking across the gorge until the next shore is found.
+    for(let d=56;d<=(o?len:365);d+=9){
+     if(this.walk(p.x+dx*d,p.y+dy*d)){dest={x:p.x+dx*d,y:p.y+dy*d};break}
+    }
+    if(!dest&&o)dest=o;
+    if(dest){
+     const d=Math.hypot(dest.x-p.x,dest.y-p.y);
+     p.hop={x0:p.x,y0:p.y,x:dest.x,y:dest.y,age:0,ttl:.24+d/710};this.emit('jump',p);return;
+    }
+    if(o)this.order=null;
+    if(this.walk(x,p.y))p.x=x;else if(this.walk(p.x,y))p.y=y;else return;
+   }
+   p.moving=true;p.walk+=dt*18;
+  }
+
+  support(){
+   if(this.done||this.phase!=='fight'||this.charge>0||this.pick)return false;
+   this.charge=this.loot.includes('pulse')?13:22;this.haste=6;
+   // Source moves with Roy. Push back once, then amplify local defenders.
+   for(const e of this.enemies)if(near(this.p,e,360)&&!e.boss)this.push(e,110);
+   this.emit('support',this.p);return true;
+  }
+  aid(u){return near(this.p,u,this.haste>0?360:215)?this.haste>0?.75:.15:0}
+  spawn(type,lane,d=0,scale=1){
+   const boss=type==='X',path=this.map.paths[lane];
+   const cfg=boss?[this.map.bossName,5,[3060,4830,5250][this.idx],74,45,maxHp]:foes[type];
+   const hp=Math.round(cfg[2]*scale*(boss?1:(1+.22*(this.wave-1)+.014*(this.wave-1)**2)*(1+this.idx*.07)));
+   const e={type,lane,no:this.count++,path,d,name:cfg[0],k:cfg[1],hp,max:hp,v:cfg[3]*[.95,.86,.636][this.idx],pay:cfg[4],cost:cfg[5],
+    boss,flash:0,born:this.t,frost:0,freeze:0,net:0,tag:0,weak:0,skin:type==='b'?3:0,armor:type==='h',step:0,
+    face:1,pushed:-1,boost:0,heat:0,stage:0,pending:0,skill:0};
+   this.locate(e);this.enemies.push(e);
+   if(boss){this.boss=e;this.emit('boss',e)}
+   return e;
+  }
+  locate(e){
+   e.path.read(e.d,e);const dx=Math.cos(e.dir);
+   if(Math.abs(dx)>.23)e.face=dx>0?1:-1;
+   e.left=e.path.length-e.d;
+  }
+  push(e,amount){
+   if(e.boss||e.hp<=0||this.t-e.pushed<.5)return;
+   e.d=Math.max(0,e.d-amount);e.pushed=this.t;this.locate(e);
+  }
+  bossAction(e){
+   const life=this.t-e.born;
+   if(life>=4+e.stage*8.5&&this.idx!==1){
+    e.stage++;e.skill=this.t+2.7;
+    if(this.idx===2)for(const a of this.enemies)a.boost=e.skill;
+    this.emit('rage',e);
+   }
+   if(this.idx===1&&e.stage<3&&e.hp<=e.max*(.80-.28*e.stage)){
+    e.stage++;e.skill=this.t+.8;
+    for(let i=0;i<3;i++)this.spawn('r',e.lane,Math.max(0,e.d-i*95),.8);
+    this.emit('rage',e);
+   }
+  }
+  closest(p,rangeFrom=null,r=0){
+   let best=null,score=Infinity;
+   for(const path of this.map.paths){
+    const pts=path.points;
+    for(let i=1;i<pts.length;i++){
+     const a=pts[i-1],b=pts[i],x=b.x-a.x,y=b.y-a.y;
+     const f=lim(((p.x-a.x)*x+(p.y-a.y)*y)/(x*x+y*y),0,1);
+     const q=at(a.x+x*f,a.y+y*f),v=metric(p,q);
+     if(v<score&&(!rangeFrom||near(q,rangeFrom,r))){best=q;score=v}
+    }
+   }
+   return best;
+  }
+  rally(i,p){
+   const u=this.units[i];if(!u?.guards||this.done||this.pick)return false;
+   const q=this.closest(p,u,u.range);
+   if(!q||!near(q,p,112))return false;
+   u.flag=q;
+   for(const a of u.guards){a.target=null;a.recall=true}
+   this.emit('rally',q);return true;
+  }
+  team(u){
+   u.flag??=this.closest(u,u,u.range)||this.closest(u);
+   u.guards??=[];
+   for(const a of u.guards)if(a.life>0)a.life+=34;
+   while(u.guards.length<(u.level===3?3:2)){
+    u.guards.push({x:u.x,y:u.y,life:this.maxGuard(u),face:1,cool:0,recall:true,last:-5,step:0});
+   }
+  }
+  maxGuard(u){return 85+34*u.level}
+  muster(dt,u){
+   const t=this.t;
+   for(const [i,a] of u.guards.entries()){
+    if(a.life<=0){
+     if(t<a.wake)continue;
+     Object.assign(a,{x:u.x,y:u.y,life:this.maxGuard(u),recall:true});
+    }
+    if(a.target&&(a.target.hp<=0||!near(a.target,u.flag,113)||!near(a.target,a,90)))a.target=null;
+    if(!a.recall&&!a.target){
+     let best=Infinity;
+     for(const e of this.enemies)if(e.hp>0&&!e.boss&&!e.halt&&near(e,u.flag,84)&&e.left<best&&
+       !u.guards.some(f=>f.target===e)){a.target=e;best=e.left}
+    }
+    const e=a.target,x=e?e.x+e.face*24:u.flag.x+[24,-22,0][i],y=e?e.y+10:u.flag.y+[6,12,-19][i];
+    const d=Math.hypot(x-a.x,y-a.y),travel=Math.min(d,dt*365);
+    if(d>3){
+     a.x+=(x-a.x)*travel/d;a.y+=(y-a.y)*travel/d;a.step+=travel*.07;
+     if(Math.abs(x-a.x)>2)a.face=x>a.x?1:-1;
+    }
+    if(d<14)a.recall=false;
+    if(e&&d<57){
+     e.halt=true;a.face=e.x>a.x?1:-1;
+     if(a.cool<=t){
+      a.cool=t+.75/(1+this.aid(u));a.last=t;u.casts++;
+      this.hurt(e,u.spec.dmg*(1+.66*(u.level-1))*(this.loot.includes('hot')?1.18:1),u);
+      this.emit('block',a);
+     }
+     a.life-=dt*(e.type==='h'?65:31)*(1+.065*this.wave);
+     if(a.life<=0){a.wake=t+4.2;a.target=null;this.emit('rest',a)}
+    }else if(!e)a.life=Math.min(this.maxGuard(u),a.life+dt*14);
+   }
+  }
+  march(dt){
+   const t=this.t,cover=this.units.filter(u=>u?.line53?.until>t);
+   for(const e of this.enemies){
+    if(e.hp<=0)continue;
+    if(e.boss)this.bossAction(e);
+    if(e.type==='a'&&e.heat<=t){
+     e.heat=t+.24;
+     for(const f of this.enemies)if(f!==e&&!f.boss&&near(e,f,130))f.boost=Math.max(t+.31,f.boost);
+    }
+    const locked=e.halt||e.freeze>t||e.net>t;
+    let slow=locked?(e.boss?.69:0):e.frost>t?(e.boss?.82:.58):1;
+    if(!e.boss&&slow>.5)for(const u of cover){
+     const l=u.line53;
+     if(Math.abs((e.x-u.x)*l.dy-(e.y-u.y)*l.dx)<=l.half){
+      slow=.5;break;
+     }
+    }
+    const speed=e.v*slow*(e.boost>t?1.23:1);
+    e.flash=Math.max(0,e.flash-dt);e.speed=speed;
+    e.d+=speed*dt;e.step+=speed*dt*.069;this.locate(e);
+    if(e.left<.001){
+     e.leakHp=e.hp;e.hp=0;this.hp=Math.max(0,this.hp-e.cost);this.missed++;this.emit('leak',e);
+     if(!this.hp){this.end(false);return}
+    }
+   }
+  }
+  hurt(e,raw,u,pierce=false){
+   if(!e||e.hp<=0||this.done||!(raw>0))return;
+   let dmg=raw*(e.weak>this.t?(e.strongMark>this.t?1.6:1.35):1);
+   if(!pierce){
+    if(e.armor)dmg*=.52;
+    if(e.skin>0){e.skin--;dmg*=.32}
+   }
+   if(e.boss&&this.idx===0&&e.skill>this.t)dmg*=.53;
+   dmg=Math.min(e.hp,dmg);
+   e.hp-=dmg;e.flash=.079;
+   this.stats[u?u.spec.buddy?'buddies':'towers':'roy']+=dmg;if(u)u.damage+=dmg;
+   this.emit('impact',{e,dmg,u});
+   if(e.hp>0)return;
+   this.cash+=e.pay;this.kills++;if(u)u.kills++;
+   if(e.type==='s')for(const gap of [0,53])this.spawn('m',e.lane,Math.max(0,e.d-gap));
+   if(e.boss)this.bossDown=true;
+   if(e===this.aim)this.aim=null;
+   this.emit('kill',e);
+  }
+  query(p,r,order=0,omit=null){
+   let best=-Infinity,q;
+   for(const e of this.enemies){
+    if(e.hp<=0||omit?.includes(e)||!near(e,p,r)||e.hp<=e.pending)continue;
+    let k=-e.left;
+    if(order===1)k=e.hp-e.left*.001;
+    if(order===2)for(const f of this.enemies)if(f.hp>0&&f!==e&&near(e,f,116))k+=6500;
+    if(k>best){best=k;q=e}
+   }
+   return q;
+  }
+  fire(u,e,id,dmg,duration,splash=0){
+   const p=u||this.p;
+   const muzzle=id==='pulp'?22:id==='coco'?31:0;
+   const x=p.x+(muzzle?(Math.cos(p.angle)>0?muzzle:-muzzle):u?0:Math.cos(p.aim)*52);
+   const y=p.y-(muzzle?81:u?63:54-Math.sin(p.aim)*36);
+   const shot={x,y,e,u,id,dmg,ttl:duration,left:duration,splash,x0:x,y0:y,
+    triple:id==='coco'&&u.level===3&&u.casts%4===0};
+   e.pending+=dmg*((e.armor||e.skin) ? .48 : 1);
+   shot.reserved=dmg*((e.armor||e.skin) ? .48 : 1);
+   this.shots.push(shot);
+  }
+  resolve(dt){
+   for(const s of this.shots){
+    const e=s.e;
+    s.left-=dt;const f=lim(1-s.left/s.ttl,0,1);
+    s.x=mix(s.x0,e.x,f);s.y=mix(s.y0,e.y-(e.boss?61:32),f)-(s.id==='pulp'?162:s.id==='yun'?70:0)*4*f*(1-f);
+    if(s.left>0)continue;
+    e.pending=Math.max(0,e.pending-s.reserved);
+    if(s.id==='yun'){
+     const r=s.u.branch===0?157:s.u.level===1?112:134;
+     this.nets.push({x:e.x,y:e.y,u:s.u,r,end:this.t+(s.u.branch===0?3.3:2.25),dmg:s.dmg,touched:new Set()});
+     this.emit('net',e);
+    }else if(s.splash){
+     this.emit('bomb',s);
+     for(const f of this.enemies.slice())if(f.hp>0&&near(e,f,s.splash))this.hurt(f,s.dmg,s.u,true);
+    }else this.hurt(e,s.dmg,s.u);
+   }
+   this.shots=this.shots.filter(s=>s.left>0);
+   for(const n of this.nets)for(const e of this.enemies.slice())if(e.hp>0&&near(n,e,n.r)&&!n.touched.has(e)){
+    n.touched.add(e);e.net=Math.max(e.net,this.t+1.34);this.hurt(e,n.dmg,n.u);
+   }
+   this.nets=this.nets.filter(n=>n.end>this.t);
+  }
+  shootRoy(){
+   const p=this.p,t=this.t;if(t<p.next)return;
+   if(this.aim?.hp<=0)this.aim=null;
+   const R=322;
+   let e=this.aim&&near(this.aim,p,R)?this.aim:null;
+   if(!e&&this.auto)e=this.query(p,R);
+   if(!e&&!this.auto){
+    let min=R;
+    for(const f of this.enemies){
+     if(f.hp<=0||!near(p,f,R))continue;
+     const dx=f.x-p.x,dy=f.y-p.y,d=dx*Math.cos(p.aim)+dy*Math.sin(p.aim);
+     const off=Math.abs(dx*Math.sin(p.aim)-dy*Math.cos(p.aim));
+     if(d>0&&d<min&&off<(f.boss?75:35)+d*.10){e=f;min=d}
+    }
+   }
+   if(!e){
+    if(!this.auto&&this.enemies.length){
+     const q=at(p.x+Math.cos(p.aim)*R,p.y+Math.sin(p.aim)*R);
+     this.fire(null,{...q,hp:0,pending:0},'roy',0,.24);p.next=t+.36;p.shot=t;
+    }
+    return;
+   }
+   if(this.auto||this.aim)p.aim=Math.atan2(e.y-p.y,e.x-p.x);
+   p.next=t+.36;p.shot=t;
+   this.fire(null,e,'roy',this.auto?7:9,.105);
+   this.emit('shoot',{x:p.x,y:p.y,id:'roy'});
+  }
+  cast(u){
+   const t=this.t;if(u.next>t)return;
+   let e=this.query(u,u.range,u.priority);
+   if(u.id==='liu'){
+    const aim=u.aim53;
+    // Follow the same target throughout the wind-up. Interrupted aim
+    // costs no cooldown. Only the initial lock uses the firing circle.
+    if(aim&&aim.e.hp>0&&near(aim.e,u,u.range+75))e=aim.e;
+    if(!e){u.aim53=null;return}
+    if(!aim||e!==aim.e){
+     u.aim53={start:t,e,angle:Math.atan2(e.y-u.y,e.x-u.x)};return;
+    }
+    aim.angle=Math.atan2(e.y-u.y,e.x-u.x);
+    if(t-aim.start<.35-1e-7)return;
+    u.aim53=null;
+   }
+   if(!e)return;
+   const id=u.id,lv=u.level,sp=u.spec,top=lv===3,first=u.branch===0,second=u.branch===1;
+   const power=sp.dmg*[1,1.69,2.43][lv-1]*(this.loot.includes('hot')&&!sp.buddy?1.18:1);
+   u.lastCast=t;u.angle=Math.atan2(e.y-u.y,e.x-u.x);u.casts++;
+   const pace=1+this.aid(u)+(sp.buddy&&this.loot.includes('sync')?.32:0);
+   u.next=t+(id==='dog'&&lv>=2?1.1:id==='liu'&&lv>=2?4:sp.delay)/pace;
+   this.emit('cast',{u,e});
+   if(id==='liu'){
+    const dx=Math.cos(u.angle),dy=Math.sin(u.angle);
+    u.line53={dx,dy,angle:u.angle,half:42,until:t+(second?3:0)};
+    // Snapshot the targets so a splinter that spawns on this tick
+    // doesn't get hit by the shot that destroyed its parent.
+    for(const f of this.enemies.slice()){
+     if(f.hp<=0||Math.abs((f.x-u.x)*dy-(f.y-u.y)*dx)>(f.boss?75:42))continue;
+     const strong=first&&(f.boss||f.type==='h'||f.type==='b');
+     this.hurt(f,power*(strong?2:1),u,true);
+    }
+   }else if(id==='coco'){
+    this.fire(u,e,id,power*(top&&u.casts%4===0?3:1),.12);
+   }else if(id==='pulp'){
+    this.fire(u,e,id,power,.54,top?155:117);
+   }else if(id==='snow'){
+    const hard=top&&u.casts%3===0;
+    for(const f of this.enemies.slice()){
+     if(f.hp<=0||!near(f,u,u.range))continue;
+     f.frost=t+2+(this.loot.includes('stun')?1.3:0);
+     if(hard)f.freeze=t+.8;
+     this.hurt(f,power,u);
+    }
+   }else if(id==='arc'||id==='bao'){
+    const chain=[],count=id==='bao'?(second?4:2):top?6:4;
+    let a=e;
+    while(a&&chain.length<count){
+     chain.push(a);
+     const chilled=a.frost>t||a.net>t||a.freeze>t;
+     this.hurt(a,power*(id==='arc'&&chilled?1.4:1)*Math.pow(.89,chain.length-1),u,id==='arc');
+     a=this.query(a,167,0,chain);
+    }
+    // Shared team income prevents recycling the same site to reset the cap.
+    if(id==='bao'){
+     let cap=12;
+     for(const q of this.units)if(q?.id==='bao')cap=Math.max(cap,q.branch===0?24:q.level>=2?18:12);
+     const reward=Math.min(first?2:1,cap-this.bonus);
+     if(reward>0){
+      u.swallowedAt=t;u.gain=reward;this.bonus+=reward;this.cash+=reward;
+      if(this.bonus%4<reward)u.prize={kind:'gold',amount:4,start:t};
+     }
+    }
+    this.emit('chain',{u,chain});
+   }else if(id==='jiu'||id==='cai'){
+    const center=at(e.x,e.y);
+    for(const f of this.enemies.slice()){
+     const panorama=id==='cai'&&second;
+     if(f.hp<=0||!near(f,panorama?u:center,panorama?u.range:id==='jiu'?(lv>=2?165:145):182))continue;
+     if(id==='jiu'){
+      f.armor=false;
+      if(second){if(!f.boss)f.freeze=Math.max(f.freeze,t+1.3)}
+      else this.push(f,first?142:71);
+     }else{
+      f.weak=Math.max(f.weak,t+(lv>=2?4:3));
+      if(first)f.strongMark=t+4;
+     }
+     this.hurt(f,power,u);
+    }
+   }else if(id==='yun'){
+    this.fire(u,e,id,power,.27);
+    if(second){
+     const alt=this.enemies.filter(a=>a!==e&&a.hp>0&&a.hp>a.pending&&near(a,u,u.range))
+      .sort((a,b)=>Number(b.lane!==e.lane)-Number(a.lane!==e.lane)||metric(b,e)-metric(a,e))[0];
+     if(alt)this.fire(u,alt,id,power,.32);
+    }
+   }else if(id==='dog'){
+    const also=first?this.query(u,u.range,0,[e]):null;
+    u.start=t;u.pounce={x:e.x,y:e.y,also:also&&at(also.x,also.y)};
+    for(const f of [e,also])if(f){
+     const bite=second&&(f.boss||f.type==='h'||f.type==='b')?power*2:power;
+     this.hurt(f,['z','r','m'].includes(f.type)?f.hp:bite,u,true);
+     this.emit('bite',f);
+    }
+   }else if(id==='qi'){
+    const also=first?this.query(u,u.range,0,[e]):null;
+    for(const f of [e,also])if(f){
+     this.hurt(f,power*(f.boss?(second?4:2):second&&f.sent?2:1),u,true);
+     if(!f.sent&&!f.boss&&f.hp>0&&f.d>170){
+      f.sent=true;const old=at(f.x,f.y);
+      f.d=Math.max(0,f.d-425-45*lv);this.locate(f);
+      this.emit('gate',{old,e:f});
+     }
+    }
+   }
+  }
+  tick(dt,axis={x:0,y:0}){
+   if(this.done||this.pick)return;
+   this.t+=dt;
+   this.move(dt,axis);
+   for(const e of this.enemies)e.halt=false;
+   for(const u of this.units)if(u?.guards)this.muster(dt,u);
+   if(this.phase==='prep'){
+    if(this.wave>0&&this.units.some(Boolean)){
+     this.rest=Math.max(0,this.rest-dt);
+     if(!this.rest)this.playWave();
+    }
+    return;
+   }
+   this.time+=dt;
+   this.charge=Math.max(0,this.charge-dt);
+   this.haste=Math.max(0,this.haste-dt);
+   while(this.queue.length&&this.t-this.start>=this.queue[0].at){
+    const q=this.queue.shift();this.spawn(q.type,q.lane);
+   }
+   this.march(dt);if(this.done)return;
+   this.resolve(dt);
+   for(const u of this.units)if(u&&!u.guards)this.cast(u);
+   this.shootRoy();
+   this.enemies=this.enemies.filter(e=>e.hp>0);
+   if(!this.enemies.length&&!this.queue.length){
+    this.shots=[];this.nets=[];this.aim=null;
+    for(const u of this.units)if(u?.id==='liu'){u.aim53=null;u.line53=null}
+    this.finishWave();
+   }
+  }
+ }
+ return {levels,units,foes,towers,buddies,offers,plan,tactics,range,maxHp,near,metric,lim,mix,W,H,Battle};
+})();
+
+// skyPaint.js
+// The static, high-detail terrain sits behind a transparent moving layer.
+// Sprite captures and masks are made once, at first entry, never per frame.
+const skyPaint=(()=>{
+ const {lim,W,H,near,units}=skyFort,tau=Math.PI*2;
+ const ink='#081c3c',cream='#fff6cf',gold='#ffe836',white='#fffef2';
+ const pics={},portraits={},heads={},mobs={},lit={},thumbs={};
+ let load;
+ function plate(w,h){
+  const f=document.createElement('canvas');f.width=Math.round(w);f.height=Math.round(h);
+  return f;
+ }
+ function piece(img,box,width,n=160){
+  const [x,y,w,h]=box,k=img.width/width,im=plate(n*w/h,n);
+  const b=im.getContext('2d');b.imageSmoothingQuality='high';
+  b.drawImage(img,x*k,y*k,w*k,h*k,0,0,im.width,im.height);return im;
+ }
+ function prepareBoss(id){
+  if(mobs[id])return;
+  const a=prepareGiant(assets[id]);
+  mobs[id]=piece(a.image,a.crop,a.image.width,280);
+  light(id,mobs[id]);
+ }
+ function ready(boss){
+  if(load)return load.then(()=>prepareBoss(boss));
+  load=Promise.resolve().then(()=>{
+   pics.skytowers=assets.skytowers;pics.garrison=assets.garrison;
+   const r=assets.hero,s=pics.skytowers;
+   [[208,10,408,493],[893,10,458,493],[265,513,265,506],[993,515,287,501]].forEach((b,i)=>heads[i]=piece(r,b,1536,195));
+   const tiles={coco:[61,22,390,478],pulp:[533,8,446,491],snow:[1053,17,450,482],arc:[38,519,430,483],post:[520,514,476,492],guard:[1090,535,403,468],heli:[540,530,454,461],box:[1070,558,405,414]};
+   for(const [id,b] of Object.entries(tiles)){portraits[id]=piece(['heli','box'].includes(id)?s:pics.garrison,b,1536,240);thumbs[id]=portraits[id].toDataURL()}
+   for(const id of skyFort.buddies){
+    const p=plate(180,180),b=p.getContext('2d');b.translate(90,174);b.scale(1.81,1.81);
+    demoFrame46(b,id,id==='dog'?1.2:.25,true);thumbs[id]=p.toDataURL();portraits[id]=p;
+   }
+   thumbs.roy=heads[0].toDataURL();
+   const group=[[43,1,390,493],[556,4,375,488],[1058,0,435,491],[39,510,400,512],[500,515,443,508],null,[0,0,665,724],[690,0,745,724],[1465,0,684,724]];
+   group.forEach((box,i)=>{if(box)mobs[i]=piece(i<6?assets.zombies:assets.variants,box,i<6?1536:2172,140)});
+   prepareBoss(boss);
+   for(const [k,image] of Object.entries(mobs))if(!lit[k])light(k,image);
+  }).catch(e=>{load=null;throw e});
+  return load;
+ }
+ function light(k,image){
+    const p=lit[k]=plate(image.width,image.height),b=p.getContext('2d');
+    b.drawImage(image,0,0);b.globalCompositeOperation='source-atop';b.fillStyle='#fff6b8ae';b.fillRect(0,0,p.width,p.height);
+ }
+ class View{
+  constructor(cv,g){
+   this.cv=cv;this.c=cv.getContext('2d');this.g=g;
+   this.fx=[];this.now=0;this.bump=0;
+   this.resize();
+  }
+  resize(){
+   const d=Math.min(2,Math.max(1.5,devicePixelRatio||1));
+   this.cv.width=Math.min(2688,Math.ceil((this.cv.offsetWidth||900)*d));
+   this.cv.height=Math.round(this.cv.width*H/W);
+   const c=this.c;c.imageSmoothingQuality='high';c.lineJoin='round';c.lineCap='round';
+  }
+  shape(fill,stroke,w=2){
+   const c=this.c;
+   if(fill){c.fillStyle=fill;c.fill()}
+   if(stroke){c.strokeStyle=stroke;c.lineWidth=w;c.stroke()}
+  }
+  oval(x,y,w,h,fill,edge,sw=2){
+   const c=this.c;c.beginPath();c.ellipse(x,y,w,h,0,0,tau);
+   this.shape(fill,edge,sw);
+  }
+  path(arr,fill,edge,w){
+   const c=this.c;c.beginPath();c.moveTo(arr[0],arr[1]);
+   for(let i=2;i<arr.length;i+=2)c.lineTo(arr[i],arr[i+1]);
+   if(fill)c.closePath();this.shape(fill,edge,w);
+  }
+  star(x,y,r,col,stroke){
+   const a=[];for(let i=0;i<8;i++){
+    const p=i*tau/8,d=r*(i%2?.30:1);a.push(x+Math.cos(p)*d,y+Math.sin(p)*d);
+   }
+   this.path(a,col,stroke,2);
+  }
+  word(x,y,txt,col=white,n=27,outline=6){
+   const c=this.c;c.font='1000 '+n+'px "Avenir Next",system-ui,"PingFang SC",sans-serif';
+   c.textAlign='center';c.textBaseline='middle';
+   c.strokeStyle=ink;c.lineWidth=outline;c.strokeText(txt,x,y);c.fillStyle=col;c.fillText(txt,x,y);
+  }
+  put(img,x,y,h,flip=false,a=0){
+   const c=this.c,w=img.width*h/img.height;
+   c.save();c.translate(x,y);if(flip)c.scale(-1,1);if(a)c.rotate(a);
+   c.drawImage(img,-w/2,-h,w,h);c.restore();
+  }
+  mark(type,q,data={},life=.4){
+   if(this.fx.length>=160)this.fx.shift();
+   this.fx.push({type,x:q.x,y:q.y,start:this.g.t,life,...data});
+  }
+  event(tag,q){
+   const mark=(...args)=>this.mark(...args);
+   const ring=(p,r,col,life=.4)=>mark('ring',p,{r,col},life);
+   const text=(p,txt,col=gold)=>mark('text',p,{txt,col},.89);
+   const pop=(p,col,n=6)=>mark('pop',p,{col,n},.44);
+   if(tag==='impact'){
+    if(!q.e.lastText||this.g.t-q.e.lastText>.5){
+     const e=q.e;e.lastText=this.g.t;mark('hit',e,{d:Math.round(q.dmg),col:q.u?.spec.tint||white},.51);
+    }
+   }else if(tag==='cast'){
+    const {u,e}=q,k=u.id;
+    if(k==='snow')ring(u,u.range,'#65f5ff',.65);
+    if(k==='cai'||k==='qi'||k==='jiu'){
+     const all=k==='cai'&&u.branch===1;
+     mark('spell',all?u:e,{a:u.x,b:u.y-61,col:u.spec.tint,id:k,r:all?u.range:k==='cai'?182:k==='jiu'?(u.level>=2?165:145):60,all},.48);
+    }
+    if(k==='coco'||k==='pulp')mark('flash',u,{u},.16);
+   }else if(tag==='place'||tag==='upgrade'){
+    ring(q,112,gold);pop(q,gold,9);
+    if(tag==='upgrade')text(q,q.branch===null?'Lv.'+q.level:q.spec.paths[q.branch].name);
+   }else if(tag==='rally')ring(q,80,'#fff987');
+   else if(tag==='sold')pop(q,'#fcca5b');
+   else if(tag==='support')ring(q,369,'#2dfaff',.5);
+   else if(tag==='kill'){pop(q,q.boss?gold:'#cdf980',q.boss?18:5);if(q.boss)ring(q,205,gold,.73)}
+   else if(tag==='chain'){
+    const coins=q.u.id==='bao';
+    mark('chain',q.u,{list:q.chain.map(f=>[f.x,f.y-39]),coins},.26);
+    if(coins&&q.u.swallowedAt===this.g.t)text(q.u,'+'+q.u.gain,gold);
+   }else if(tag==='bomb'){pop(q,'#ff8c15',10);ring(q.e,q.splash,'#ffab37',.42);mark('blast',q.e,{},.32)}
+   else if(tag==='bite'||tag==='block')pop(q,'#fff199',3);
+   else if(tag==='land')ring(q,78,'#4ffbff');
+   else if(tag==='gate'){ring(q.old,85,'#50ffbe');ring(q.e,78,'#50ffbe');pop(q.e,'#70ffe0')}
+   else if(tag==='leak'){this.bump=this.g.t+.44;text(q,'−'+q.cost,'#ff8573')}
+   else if(tag==='rage')text(q,['举钳','孵化','擂鼓'][this.g.idx],'#ffae66');
+  }
+  scenery(){
+   if(reduced)return;
+   const m=this.g.map,c=this.c,t=this.now;
+   for(const [x0,y0,x1,y1] of m.falls)for(let k=0;k<7;k++){
+    const u=(t*1.4+.146*k)%1,x=x0+(x1-x0)*(.15+.12*k),y=y0+(y1-y0)*u;
+    c.globalAlpha=.41*Math.sin(Math.PI*u);this.path([x,y,x-2,y+12],null,'#edffff',3);
+   }
+   c.globalAlpha=1;
+   for(const [x,y] of m.water)for(let k=0;k<5;k++){
+    const z=(k*2.48+t*2);c.globalAlpha=Math.max(0,Math.sin(z))*.78;
+    this.star(x+Math.cos(k*42)*57+Math.sin(z)*6,y+Math.cos(k*8)*20,4+4*Math.sin(z),white);
+   }
+   c.globalAlpha=1;
+   if(m.beacon){
+    const [x,y]=m.beacon,a=Math.sin(t*.99)*.28;
+    const grad=c.createLinearGradient(x,y,x-320,y+135);
+    grad.addColorStop(0,'#fffcbab0');grad.addColorStop(1,'#fffbbb00');
+    this.path([x,y,x-330,y+90+a*315,x-336,y+173+a*315],grad);
+   }
+   if(m.lights){
+    for(const [x,y] of m.lights){
+     const g=c.createRadialGradient(x,y,2,x,y,49+6*Math.sin(t*4+x));g.addColorStop(0,'#fff6a8b0');g.addColorStop(1,'#ff770000');
+     this.oval(x,y,56,56,g);
+    }
+    for(let i=0;i<32;i++){
+     const x=(82+i*421)%W+11*Math.sin(t+i),y=(56+i*177)%H+10*Math.cos(t+i*3);
+     c.globalAlpha=.4+.35*Math.cos(t*2+i*21);this.oval(x,y,2.7,2.7,'#f5ffa1');
+    }
+    c.globalAlpha=1;
+   }
+  }
+  routePreview(){
+   const c=this.c,g=this.g;
+   for(const [i,r] of g.map.paths.entries()){
+    for(let d=65+((this.now*86)%163);d<r.length-79;d+=163){
+     const p=r.read(d);c.save();c.translate(p.x,p.y);c.rotate(p.dir);c.globalAlpha=.75;
+     this.path([-13,-12,0,-12,13,0,0,12,-13,12,-1,0],'#fff8b6','#b45825',2.6);c.restore();
+    }
+    const o=r.read(0);
+    if(i&&near(o,g.map.paths[0].points[0],33))continue;
+    const x=o.x,y=o.y-20+4*Math.sin(this.now*4);
+    this.path([x-27,y-13,x-27,y-49,x-8,y-58,x+25,y-52,x+27,y-17,x,y+2],'#dc4b32',ink,5);
+    this.oval(x,y-34,16,14,white);this.oval(x-6,y-33,4,5,ink);this.oval(x+6,y-33,4,5,ink);
+    c.fillStyle=white;c.fillRect(x-8,y-25,16,8);
+   }
+  }
+  range(p,r,color,open=true){
+   const c=this.c;
+   this.oval(p.x,p.y,r,r*.84,color+(open?'27':'10'),ink+'8c',5);
+   c.save();if(!open)c.setLineDash([10,10]);
+   this.oval(p.x,p.y,r,r*.84,null,color,open?4:2.6);c.restore();
+  }
+  // Small rings of flagstones rather than buttons across the clearings.
+  pad(p,hot,dim){
+   const c=this.c,x=p.x,y=p.y;
+   c.save();c.translate(x,y);
+   if(dim)c.globalAlpha=.64;
+   if(hot)this.oval(0,-5,58,34,'#fff28975',gold,4);
+   this.oval(1,6,47,24,'#21433077');
+   this.oval(0,2,43,23,'#895933','#492e21',4);
+   this.oval(0,-3,43,22,hot?'#ffd451':'#eed397','#fff4c4',2.3);
+   this.oval(0,-3,33,15,'#b17947','#895235',2);
+   for(let i=0;i<10;i++){
+    const a=2*Math.PI*i/10;
+    this.path([34*Math.cos(a),-3+15*Math.sin(a),42*Math.cos(a),-3+21*Math.sin(a)],null,'#a0653c',2.4);
+   }
+   c.translate(0,hot?-13:dim?-5:-9);
+   this.path([-6,-17,6,-17,6,-6,17,-6,17,6,6,6,6,17,-6,17,-6,6,-17,6,-17,-6,-6,-6],hot?gold:'#fff6c7','#63361c',3.7);
+   c.restore();
+  }
+  person(a,dim=false){
+   const c=this.c,age=this.g.t-a.last;
+   if(a.life<=0)return;
+   c.save();c.translate(a.x,a.y);
+   this.oval(0,2,19,6,'#18222c52');
+   const lunge=age<.26&&!reduced?Math.sin(age*12):0;
+   this.put(portraits.guard,lunge*12*a.face,-Math.abs(Math.sin(a.step))*2.6,56,a.face<0,lunge*.18);
+   if(dim<.97){c.fillStyle=ink;c.fillRect(-17,-66,34,6);c.fillStyle='#55ffb0';c.fillRect(-15,-65,30*dim,4)}
+   c.restore();
+  }
+  unit(u,active){
+   const c=this.c,g=this.g,t=g.t,n=u.level,boost=g.aid(u);
+   const k=.91+.12*u.y/H;
+   const age=t-u.lastCast;
+   c.save();c.translate(u.x,u.y);
+   if(active)this.oval(0,-5,60,29,'#ffed673a',gold,5);
+   this.oval(1,1,45,16,'#1a192959');
+   if(boost)this.oval(0,-2,48,18,'#0df2ff35',boost>.5?gold:'#6af6ff',4);
+   c.scale(k,k);
+   if(u.spec.buddy){
+    this.oval(0,-5,43,15,'#694937',ink,3);this.oval(0,-10,44,15,'#be8644','#fff0ad',3);
+    this.oval(0,-10,36,11,'#66482c',u.spec.tint,3);
+    const s=u.id==='liu'?null:cast46.state(u,t,false,reduced);
+    c.save();c.translate(0,-10);
+    if(u.id==='dog'&&u.pounce&&!reduced&&age>=0&&age<(u.pounce.also ? .54 : .45)){
+     const dest=u.pounce.also,points=dest?[u,u.pounce,dest,u]:[u,u.pounce,u];
+     const n=Math.min(points.length-1.0001,age/(dest ? .18 : .225)),a=points[Math.floor(n)],b=points[Math.floor(n)+1],f=n%1;
+     c.translate(a.x-u.x+(b.x-a.x)*f,a.y-u.y+(b.y-a.y)*f-27*Math.sin(f*Math.PI));
+    }
+    if(u.id==='liu')CoachDraw.tower(c,u,t);
+    else{c.scale(1.25,1.25);cast46.pose(c,u,s)}
+    c.restore();
+   }else{
+    const recoil=age<.23&&!reduced?Math.sin(age/.23*Math.PI)*5:0;
+    const bounce=u.id==='coco'||u.id==='pulp';
+    const h=105+(n-1)*9;
+    this.put(portraits[u.id],bounce?-Math.cos(u.angle)*recoil:0,-1,h,bounce&&Math.cos(u.angle)<0,bounce?-.009*recoil:0);
+    if(u.id==='arc'||u.id==='snow'){
+     this.star(Math.sin(this.now*2)*13,-h*.79,6+Math.cos(this.now*3)*3,white);
+    }
+   }
+   this.oval(0,1,24,10,u.branch===0?'#087764':u.branch===1?'#7031a2':'#311e1c',u.spec.tint,2.6);
+   for(let i=0;i<n;i++)this.star((i-(n-1)*.5)*13,0,7,gold);
+   if(boost)this.path([32,-19,40,-27,48,-19],null,boost>.5?gold:'#7ffbff',5);
+   c.restore();
+  }
+  enemy(e){
+   const c=this.c,g=this.g,t=g.t;
+   const k=e.boss?g.foe.id:e.k;
+   const moving=e.speed>0&&!reduced;
+   const depth=e.boss?1-.23*lim((189-e.y)/130,0,1):1;
+   const step=moving?Math.sin(e.step):0,h=(e.boss?173:e.k===7?88:e.type==='m'?45:e.type==='b'?77:65)*(.9+.16*e.y/H)*depth;
+   const y=-h*.05-Math.abs(step)*3;
+   c.save();c.translate(e.x,e.y);
+   this.oval(0,0,h*.38,h*.09,'#13212c50');
+   if(e===g.aim)this.oval(0,0,h*.55,h*.22,'#ff814b40','#ff6d42',4);
+   if(e.boost>t)this.oval(0,0,h*.43,h*.17,null,'#fb5b30',4);
+   // At the top edge render large bodies centred across the road, keeping
+   // their shadow and the simulated movement on the recorded centreline.
+   c.translate(0,Math.max(0,h+20-e.y));
+   if(e.skill>t)this.oval(0,-h*.49,h*.64,h*.55,'#e6f9ff43','#f6ffbf',5);
+   const flip=e.boss?e.face<0:e.face>0;
+   this.put(e.flash>.031?lit[k]:mobs[k],0,y,h,flip,step*.066);
+   if(e.net>t||e.frost>t||e.freeze>t){
+    const col=e.net>t?'#ffeaff':'#88f8ff';
+    this.oval(0,-h*.39,h*.44,h*.42,e.net>t?'#ae63ff50':'#5adaff6b',col,3);
+    for(let i=-1;i<=1;i++)this.path([-h*.29,-h*(.47+i*.18),0,-h*(.28+i*.18),h*.29,-h*(.47+i*.18)],null,col,3);
+   }
+   if(e.weak>t)this.star(-h*.34,-h,11,'#fff7b6','#f5792a');
+   if(e.hp<e.max||e.boss||e.armor){
+    const w=e.boss?135:45;
+    c.fillStyle=ink;c.fillRect(-w/2-2,-h-16,w+4,11);c.fillStyle=e.armor?'#a8deff':e.boss?'#ff8645':'#ff475a';
+    c.fillRect(-w/2,-h-14,w*e.hp/e.max,7);
+   }
+   c.restore();
+  }
+  roy(){
+   const g=this.g,p=g.p,c=this.c;
+   const dx=Math.cos(p.aim),dy=Math.sin(p.aim),step=p.moving&&!reduced?Math.sin(p.walk):0;
+   const h=101*(.94+.12*p.y/H),a=p.hop&&!reduced?Math.sin(p.hop.age/p.hop.ttl*Math.PI):0;
+   const flash=g.t-p.shot<.095;
+   c.save();c.translate(p.x,p.y);this.oval(0,0,40,13,'#0c194b66','#fffbe5',6);
+   this.oval(0,0,40,13,'#007f9444','#02dafd',3);
+   c.translate(0,-a*94);
+   if(p.hop){
+    this.oval(0,2,69,14,'#00c9ff',ink,4);this.oval(0,0,60,9,'#fffdd2');
+    for(let k=0;k<4;k++)this.oval(-65-k*5,1+k*5,14-k*2,6,'#75ecffb3');
+   }
+   const side=Math.abs(dx)>.37,i=side?(Math.abs(step)>.61?1:0):dy>0?2:3;
+   this.put(heads[i],side?dx*10:0,-4-Math.abs(step)*4,h,side&&dx<0,side?dy*.27:step*.035);
+   if(flash)this.star(dx*56,-54+dy*39,14,'#fff8a9','#ff9922');
+   c.rotate(0);
+   c.save();c.translate(0,-h-21);c.translate(0,3*Math.sin(this.now*4));
+   this.path([-17,-6,0,9,17,-6,12,-11,0,-5,-12,-11],gold,ink,3);c.restore();
+   if(!g.auto){
+    c.translate(0,-34);c.rotate(p.aim);
+    this.path([62,-8,81,0,62,8],gold,ink,3);
+    for(let i=0;i<8;i++)this.oval(99+26*i,0,3,3,'#fff6ca',ink,1);
+   }
+   c.restore();
+   if(g.order)this.oval(g.order.x,g.order.y,20,9,'#33f4fe9e',white,4);
+  }
+  trailShot(s){
+   const hue=s.triple?gold:{coco:'#38dafa',pulp:'#ff9823',yun:'#bd82fa',roy:'#79eeff'}[s.id];
+   const c=this.c,angle=Math.atan2(s.e.y-s.y-36,s.e.x-s.x),r=s.id==='pulp'?17:s.id==='yun'||s.triple?12:8;
+   c.save();c.translate(s.x,s.y);c.rotate(angle);
+   this.path([-42,0,-3,-r,-3,r],hue+'96');
+   if(s.id==='yun')for(let k=-1;k<=1;k+=2)for(let j=-1;j<2;j++)this.path([j*8,0,j*11,16*k,j*16+6,22*k],null,ink,4);
+   this.oval(0,0,r,r,hue,ink,3);
+   this.oval(-3,-3,r*.45,r*.36,white);c.restore();
+  }
+  lane53(unit){
+   const c=this.c,aim=unit.aim53,l=unit.line53,t=this.g.t,age=t-unit.lastCast;
+   if(!aim&&(!l||age>.41&&l.until<=t))return;
+   c.save();c.translate(unit.x,unit.y-26);c.rotate(aim?aim.angle:l.angle);
+   const stroke=(y,width,color)=>{
+    c.strokeStyle=color;c.lineWidth=width;c.beginPath();c.moveTo(-2100,y);c.lineTo(2100,y);c.stroke();
+   };
+   if(aim){
+    c.globalAlpha=.79;c.setLineDash([19,13]);stroke(0,6,'#703b17');stroke(0,3.5,'#fff7a4');
+   }else{
+    if(t<l.until){
+     c.globalAlpha=Math.min(.76,(l.until-t)*2);c.fillStyle='#ffa71c40';
+     c.fillRect(-2100,-l.half,4200,l.half*2);
+     c.setLineDash([22,15]);for(const y of [-l.half,l.half]){
+      stroke(y,6,'#8e490c');stroke(y,3.5,'#ffdc64');
+     }
+     c.setLineDash([]);
+    }
+    if(age<.41){
+     const k=1-age/.41;
+     c.globalAlpha=k*(reduced?.55:1);
+     stroke(0,33*k+7,'#ff812b90');stroke(0,18*k+3,'#ffd143');stroke(0,9*k+2,'#fffbd7');
+    }
+   }
+   c.restore();
+  }
+  effect(f){
+   const u=lim((this.g.t-f.start)/f.life,0,1),c=this.c;
+   c.save();c.globalAlpha=lim((1-u)*2,0,1);
+   c.translate(f.x,f.y);
+   switch(f.type){
+    case 'text':this.word(0,-100-50*u,f.txt,f.col,35);break;
+    case 'hit':this.word(24,-70-u*47,f.d,f.col,23,5);break;
+    case 'ring':{
+     const r=f.r*(1-(1-u)**2);
+     this.oval(0,0,r,r*.84,f.col+'30',f.col,10*(1-u)+1);
+     this.oval(0,0,r*.9,r*.76,null,white,3);break}
+    case 'flash':{
+     const unit=f.u,x=(Math.cos(unit.angle)>0?1:-1)*(unit.id==='pulp'?22:31);
+     this.star(x,-81,21*(1-u),'#fffbbc','#ffa419');break}
+    case 'blast':{
+     for(let j=0;j<7;j++)this.oval(Math.cos(j*1.83)*55*u,Math.sin(j*1.83)*47*u-17-u*31,39-20*u,37-16*u,j%2?'#ffcb4d':'#ffe68f','#f57532',3);
+     this.star(2,-16,56*(1-u),white);break}
+    case 'pop':{
+     for(let i=0;i<f.n;i++){
+      const a=(i*2.4+f.x),d=(20+i%4*13)*u;
+      this.star(Math.cos(a)*d,-27+Math.sin(a)*d+45*u*u-46*u,10-6*u,i%2?f.col:white);
+     }break}
+    case 'chain':{
+     let x=0,y=-74;for(const [ex,ey] of f.list){
+      const x2=ex-f.x,y2=ey-f.y;
+      const a=[x,y];
+      for(let j=1;j<6;j++)a.push(x+(x2-x)*j/6+10*Math.sin(j*9+u*8),y+(y2-y)*j/6+9*Math.sin(j*7-u*14));
+      a.push(x2,y2);this.path(a,null,f.coins?'#f69b16':'#8020cf',10);this.path(a,null,f.coins?gold:'#fff7ff',5);
+      this.star(x2,y2,14,white);x=x2;y=y2;
+     }break}
+    case 'spell':{
+     if(f.id==='cai'){
+     if(!f.all)this.path([f.a-f.x,f.b-f.y,-125,-39,125,-39],'#fffde7a0');
+     else this.oval(0,0,f.r*u,f.r*u*.84,'#fffedc52');
+     this.star(f.a-f.x,f.b-f.y,38,white);
+     }
+    this.oval(0,-6,f.r*u,f.r*u*.84,f.col+'48',f.col,9);
+    this.oval(0,-6,f.r*u,f.r*u*.84,null,white,4);break}
+   }
+   c.restore();
+  }
+  draw(S){
+   const c=this.c,g=this.g;this.now=reduced?0:g.t;
+   c.setTransform(this.cv.width/W,0,0,this.cv.height/H,0,0);c.clearRect(0,0,W,H);
+   this.scenery();
+   if(g.phase==='prep')this.routePreview();
+   const pad=g.map.pads[S.site],u=g.units[S.site],info=units[S.card]||u?.spec;
+   if(pad&&u)this.range(pad,u.range,S.flag?'#ffce30':'#fffce3');
+   if(g.haste>0||g.p.moving||S.aimArea)this.range(g.p,g.haste>0||S.aimArea?360:215,'#61ffef',false);
+   for(const n of g.nets){
+    c.save();c.translate(n.x,n.y);c.scale(1,.74);
+    this.oval(0,0,n.r,n.r,'#7524c635','#ded5ff',3);
+    for(let i=1;i<=3;i++)this.oval(0,0,n.r*i*.25,n.r*i*.25,null,'#f9efff90',3);
+    for(let j=0;j<5;j++){c.rotate(Math.PI/5);this.path([-n.r,0,n.r,0],null,white,2.5)}
+    c.restore();
+   }
+   for(const p of g.map.pads)if(!g.units[p.i]){
+    this.pad(p,p===pad||p.i===S.hover,!!g.wave&&!S.card&&p!==pad);
+    if(S.card&&(p===pad||p.i===S.hover)){
+     this.range(p,g.reach(info,p),cream);
+     c.save();c.globalAlpha=.75;this.put(portraits[S.card],p.x,p.y,102);c.restore();
+    }
+   }
+   const end=g.map.end,t=g.t;
+   const bump=this.bump>t?Math.sin(t*55)*7:0;
+   this.oval(end.x,end.y,61,16,'#32251466');
+   this.put(portraits.heli,end.x+bump,end.y+2-4*Math.sin(this.now*2.5),134,g.idx!==2);
+   if(g.wave){
+    c.fillStyle=ink;c.fillRect(end.x-48,end.y+11,96,12);
+    c.fillStyle=g.hp<5?'#ff6e57':'#69ff9c';c.fillRect(end.x-45,end.y+14,90*g.hp/skyFort.maxHp,6);
+   }
+   const list=[];
+   for(const a of g.units)if(a){
+    if(a.id==='liu')this.lane53(a);
+    list.push({y:a.y,u:a});
+    if(a.guards){
+     if(u===a||g.phase==='prep'){
+      const x=a.flag.x,y=a.flag.y;
+      this.path([x,y,x,y-47],null,ink,5);this.path([x,y-48,x+33,y-41,x,y-29],'#ff413b',ink,2);
+      if(u===a){c.save();c.setLineDash([9,9]);this.path([u.x,u.y,x,y],null,cream,4);c.restore()}
+     }
+     for(const f of a.guards)list.push({y:f.y,a:f,v:f.life/g.maxGuard(a)});
+    }
+   }
+   for(const e of g.enemies)if(e.hp>0)list.push({y:e.y,e});
+   list.push({y:g.p.hop?2000:g.p.y,roy:true});
+   list.sort((a,b)=>a.y-b.y);
+   for(const ob of list){
+    if(ob.e)this.enemy(ob.e);
+    else if(ob.roy)this.roy();
+    else if(ob.a)this.person(ob.a,ob.v);
+    else{
+     const q=ob.u,fade=g.p.y<=q.y&&q.y-g.p.y<86&&Math.abs(q.x-g.p.x)<61;
+     if(fade)c.globalAlpha=.47;
+     this.unit(q,u===q);c.globalAlpha=1;
+    }
+   }
+   for(const shot of g.shots)this.trailShot(shot);
+   this.fx=this.fx.filter(f=>g.t-f.start<f.life);
+   for(const f of this.fx)this.effect(f);
+   if(S.hand?.moving&&S.hand.pt&&S.hover<0&&S.card){
+    const pos=S.hand.pt;
+    c.save();c.globalAlpha=.7;this.put(portraits[S.card],pos.x,pos.y-25,109);c.restore();
+   }
+   if(S.stick?.drag){
+    const s=S.stick,r=s.r;this.oval(s.x,s.y,r,r,'#0d254e35','#fffeddce',3);
+    this.oval(s.x+s.dx*r,s.y+s.dy*r,r*.43,r*.43,'#fffdf1ac',ink+'8c',3);
+   }
+  }
+ }
+ return {ready,pics,thumbs,View};
+})();
+
+// skyUI.js
+// Standalone tower-defense screen. Never create a Run or write to its wallet.
+const skyUI=(()=>{
+ const D=skyFort,{levels,units,buddies,towers,tactics,offers,W,H}=D;
+ const root=$('sky52'),tag='roy.beta.sky.52';
+ const gameKeys=new Set(),stars=[0,0,0];
+ let S=null,req=0,ticket=0,cached=true;
+ try{const a=JSON.parse(localStorage.getItem(tag)||'[]');stars.forEach((_,i)=>stars[i]=D.lim(a?.[i]|0,0,3))}catch{cached=false}
+ const icon52=(id)=>icon(id),img=(id)=>'<img draggable="false" alt="" src="'+skyPaint.thumbs[id]+'">';
+ const cog='<svg viewBox="0 0 32 32" class="nut52" aria-hidden="true"><path fill="#ffbd2a" stroke="#693918" stroke-width="2" d="M12 2h8l1 4 3 2 4-1 3 7-3 2v3l2 3-5 6-4-1-3 1-1 3h-6l-1-4-3-2-4 1-2-7 3-2v-3l-2-3 4-6 4 1z"/><circle cx="16" cy="16" r="6" fill="#6a3a19" stroke="#fff07c" stroke-width="2.7"/></svg>';
+ const aimIcon='<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><circle cx="16" cy="16" r="11"/><path d="M16 1v8m0 14v8M1 16h8m14 0h8"/></g><circle cx="16" cy="16" r="3.5"/></svg>';
+ const ribbon=n=>'<span aria-label="'+n+' 星">'+'★'.repeat(n)+'<span class="empty52">'+'★'.repeat(3-n)+'</span></span>';
+ const btn=(action,text,kind='',extra='')=>'<button data-act="'+action+'" class="'+kind+'" '+extra+'>'+text+'</button>';
+ function switcher(current){
+  return '<div class="switcher modes52">'+[['adventure','play','闯关'],['endless','infinity','无尽'],['defense','tower','塔防']].map(([id,p,t])=>'<button id="'+id+'" aria-pressed="'+(current===id)+'">'+icon52(p)+t+'模式</button>').join('')+'</div>';
+ }
+ function clear(){
+  if(S){S.stick=null;S.hand=null;S.aimArea=false;S.prev=0;S.acc=0}
+  gameKeys.clear();
+ }
+ function leave(){
+  ticket++;cancelAnimationFrame(req);req=0;clear();S=null;root.hidden=true;root.replaceChildren();
+  snd.mode('menu',null);
+ }
+ function picker(){
+  leave();scene('stages');mode='skypick';
+  const shown=requireArt(levels.map(m=>m.pic+'Mini'),'塔防预览',picker);
+  for(const k of towerArt())loadArt(k).catch(()=>{});
+  if(!shown)return;
+  const cards=levels.map((m,i)=>'<button class="district" data-isle="'+i+'" style="--accent:'+['#87edc4','#ffca4f','#c2adff'][i]+'"><div class="preview">'+
+    '<img alt="" draggable="false" src="'+ART[m.pic+'Mini']+'"><b>0'+(i+1)+'</b><div class="rate52">'+ribbon(stars[i])+'</div></div>'+
+    '<div class="info"><div><strong>'+m.name+'</strong><small>'+m.style+'</small></div><span>'+m.summary+'</span><em>'+icon('play')+'守住 '+m.waves+' 波</em></div></button>').join('');
+  modal('<button class="orb" id="close" aria-label="返回首页">'+icon('close')+'</button><h2 class="sr" id="dialogTitle">塔防选关</h2>'+switcher('defense')+
+   '<p>5 种塔　·　'+buddies.length+' 位伙伴可重复派驻　·　局内升级</p><div class="districts">'+cards+'</div><p class="guide52" id="hint52">'+
+    (innerHeight>innerWidth?'本模式横屏游玩，开局后请将手机横过来。':'点空地建塔，拖动 Roy 为附近的防线加速。')+'</p>','stages skyPicker');
+  $('close').onclick=toMenu;
+  for(const id of ['adventure','endless'])$(id).onclick=()=>{endless=id==='endless';stages()};
+  document.querySelectorAll('[data-isle]').forEach(b=>b.onclick=()=>begin(+b.dataset.isle));
+ }
+ function layout(){
+  if(!S)return;
+  const rot=innerHeight>innerWidth,w=rot?innerHeight:innerWidth,h=rot?innerWidth:innerHeight;
+  S.rot=rot;
+  const f=Math.max(9,Math.min(23,h/33.7,w/71));
+  root.classList.toggle('rot52',rot);
+  root.style.cssText='--s:'+f+'px;width:'+w+'px;height:'+h+'px;'+(rot?'transform:translateX('+h+'px) rotate(90deg);':'');
+  // Leave the bridge and the lowest ramp entirely above the mobile controls.
+  const safe=parseFloat(getComputedStyle(root.querySelector('.skyBot52')).bottom)||0;
+  const reserve=5.72*f+safe,high=S.i===2,bottom=high ? .857 : .872;
+  const available=h-reserve;
+  const usable=w-2*parseFloat(getComputedStyle(root.querySelector('.skyBot52')).left);
+  root.classList.toggle('compact52',usable<Math.max(620,62*f));
+  const topGap=high?Math.max(1.32*f,usable<600?26:0):0;
+  const scale=Math.min(w/W,(available-topGap)/(bottom*H));
+  const bw=W*scale,bh=H*scale;
+  S.scale=scale;
+  root.classList.toggle('ridge52',S.i!==1);
+  const offset=Math.max(0,Math.min(available-bh*bottom,(h-bh)/2));
+  root.style.setProperty('--bw',bw+'px');root.style.setProperty('--bh',bh+'px');
+  root.style.setProperty('--by',offset+'px');
+  S.view?.resize();
+ }
+ function towerArt(){
+  const keys=['hero','zombies','variants','garrison','skytowers'];
+  if(!assets.poses47)keys.push('skyPose');
+  if(buddies.includes('liu')&&!assets.liuPoses)keys.push('liuMini');
+  return keys;
+ }
+ async function begin(i){
+  if(!loadScreen.hidden)return;
+  snd.unlock();
+  if(!requireArt([levels[i].pic,levels[i].boss,...towerArt()],levels[i].name,()=>begin(i)))return;
+  const seq=++ticket;clear();
+  if(!S&&$('hint52'))put('hint52','准备岛屿和守军…');
+  try{await skyPaint.ready(levels[i].boss)}catch{showFailure('塔防素材处理失败，请重试');return}
+  if(seq!==ticket||(!S&&mode!=='skypick'))return;
+  cancelAnimationFrame(req);req=0;
+  const m=levels[i],g=new D.Battle(i,signal,Math.floor(Math.random()*4294967295));
+  S={g,i,site:-1,hover:-1,card:'',tab:0,speed:1,stick:null,hand:null,flag:false,prev:0,acc:0,modal:'',until:0,confirm:false,helped:false};
+  mode='td52';clearInput();$('arena').hidden=true;$('overlay').hidden=true;$('home').hidden=true;
+  root.hidden=false;root.innerHTML='<div class="skyBleed52"></div><div class="field52"><canvas id="board52" aria-label="'+m.name+'，拖动移动 Roy，点加号布置防线"></canvas></div>'+
+   '<div class="skyTop52"><div class="wallet52"><span>'+icon('heart')+'<b id="life52"></b></span><span>'+cog+'<b id="cash52"></b></span></div>'+
+   btn('inspect','<span id="warn52" role="status"></span><span id="note52"></span><span id="wave52"></span><i></i><span id="name52"></span>','meter52','aria-label="查看波次和来敌"')+
+   '<div class="fast52">'+btn('help',icon('help'),'tool52','aria-label="塔防说明"')+btn('speed','1×','tool52','aria-label="战斗倍速"')+btn('pause',icon('pause'),'tool52','aria-label="暂停"')+'</div></div>'+
+   '<div class="skyBot52"><div class="pilot52">'+btn('lock',aimIcon+'<span id="mode52">自动锁敌</span>','lock52','aria-pressed="true"')+
+    btn('aid',icon('wave')+'<span id="aidText52">应援</span>','aid52')+'</div>'+
+    '<div id="roster52"></div>'+btn('send','<b></b><small></small>','send52')+'</div>'+
+    '<div id="skyPop52" hidden></div>';
+  for(const e of root.querySelectorAll('.skyBleed52,.field52'))e.style.backgroundImage='url("'+ART[m.pic]+'")';
+  layout();S.view=new skyPaint.View($('board52'),g);bind();
+  deck();hud();S.view.draw(S);
+  snd.mode('play',g);snd.sfx('start');if(document.hidden)open('pause');else req=requestAnimationFrame(frame);
+ }
+ function say(t,d=1.68){
+  if(!S)return;put('warn52',t);S.until=performance.now()+1000*d;
+ }
+ function signal(k,q){
+  if(!S)return;const {g,view}=S;view?.event(k,q);
+  if(k==='wave'){snd.event('wave',g.wave);say('第 '+g.wave+' 波  ·  '+q.name,1.25)}
+  if(k==='clear')say('守住第 '+g.wave+' 波  ·  齿轮 +'+q);
+  if(k==='boss'){snd.event('boss',q);say(g.map.bossName+'　'+g.map.bossSkill,2.5)}
+  if(k==='rage')snd.event('enraged');
+  if(k==='impact')snd.event('hit',q);
+  if(k==='kill'){if(q.boss)snd.event('defeat');else snd.event('kill',{e:q})}
+  if(k==='leak')snd.sfx('hurt');
+  if(k==='shoot')snd.sfx('shot');
+  if(k==='cast'){
+   const sound={dog:'fist',cai:'shutter',jiu:'bounce',yun:'web',bao:'gem',liu:'cover53',qi:'deliver',coco:'shot'}[q.u.id];
+   if(sound)snd.sfx(sound);
+  }
+  if(k==='bomb')snd.sfx('fist');
+  if(k==='place'||k==='supply'||k==='rally')snd.sfx('select');
+  if(k==='upgrade')snd.sfx('level');
+  if(k==='sold')snd.sfx('gem');
+  if(k==='support'){snd.sfx('burst');say('乘浪应援  ·  附近攻速 +75%',1.15)}
+  if(k==='drop'){snd.sfx('fortune');open('drop')}
+  if(k==='win'||k==='lose'){
+   if(g.won){
+    stars[S.i]=Math.max(stars[S.i],g.stars);
+    try{localStorage.setItem(tag,JSON.stringify(stars));cached=true}catch{cached=false}
+   }
+   open('end');snd.sfx(k);
+  }
+ }
+ const choices=()=>S.tab?buddies:towers;
+ function deck(){
+  const {g,site,tab,card}=S,u=g.units[site];
+  const panel=$('roster52');
+  if(u){
+   const n=u.level,sp=u.spec,guard=u.id==='post';
+   panel.innerHTML='<div class="unitPanel52"><div class="unitFace52">'+img(u.id)+'<div><b>'+sp.name+' · Lv.'+n+'</b><small id="count52"></small></div></div>'+
+    (guard?btn('rally',S.flag?'点选道路':'集结旗','tiny52 blue52'):btn('priority','瞄准<br>'+tactics[u.priority],'tiny52 blue52'))+
+    (n<3?btn('up',(sp.buddy&&n===2?'选分支':'升级')+'<br><span>'+cog+sp.prices[n]+'</span>','tiny52 yellow52'):'<strong class="max52">'+(sp.buddy?sp.paths[u.branch].name:'已满级')+'</strong>')+
+    btn('sell',(S.confirm?'确认':'出售')+'<br><span>'+cog+g.value(u)+'</span>','tiny52 sell52')+btn('close',icon('close'),'out52','aria-label="返回布防"')+'</div>';
+  }else{
+   const count=g.units.filter(q=>q?.spec.buddy).length;
+   const tabs='<div class="tabs52">'+btn('towers','防御塔','','aria-pressed="'+!tab+'"')+btn('buddies','伙伴'+(count?' ×'+count:''),'','aria-pressed="'+!!tab+'"')+'</div>';
+   const reserve=choices().map((id,j)=>{
+    const v=units[id];
+    return '<button data-card="'+id+'" aria-label="'+v.name+'，'+v.skill+'，'+v.cost+' 齿轮" aria-pressed="'+(id===card)+'" style="--tone:'+v.tint+'" class="card52">'+
+     img(id)+'<b>'+v.name.replace('青椰连射塔','青椰').replace('菠萝重炮','重炮').replace('海岸救援站','救援站')+'</b><small>'+cog+v.cost+'</small></button>';
+   }).join('');
+   panel.innerHTML=tabs+reserve;
+  }
+  S.lastCash=null;hud();
+ }
+ function focus(i){
+  S.site=i;S.flag=false;S.confirm=false;S.card='';S.hover=-1;
+  if(i>=0){S.until=0;put('warn52','')}
+  if(i>=0&&S.g.units[i])S.tab=+S.g.units[i].spec.buddy;
+  deck();
+ }
+ function build(i,id){
+  const g=S.g;
+  if(g.cash<units[id].cost){say('还差 '+(units[id].cost-g.cash)+' 齿轮');return}
+  if(g.build(i,id)){
+   focus(-1);
+   if(id==='post')say('点救援站 → 集结旗，可调守卫位置');
+   if(!S.helped&&units[id].buddy){S.helped=true;say('点伙伴升级，每个塔位独立成长，本局有效',2.15)}
+  }
+ }
+ function choose(id){
+  const g=S.g;
+  S.until=0;put('warn52','');
+  if(S.site>=0&&!g.units[S.site]){build(S.site,id);return}
+  S.card=S.card===id?'':id;S.flag=false;S.confirm=false;deck();
+ }
+ function hud(){
+  const {g,site,card,flag}=S,u=g.units[site],pad=g.map.pads[site],prep=g.phase==='prep',top=g.boss&&g.boss.hp>0;
+  put('life52',g.hp);put('cash52',g.cash);
+  put('wave52','第 '+Math.min(g.wave+(prep?1:0),g.map.waves)+' / '+g.map.waves+' 波');
+  put('name52',top?g.map.bossName+' '+Math.ceil(100*g.boss.hp/g.boss.max)+'%':prep?g.next.name:g.cur.name);
+  const btn=root.querySelector('.send52'),n=g.enemies.length+g.queue.length;
+  btn.classList.toggle('busy',!prep);
+  const title=prep?(!g.wave?'开始防守':'提前开波'):'剩余 '+n;
+  const info=prep?(g.wave?'倒计时 '+Math.ceil(g.rest)+'s':'第 1 波'):(top?'首领来袭':'查看敌情');
+  if(btn.firstChild.textContent!==title)btn.firstChild.textContent=title;
+  if(btn.lastChild.textContent!==info)btn.lastChild.textContent=info;
+  put('aidText52',g.haste>0?'增援 '+Math.ceil(g.haste)+'s':g.charge?'应援 '+Math.ceil(g.charge)+'s':'乘浪应援');
+  root.querySelector('.aid52').classList.toggle('dim',!!g.charge);
+  if(u)put('count52','伤害 '+Math.round(u.damage)+'  ·  击杀 '+u.kills);
+  if(S.lastCash!==g.cash){
+   S.lastCash=g.cash;panelCards().forEach(b=>b.classList.toggle('dim',g.cash<units[b.dataset.card].cost));
+   root.querySelector('[data-act="up"]')?.classList.toggle('dim',u&&u.spec.prices[u.level]>g.cash);
+  }
+  const hint=S.hand?.moving?(S.hover<0?'拖到空塔位 ＋，离开塔位松手可取消':units[S.hand.id].name+' · 射程 '+g.reach(units[S.hand.id],g.map.pads[S.hover])+' · 松手驻防'):
+   flag?'点射程圈内的道路，设置守卫集结点':u?
+   (S.confirm?'再点一次确认出售，退回 '+g.value(u)+' 齿轮':u.spec.buddy?
+    (u.level===1?'升至 2 级 · '+u.spec.second:u.level===2?'升至 3 级 · '+u.spec.paths.map(p=>p.name).join(' 或 '):u.spec.paths[u.branch].text):
+    u.level===3?u.spec.cap:u.level===2?'升至 3 级 · '+u.spec.cap:u.spec.tip):
+   card?units[card].name+'  ·  '+units[card].tip+'点 ＋ 部署':pad?
+   (pad.z?'高差加成 · 射程 +'+pad.z*10+'%　':'')+'点下方卡片驻防，再点塔位取消':
+   prep?(!g.wave?S.tab?'伙伴可重复派驻，点场上伙伴升级，3 级选分支':g.units.some(Boolean)?'首波前可全额撤回  ·  拖动 Roy 为附近友军加速':'先点路边 ＋ 再选塔或伙伴，守住椰子号':g.next.tip+'  ·  提前开波 +'+Math.ceil(g.rest)+' 齿轮'):'';
+  put('note52',hint);
+  if(S.until&&performance.now()>=S.until){S.until=0;put('warn52','')}
+  const ridge=top&&g.boss.y<218&&!hint?(g.boss.x<825?1:-1):0;
+  if(ridge!==S.ridge){
+   S.ridge=ridge;
+   root.querySelector('.meter52').style.left=(S.i===0?61:S.i===2?39:50+ridge*10)+'%';
+  }
+ }
+ const panelCards=()=>root.querySelectorAll('[data-card]');
+ function open(kind){
+  clear();
+  const s=S,g=s.g,m=g.map;let title='',body='',foot='';
+  if(kind==='pause'){
+   title=m.name+' · 暂停';
+   body='<p>第 '+Math.max(1,g.wave)+' / '+m.waves+' 波　·　击杀 '+g.kills+'　·　耐久 '+g.hp+'/12</p>'+
+    report(g)+'<p>空投补给　'+(g.crates.map(k=>offers[k][0]).join(' · ')||'第 3、6 波后送达')+'</p>';
+   foot=btn('resume','继续防守','yellow52')+btn('sound',icon(muted?'off':'on')+(muted?'声音关':'声音开'))+btn('retry','重新开始')+btn('levels','更换关卡')+btn('home','返回首页');
+  }else if(kind==='help'){
+   title='守住椰子号';
+   body='<div class="manual52">'+[
+    ['tower','点 ＋ 布阵，也可拖卡片到 ＋ 预览射程。高处射程更远。点已建单位升级、改目标或出售，点救援站调集结旗。'],
+    ['star','伙伴不限人数，可重复派驻。每个塔位从 1 级开始，用本局齿轮升级，3 级二选一。首波前出售全退，之后退 75%。'],
+    ['wave','拖动或用方向键移动 Roy，附近友军攻速 +15%。乘浪应援震退小怪，6 秒内附近攻速 +75%。'],
+    ['fan','自动锁敌时点地面移动。切到手动后，拖动调整朝向，点地面瞄准。点敌人可优先射击。'],
+    ['heart','漏怪会扣耐久，首领闯入直接失败。耐久剩 7 点得两星，满耐久得三星。点顶部波次查看敌情。']
+   ].map(([a,b])=>'<p>'+icon(a)+'<span>'+b+'</span></p>').join('')+'</div>';
+   foot=btn('resume','知道了','yellow52');
+  }else if(kind==='inspect'){
+   const prep=g.phase==='prep',plan=prep?g.next:g.cur;
+   const types=[...new Set(plan.q.map(x=>x.type))];
+   title='第 '+(g.wave+Number(prep))+' 波 · '+plan.name;
+   body='<p>'+plan.tip+'</p><div class="list52">'+types.map(type=>{
+    const e=D.foes[type],v=plan.q.filter(f=>f.type===type).length;
+    return '<div><strong>'+(e?.[0]||m.bossName)+'</strong> × '+v+'</div>';
+   }).join('')+'</div><p>'+(g.next&&!prep?'下一波 · '+g.next.name+'　'+g.next.tip:'注意首领　'+m.bossName+' · '+m.bossSkill)+'</p>';
+   foot=btn('resume','返回战场','yellow52');
+  }else if(kind==='path'){
+   const u=g.units[s.site],sp=u.spec,price=sp.prices[2],ok=g.cash>=price;
+   title=sp.name+' · 3 级进阶';
+   body='<div class="pathUnit52">'+img(u.id)+'<div><b>当前 2 级　'+sp.skill+'</b><small>选一个分支，只对这个塔位生效</small></div></div>'+
+     '<div class="paths52">'+sp.paths.map((q,i)=>btn('path-'+i,
+      '<b>'+icon(i?'star':'zap')+q.name+'</b><span>'+q.text+'</span><em>'+cog+price+'　'+(ok?'进阶':'还差 '+(price-g.cash))+'</em>','',ok?'':'disabled')).join('')+'</div>';
+   foot=btn('resume','暂不进阶');
+  }else if(kind==='drop'){
+   title='椰子号空投';
+   body='<p>选一份补给，本局生效</p><div class="supply52">'+g.pick.map(k=>{
+    const [name,desc,id]=offers[k];return btn('pick-'+k,(id==='wave'?icon('wave'):img(id))+'<strong>'+name+'</strong><span>'+desc+'</span>');
+   }).join('')+'</div>';
+  }else if(kind==='end'){
+   title=g.won?'椰子号安全起飞！':'防线失守';
+   const z=g.won?ribbon(g.stars):'第 '+g.wave+' 波';
+   body='<div class="stars52">'+z+'</div><p>'+m.name+'　·　击杀 '+g.kills+'　·　耐久 '+g.hp+'/12　·　'+fmt(g.time)+'</p>'+report(g)+
+    '<p>'+(g.won?cached?'本关最佳　'+ribbon(stars[s.i]):'当前环境无法保存星级':g.boss?.leakHp?'首领突破，试试单体火力和菜菜的曝光。':'在弯道集中火力，用救援站守住缺口。')+'</p>';
+   foot=(g.won&&s.i<2?btn('next','下一关','yellow52'):'')+btn('retry','再来一局',!g.won||s.i===2?'yellow52':'')+btn('levels','更换关卡')+btn('home','返回首页');
+  }
+  S.modal=kind;const box=$('skyPop52');box.hidden=false;box.innerHTML='<div role="dialog" aria-labelledby="skyTitle52" aria-modal="true" class="paper52"><h2 id="skyTitle52">'+title+'</h2>'+body+(foot?'<div class="actions52">'+foot+'</div>':'')+'</div>';
+  for(const el of root.querySelectorAll('.skyTop52,.skyBot52'))el.inert=true;
+  snd.mode(kind==='end'?'end':'pause',g);S.view.draw(S);
+ }
+ function report(g){
+  const scores=Object.values(g.stats),sum=scores.reduce((s,x)=>s+x,0);
+  const parts=scores.map(x=>sum?100*x/sum:0),display=parts.map(Math.floor);
+  const order=[0,1,2].sort((a,b)=>parts[b]-display[b]-parts[a]+display[a]);
+  if(sum)for(let i=0,n=100-display.reduce((a,b)=>a+b,0);i<n;i++)display[order[i]]++;
+  return '<div class="stats52">'+['防御塔','伙伴','Roy'].map((k,i)=>'<div><small>'+k+'伤害</small><b>'+display[i]+'%</b></div>').join('')+'</div>';
+ }
+ function resume(){
+  if(S.g.done||S.g.pick)return;
+  S.modal='';$('skyPop52').hidden=true;clear();snd.mode('play',S.g);
+  for(const el of root.querySelectorAll('.skyTop52,.skyBot52'))el.inert=false;
+  if(!req)req=requestAnimationFrame(frame);
+ }
+ function go(action){
+  const {g,site,modal}=S,u=g.units[site];
+  if(modal==='path'&&/^path-[01]$/.test(action)){
+   if(g.upgrade(site,+action.slice(-1))){
+    resume();focus(-1);say(u.spec.name+' · '+u.spec.paths[u.branch].name+' 已生效');
+   }
+   return;
+  }
+  if(action.startsWith('pick-')&&g.pick){
+   if(g.take(action.slice(5))){resume();focus(-1)}return;
+  }
+  if(action==='next'){begin(S.i+1);return}
+  if(action==='retry'){begin(S.i);return}
+  if(action==='levels'){picker();return}
+  if(action==='home'){leave();toMenu();return}
+  if(action==='resume'){resume();return}
+  if(action==='sound'){toggleSound();open('pause');return}
+  if(modal)return;
+  switch(action){
+   case 'pause':case 'help':case 'inspect':open(action);return;
+   case 'speed':S.speed=S.speed===1?2:1;root.querySelector('[data-act="speed"]').textContent=S.speed+'×';break;
+   case 'lock':
+    g.auto=!g.auto;g.order=g.aim=null;put('mode52',g.auto?'自动锁敌':'手动瞄准');
+    root.querySelector('.lock52').setAttribute('aria-pressed',g.auto);say(g.auto?'点地面移动，自动射击':'拖动移动，点地面瞄准');break;
+   case 'aid':
+    if(!g.support())say(g.phase==='prep'?'开波后可释放应援':'应援冷却中');else focus(-1);break;
+   case 'towers':case 'buddies':
+    S.tab=Number(action==='buddies');S.card='';deck();break;
+   case 'priority':if(u){u.priority=(u.priority+1)%tactics.length;S.confirm=false;deck()}break;
+   case 'rally':S.flag=!S.flag;S.confirm=false;deck();break;
+   case 'sell':if(!S.confirm){S.confirm=true;deck()}else if(g.sell(site))focus(-1);break;
+   case 'up':
+    if(u?.spec.buddy&&u.level===2){S.confirm=false;deck();open('path');return}
+    if(!g.upgrade(site)){say('还差 '+(u.spec.prices[u.level]-g.cash)+' 齿轮');break}
+    if(u.spec.buddy){
+     S.confirm=false;S.until=0;put('warn52','');deck();
+    }else focus(-1);
+    break;
+   case 'close':focus(-1);break;
+   case 'send':
+    if(g.phase!=='prep')open('inspect');
+    else if(g.playWave())focus(-1);else say('先在 ＋ 处布置一座塔或一位伙伴');break;
+  }
+ }
+ function world(e){
+  const q=$('board52').getBoundingClientRect();
+  return S.rot?{x:(e.clientY-q.top)*W/q.height,y:(q.right-e.clientX)*H/q.width}:
+    {x:(e.clientX-q.left)*W/q.width,y:(e.clientY-q.top)*H/q.height};
+ }
+ function target(p){
+  let v=Infinity,idx=-1;
+  for(const q of S.g.map.pads){
+   const u=S.g.units[q.i],d=(p.x-q.x)**2+(p.y-q.y+(u?39:6))**2*(u?.8:1.24);
+   const reach=Math.max(u?69:63,(u?20:20*Math.sqrt(1.24))/S.scale);
+   if(d<v&&d<reach*reach){idx=q.i;v=d}
+  }
+  return idx;
+ }
+ function tap(p){
+  const s=S,g=s.g;
+  if(s.flag){
+   if(g.rally(s.site,p))focus(-1);else say('点射程圈内的道路');return;
+  }
+  const i=target(p);
+  if(i>=0){
+   if(!g.units[i]&&s.card)build(i,s.card);else focus(s.site===i?-1:i);
+  }else if(s.card||s.site>=0)focus(-1);
+  else g.command(p.x,p.y);
+ }
+ function bind(){
+  const cv=$('board52');
+  cv.onpointerdown=e=>{
+   if(S.modal||e.button!==0||S.stick||S.hand)return;
+   e.preventDefault();snd.unlock();cv.setPointerCapture(e.pointerId);
+   S.stick={id:e.pointerId,...world(e),dx:0,dy:0,drag:false,r:Math.min(125,48*W/cv.offsetWidth)};
+  };
+  cv.onpointermove=e=>{
+   if(S.modal)return;
+   const p=world(e),s=S.stick;
+   if(!s){S.hover=target(p);return}
+   if(s.id!==e.pointerId)return;
+   const x=p.x-s.x,y=p.y-s.y,d=Math.hypot(x,y);
+   if(d>Math.max(9,s.r*.16)&&!S.flag){
+    if(!s.drag)focus(-1);s.drag=true;
+    s.dx=x/Math.max(d,s.r);s.dy=y/Math.max(d,s.r);
+    if(d>s.r*1.5){s.x=p.x-s.dx*1.5*s.r;s.y=p.y-s.dy*1.5*s.r}
+   }
+  };
+  cv.onpointerleave=()=>{if(S)S.hover=-1};
+  for(const k of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(k,e=>{
+   if(!S||S.stick?.id!==e.pointerId)return;
+   const s=S.stick;S.stick=null;
+   if(k==='pointerup'&&!s.drag&&!S.modal)tap(world(e));
+  });
+  // Cards support tap-tap and drag-release. Do not replace the pressed
+  // button during a drag, or a mobile browser will lose pointer capture.
+  const deckEl=$('roster52');
+  deckEl.onpointerdown=e=>{
+   const b=e.target.closest('[data-card]');
+   if(!b||!S||S.modal||S.stick||S.hand||e.button!==0)return;
+   S.hand={key:e.pointerId,id:b.dataset.card,b,x:e.clientX,y:e.clientY,moving:false};
+   b.setPointerCapture(e.pointerId);
+  };
+  deckEl.onpointermove=e=>{
+   const hand=S?.hand;
+   if(!hand||hand.key!==e.pointerId||S.modal)return;
+   if(!hand.moving&&Math.hypot(e.clientX-hand.x,e.clientY-hand.y)<9)return;
+   if(!hand.moving){
+    hand.moving=true;S.card=hand.id;S.site=-1;S.until=0;put('warn52','');
+    panelCards().forEach(b=>b.setAttribute('aria-pressed',b===hand.b));
+   }
+   const pt=world(e),k=target(pt);
+   hand.pt=pt;S.hover=k>=0&&!S.g.units[k]?k:-1;
+  };
+  for(const k of ['pointerup','pointercancel','lostpointercapture'])deckEl.addEventListener(k,e=>{
+   const hand=S?.hand;if(!hand||hand.key!==e.pointerId)return;
+   S.hand=null;if(!hand.moving)return;
+   const site=k==='pointerup'?target(world(e)):-1;
+   hand.b.dataset.swiped='1';
+   focus(-1);
+   if(site>=0&&!S.g.units[site]&&!S.modal)build(site,hand.id);
+  });
+  root.onclick=e=>{
+   const b=e.target.closest('button');if(!S||!b)return;
+   if(b.dataset.swiped||!root.contains(b))return;
+   if(S.modal&&!b.closest('#skyPop52'))return;
+   if(b.dataset.card)choose(b.dataset.card);else if(b.dataset.act)go(b.dataset.act);
+  };
+  root.querySelector('.aid52').onpointerenter=()=>{if(S)S.aimArea=true};
+  root.querySelector('.aid52').onpointerleave=()=>{if(S)S.aimArea=false};
+ }
+ function frame(t){
+  req=0;if(!S||S.modal)return;
+  const s=S,g=s.g;
+  const dt=s.prev?D.lim((t-s.prev)/1000,0,.05):0;
+  s.prev=t;s.acc+=dt*s.speed;
+  const down=(a,b)=>+(gameKeys.has(a)||gameKeys.has(b));
+  const d=s.stick?.drag?s.stick:{x:down('KeyD','ArrowRight')-down('KeyA','ArrowLeft'),y:down('KeyS','ArrowDown')-down('KeyW','ArrowUp')};
+  const axis=s.stick?.drag?{x:d.dx,y:d.dy}:d;
+  while(s.acc>=1/60&&!s.modal){s.acc-=1/60;g.tick(1/60,axis)}
+  if(!S)return;
+  hud();s.view.draw(s);
+  if(!s.modal)req=requestAnimationFrame(frame);
+ }
+ document.addEventListener('keydown',e=>{
+  if(!loadScreen.hidden)return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.code;
+  if(mode==='skypick'){
+   if(k==='Escape')toMenu();else if(/^Digit[123]$/.test(k))begin(Number(k.slice(-1))-1);
+   return;
+  }
+  if(!S)return;
+  if(['Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(k))e.preventDefault();
+  if(e.repeat)return;
+  if(S.modal){
+   if(k==='Escape'||k==='KeyP'){if(S.modal==='end')picker();else resume()}
+   else if(S.modal==='path'&&/^Digit[12]$/.test(k))go('path-'+(Number(k.slice(-1))-1));
+   else if(S.g.pick&&/^Digit[123]$/.test(k))go('pick-'+S.g.pick[Number(k.slice(-1))-1]);
+   return;
+  }
+  if(k==='Escape'&&(S.card||S.site>=0)){focus(-1);return}
+  if(k==='Enter'&&document.activeElement.tagName!=='BUTTON')go('send');
+  else if(/^Digit[1-6]$/.test(k)&&!S.g.units[S.site]){const id=choices()[Number(k.slice(5))-1];if(id)choose(id)}
+  else if(k==='Space')go('aid');
+  else if(k==='Escape'||k==='KeyP')open('pause');
+  else if(k==='KeyT')go('lock');else if(k==='KeyF')go('speed');else gameKeys.add(k);
+ });
+ document.addEventListener('keyup',e=>gameKeys.delete(e.code));
+ window.addEventListener('resize',()=>{if(S){clear();layout();S.view.draw(S)}});
+ function away(){if(S&&!S.modal)open('pause')}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)away()});
+ window.addEventListener('blur',away);
+ return {leave,switcher,picker,get active(){return S}};
 })();
 </script>
 </body></html>
