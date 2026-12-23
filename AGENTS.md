@@ -32,6 +32,7 @@ Vercel 生产环境 ──► www.pp9yy.cn（阿里云 DNS 的 CNAME 指向 Verc
 | `public/index.html` | 首页，三个板块：🎵 音乐、🎮 游戏 · 正式版、🧪 游戏 · 测试版（测试版卡片是虚线框） | **共享文件**，只在对应板块里增删自己的卡片（见 7.2） |
 | `public/music.html` | 音乐工具，依赖 `api/search`、`api/play`、`api/download` | yunxiong |
 | `public/jiuguo.html` + `public/jiuguo-assets/stable/` | 小游戏「9锅割草」**正式版**（轻量网页构建：页面 + 两个素材包 + 分曲音乐，文件名带内容哈希；第 2、3 关素材开局后才下载，配乐只预下载下一首） | yunxiong。**不要手改**，源码在 yunxiong 本地 `jiuguo-game`，`python3 tools/build.py web` 打包 |
+| `public/jiuguo-beta.html` + `public/jiuguo-assets/beta/` | 「9锅割草」**测试版**（战斗更新：口味反应、闪避、新圣物、精英词缀、墓碑指引；存档与正式版分开，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 `games/jiuguo-game`，`python3 tools/build.py web-beta` 打包 |
 | `api/jg_save.go` | 9锅割草云存档接口（Upstash Redis，Redis key 前缀 `jg:`） | yunxiong。不要读写 `jg:` 前缀的数据 |
 | `public/hotpot.html` + `public/hotpot-assets/` | 小游戏「9锅开涮」**正式版**（火锅食材合成，素材包 + 懒加载配乐，文件名带内容哈希） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
 | `public/hotpot-beta.html` + `public/hotpot-assets/beta/` | 「9锅开涮」**测试版**（下一版迭代，转正后删除） | yunxiong。**不要手改**，源码在 yunxiong 本地 |
