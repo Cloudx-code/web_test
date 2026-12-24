@@ -8,7 +8,7 @@
 <link rel="preload" as="image" href="roy-assets/phone.4acc88dd67.webp" media="(orientation:portrait)">
 <link rel="preload" as="image" href="roy-assets/cover.2d3fa94552.webp" media="(orientation:landscape)">
 <meta name="theme-color" content="#092542">
-<title>丧尸清道夫Roy v5.6 · 测试版</title>
+<title>丧尸清道夫Roy v5.7 · 测试版</title>
 <link rel="icon" href="data:,">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;touch-action:none}
 :root{--ink:#081e39;--cream:#fff7da;--sun:#ffda31;--gutter:clamp(12px,3.1vmin,42px);--safe:max(var(--gutter),env(safe-area-inset-top));--base:max(var(--gutter),env(safe-area-inset-bottom));--side:max(var(--gutter),env(safe-area-inset-right),env(safe-area-inset-left));--orb:clamp(42px,6.5vmin,70px)}
@@ -1111,6 +1111,25 @@ h2{font-size:2.06em;line-height:1.1;letter-spacing:.05em;-webkit-text-stroke:.04
 #sky52 .card52 img{-webkit-user-drag:none}
 @media(prefers-reduced-motion:reduce){#sky52 .meter52{transition:none}}
 
+#board52,#roster52{touch-action:none}
+#sky52 button{min-height:40px;min-width:40px}
+#sky52 .meter52{min-height:max(2.92em,40px)}
+/* Make room for the upper bends on the bay and night maps. */
+#sky52.ridge52 .meter52{max-width:min(27%,calc(78% - max(30em,274px)));min-width:0;white-space:normal;line-height:1.18}
+#sky52.ridge52 :is(#note52,#warn52){font-size:1em;padding-block:.1em}
+#sky52 .actions52 button{min-height:max(3.05em,40px)}
+#sky52 .out52{min-width:max(3.1em,40px)}
+#sky52 #roster52{min-width:0}
+#sky52 .tabs52{display:flex;gap:.24em}
+#sky52 .tabs52 button{height:max(4.05em,40px);width:4.9em}
+#sky52.compact52 .tabs52 button{width:40px}
+#sky52.compact52 .tabs52{gap:1px}
+#sky52.compact52 #roster52{gap:1px;padding:.31em 2px}
+#sky52.compact52 .pilot52{gap:3px}
+#sky52.compact52 .pilot52 button{width:40px}
+#sky52.compact52 .send52{width:68px}
+#sky52.compact52 .skyBot52{gap:3px}
+
 .meter.hp53:after{content:"";position:absolute;top:0;bottom:0;left:85%;width:2px;background:linear-gradient(#ffea6d 30%,transparent 30% 70%,#ffea6d 70%);pointer-events:none}
 #dialog.surfHelp .instructions{gap:.51em}
 #dialog.surfHelp .instructions div{line-height:1.43}
@@ -1313,25 +1332,6 @@ h2{font-size:2.06em;line-height:1.1;letter-spacing:.05em;-webkit-text-stroke:.04
 }
 /* Mobile hit targets and the loading screen. */
 button,input{min-width:40px;min-height:40px}
-#board52,#roster52{touch-action:none}
-#sky52 button{min-height:40px;min-width:40px}
-#sky52 .meter52{min-height:max(2.92em,40px)}
-/* Make room for the upper bends on the bay and night maps. */
-#sky52.ridge52 .meter52{max-width:min(27%,calc(78% - max(30em,274px)));min-width:0;white-space:normal;line-height:1.18}
-#sky52.ridge52 :is(#note52,#warn52){font-size:1em;padding-block:.1em}
-#sky52 .actions52 button{min-height:max(3.05em,40px)}
-#sky52 .out52{min-width:max(3.1em,40px)}
-#sky52 #roster52{min-width:0}
-#sky52 .tabs52{display:flex;gap:.24em}
-#sky52 .tabs52 button{height:max(4.05em,40px);width:4.9em}
-#sky52.compact52 .tabs52 button{width:40px}
-#sky52.compact52 .tabs52{gap:1px}
-#sky52.compact52 #roster52{gap:1px;padding:.31em 2px}
-#sky52.compact52 .pilot52{gap:3px}
-#sky52.compact52 .pilot52 button{width:40px}
-#sky52.compact52 .send52{width:68px}
-#sky52.compact52 .skyBot52{gap:3px}
-
 .tool50{min-height:max(2.96em,40px)}
 #dialog .orb{z-index:2}
 #overlay{overflow-y:auto;align-items:safe center;overscroll-behavior:contain}
@@ -1470,7 +1470,7 @@ button,input{min-width:40px;min-height:40px}
   <button class="orb" id="full" aria-label="切换全屏" title="切换全屏" hidden><svg><use href="#i-full"/></svg></button>
  </div>
  <div id="homeWallet"><svg><use href="#i-coin"/></svg><span id="wallet">0</span></div>
- <small id="version">v5.6 · 测试版</small>
+ <small id="version">v5.7 · 测试版</small>
  <div id="record" hidden><svg><use href="#i-trophy"/></svg><span></span></div>
  <h1><img id="logo" alt="丧尸清道夫Roy" draggable="false"></h1>
  <div id="launch"><button id="start" class="primary" disabled><svg><use href="#i-play"/></svg><span>正在加载</span></button><button class="secondary" id="store" disabled><svg><use href="#i-shop"/></svg>商城</button></div>
@@ -13179,7 +13179,7 @@ const draft50=(()=>{
 const skyData=(()=>{
  const spec=(name,skill,cost,r,delay,dmg,tint,tip,cap)=>({name,skill,cost,r,delay,dmg,tint,tip,cap});
  const units={
-  coco:spec('青椰连射塔','连射',80,228,.27,11,'#89f571','优先扫射快要漏掉的丧尸。','每 4 轮射出一颗三倍伤害的金弹'),
+  coco:spec('青椰连射塔','连射',80,228,.27,13,'#89f571','优先扫射快要漏掉的丧尸。','每 4 轮射出一颗三倍伤害的金弹'),
   pulp:spec('菠萝重炮','范围',115,274,1.75,58,'#ffc03c','爆炸穿透重甲，中心伤害最高。','爆炸半径扩大至 155'),
   snow:spec('冰晶塔','减速',85,211,1.45,18,'#7aeaff','冰环降低周围敌人 42% 移速，持续 2 秒。','每 3 轮额外冰封 0.8 秒'),
   arc:spec('雷鸣塔','连锁',130,234,1.07,31,'#df9bff','电弧弹跳 4 个目标，击中减速敌人增伤 40%。','连锁增至 6 个目标'),
@@ -13225,7 +13225,7 @@ const skyData=(()=>{
 // ramps and bridges. Polygons describe lawns between the tracks.
 function skyMaps(){
  return [
-  {name:'灯塔湾',pic:'lagoon',style:'单线回环',summary:'丧尸绕过山脊，沿溪谷冲上木桥。',boss:'crab',bossName:'椰壳巨蟹',bossSkill:'巨钳合拢时减伤',funds:220,waves:8,spawn:[828,578],
+  {name:'灯塔湾',pic:'lagoon',style:'单线回环',summary:'丧尸绕过山脊，沿溪谷冲上木桥。',boss:'crab',bossName:'椰壳巨蟹',bossSkill:'巨钳合拢时减伤',funds:220,sizes:[22,29,33,40,46,44,48,56,61,58,66,76],spawn:[828,578],
    lanes:[[[96,354],[103,372],[139,383],[181,384],[225,373],[289,339],[364,302],[409,272],[430,245],[434,202],[445,174],[476,151],[551,126],[612,116],[676,127],[721,141],[736,160],[730,183],[713,210],[722,230],[770,248],[860,266],[908,284],[936,306],[947,331],[938,358],[917,379],[916,395],[935,413],[994,430],[1091,447],[1126,458],[1136,485],[1167,501],[1225,511],[1288,506],[1384,491],[1428,490],[1474,501],[1513,520],[1536,545],[1542,580],[1528,613],[1505,633],[1452,651],[1394,661],[1329,656],[1217,634],[1167,630],[1114,634],[1071,647],[1043,665],[1017,700],[989,718],[957,724],[879,718],[779,712],[664,730],[594,728],[526,735],[458,753],[379,779],[299,783],[222,778],[167,763],[121,739],[99,713],[96,682],[109,653],[135,632],[179,611],[226,601],[267,602],[290,612],[302,630],[292,646]]],
    slots:[[307,261,2],[340,402,2],[487,441,2],[789,345,2],[1049,350,1],[1151,306,1],
     [895,508,1],[1268,461,2],[1434,442,1],[1317,587,1],[1150,727,0],
@@ -13237,7 +13237,7 @@ function skyMaps(){
    holes:[[883,540,957,474,1055,477,1129,582,977,603,907,602]],
    falls:[[912,40,927,158]],water:[[281,41],[1114,864],[1472,843],[754,835]],beacon:[1613,43]},
 
-  {name:'稻香水车谷',pic:'milltrail',style:'双口合流',summary:'两处山洞同时出怪，在石桥前合流。',boss:'jelly',bossName:'水母女王',bossSkill:'受伤时孵化疾跑丧尸',funds:245,waves:9,spawn:[803,446],
+  {name:'稻香水车谷',pic:'milltrail',style:'双口合流',summary:'两处山洞同时出怪，在石桥前合流。',boss:'jelly',bossName:'水母女王',bossSkill:'受伤时孵化疾跑丧尸',funds:245,sizes:[24,30,36,42,49,48,52,60,66,62,68,73,78,86],spawn:[803,446],
    lanes:[[[1558,174],[1532,198],[1485,206],[1382,219],[1340,236],[1319,253],[1316,270],[1326,287],[1349,306],[1355,326],[1340,345],[1314,355],[1222,369],[1176,391],[1140,418]],
     [[1588,494],[1560,521],[1512,521],[1456,515],[1401,519],[1340,540],[1299,549],[1250,548],[1206,535],[1174,514],[1149,489]]].map(v=>v.concat([[1124,444],[1113,417],[1121,392],[1142,368],[1147,351],[1131,336],[1086,319],[1054,316],[966,334],[923,333],[887,325],[837,298],[790,270],[744,252],[694,253],[613,289],[578,292],[443,290],[308,283],[217,287],[148,303],[94,325],[56,357],[37,390],[33,423],[51,455],[84,494],[133,525],[194,553],[291,573],[347,578],[425,575],[589,559],[651,559],[707,571],[750,601],[737,662],[704,702],[660,720],[562,716],[523,726],[463,752],[417,762],[306,749],[252,755],[198,770],[125,804]])),
    slots:[[1408,298,2],[1217,319,2],[1285,459,2],[1468,584,2],[1005,468,1],[805,423,1],[837,251,2],
@@ -13246,7 +13246,7 @@ function skyMaps(){
      [810,267,830,215,927,250,1005,317,1441,201,1550,251,1351,463,1320,520,1065,399],
      [72,754,354,594,641,580,569,681,438,750,219,763],[1439,602,1335,552,1403,541,1556,542,1523,602]],
    holes:[[866,469,933,456,978,552,850,555]],falls:[[348,197,359,219]],water:[[441,223],[521,854],[142,897]]},
-  {name:'月影海盗港',pic:'lantern',style:'双线夜战',summary:'船长走吊桥，留一队人守住下方河湾。',boss:'captain',bossName:'巨型船长',bossSkill:'擂鼓令两路敌人加速',funds:315,waves:10,spawn:[423,454],
+  {name:'月影海盗港',pic:'lantern',style:'双线夜战',summary:'船长走吊桥，留一队人守住下方河湾。',boss:'captain',bossName:'巨型船长',bossSkill:'擂鼓令两路敌人加速',funds:315,sizes:[26,32,38,44,52,50,56,64,70,66,72,76,82,80,90,98],spawn:[423,454],
    lanes:[
     [[181,231],[229,304],[287,299],[392,306],[436,293],[455,273],[513,176],[567,156],[620,147],[694,155],[775,182],[855,203],[920,207],[963,200],[988,184],[995,164],[963,146],[944,125],[952,105],[994,84],[1083,64],[1179,59],[1266,71],[1330,96],[1360,118],[1364,145],[1344,171],[1312,188],[1248,203],[1145,228],[1148,247],[1204,291],[1267,317],[1323,329],[1371,324],[1425,307],[1494,326],[1543,357],[1557,390],[1542,413],[1506,430],[1452,447],[1420,467],[1417,489],[1440,532],[1436,552]],
     [[181,231],[219,306],[183,325],[153,350],[142,382],[159,414],[193,435],[252,451],[291,469],[309,490],[300,510],[265,523],[185,551],[145,571],[124,603],[128,630],[156,662],[204,677],[251,684],[344,671],[393,679],[417,705],[419,737],[436,757],[472,772],[523,778],[574,773],[618,759],[635,738],[615,694],[620,672],[648,657],[689,651],[734,657],[830,700],[900,685],[934,684],[1002,699],[1053,692],[1091,667],[1107,638],[1099,590],[1107,564],[1138,534],[1189,517],[1250,507],[1302,513],[1378,557]]
@@ -13324,71 +13324,74 @@ const skyFort=(()=>{
  const {units,foes,towers,buddies}=skyData;
  const tactics=['最前','强敌','密集'];
  for(const m of levels){
+  m.waves=m.sizes.length;
+  m.drops=[3,7,m.waves-2];
   m.paths=m.lanes.map(route);
   m.end=m.paths[0].read(Infinity);
   m.pads=m.slots.map(([x,y,z],i)=>({x,y,z,i}));
  }
  const range=(spec,pad,lv=1)=>Math.round((spec.r+(lv-1)*12)*(1+.10*pad.z));
  const maxHp=12;
- const pages=[
-  ['沙滩先锋','碎步试探，先守一个弯道','zzzzzzzzzzzz'],
-  ['冲刺小队','疾跑丧尸擅长从空隙突破','zzzrrzzrrzzzrrzzr'],
-  ['泳圈肉盾','泳圈会挡住前三次轻击','bzzrzzbzzrbzzzzrrb'],
-  ['铁甲突击','重装减伤，试试重炮或九锅','hzzrzzhrrbzzrzhzzrrzhzz'],
-  ['孢子大军','孢子倒下时分裂出两只小怪','szsrzzbrsshrzzsrzzbrrs'],
-  ['百米接力','红头巾会为附近的同伴提速','arrrbzshazrrrsrzsharrrszz'],
-  ['重装纵队','装甲抱团，破甲后集中输出','hhsbzshrzrhbhssrrahrbhzsrh'],
-  ['暗夜疾行','领跑者混入孢子大军','arrssarbhraazrssahrbhsrzsarrr'],
-  ['双线围攻','疾跑与重装交替突围','bshaarrhrbsahrrsrrbhhasrraszha'],
+ // Each space starts a new pack. Read the pattern repeatedly within
+ // that pack, so both roads keep their own defenders busy.
+ const waves=[
+  ['沙滩先锋','先守弯道，留一点齿轮补塔','zzzz zzzzzz zzzz'],
+  ['冲刺小队','慢队之间夹着疾跑，留人收尾','zzzzzr rrzrz zzrzzr'],
+  ['泳圈开路','泳圈挡前三次轻击，重炮能穿透','bzzzzz rzrbzzz zzzrrzz'],
+  ['铁甲突击','重装先行，用重炮或九锅破甲','hzzzzrz bzzrzzr hrzzzzz rzrzz'],
+  ['孢子潮','孢子倒下会分裂，留好范围伤害','szzrz szbzrz zzzsz rrszz'],
+  ['百米接力','领跑者会提速，优先拦截红头巾','arrrzb hbzzrz arzrzr rrshzzb'],
+  ['铁桶阵','前排挡子弹，留一座塔清后排','hzbzzrz szrzr bzzbhzr hzzrzs'],
+  ['回头浪','第一批冲锋过去，还有第二批','rrarz szzszz bzzhzz rzarrz'],
+  ['孢子雨','先减速，等它们分裂再用应援','sbzzs rzazhz srzszr bhzzrz szzrz'],
+  ['铁甲长队','重装身后有疾跑，先破甲再控场','hhzzbrz rzrsaz hbzzhzr bzsrrz harzzs'],
+  ['潮汐冲锋','领跑者压阵，提前留好减速','arrzbr hszbzz rrsarr bzzhzr arzrsz'],
+  ['救生圈阵','泳圈掩护孢子，注意末尾重装','bbzszr hrzzrr bszzsa arzrzh hzbhszr'],
+  ['断桥追击','快慢队交错，别把应援全用在前排','arrrzh hbszrz rrszarh bhzzsh hsarzr'],
+  ['铁甲护送','破甲留给重装，减速留给红头巾','hbhrzzs shzrzb arhbsz hzsrhs brrahz sahrzz'],
+  ['双线决堤','两路末尾都有快怪，给终点留火力','arrzhs hbrszr sbrhaz abrshz hrzhsr arrrhb']
+ ];
+ const escorts=[
+  'hbzzrs rzhszr arrrzz bzhzzs srrhzz',
+  'brhzsr arszzh hsbrrz rzrssa hbzhzr arsrrz',
+  'hbrzrs arrhzs srbzhs hzarrr brzhsr shrahz'
  ];
  function plan(m,n){
-  const i=levels.indexOf(m),last=n===m.waves;
-  const [name,tip,line]=last?[m.bossName,m.bossSkill,[
-   'hzzrhzXzzbsrahrzrrsssbrzzzh','asrbzhXrrzrbhzzsrarzshsrrbzzh','harrsbhXrsharzhssbhrrarhsrabhsrh'
-  ][i]]:pages[n-1];
-  // Keep each map's original cast of enemies, with reinforcements between
-  // packs. The two columns use separate roads even when both open together.
-  const cross=m.paths.length>1,stage=(n-1)/(m.waves-1);
-  const column=last?['rzhbrazs','rbsrazrh','brharsah'][i]:
-   ['zzzz','rzrz','rzzb','rhzr','rzsz','zraz','rbhs','arzs','rrbh'][n-1];
-  const count=Math.round(line.length*([.25,.27,.26][i]+.15*stage));
-  const groups=[];
-  // Distribute the extra pressure across the wave, not just at the tail.
-  for(let j=0,k=0;j<line.length;j++){
-   groups.push(line[j]);
-   if(k<count&&(j+1)*count>=line.length*(k+1)){
-    groups.push(column[k%column.length]);k++;
+  const i=levels.indexOf(m),last=n===m.waves,stage=(n-1)/(m.waves-1);
+  const [name,hint,line]=last?[m.bossName,m.bossSkill,escorts[i]]:waves[n-1];
+  const tip=n===1?['先守弯道，留一点齿轮补塔','两路在桥前合流，试试范围攻击','岔路先铺冰晶，再用雷鸣连锁'][i]:hint;
+  const packs=line.split(' '),total=m.sizes[n-1],q=[],lanes=m.paths.map(()=>0);
+  // On the introductory map the crab waits until half the horde has entered.
+  // The captain always uses the upper bridge. Start successive packs on
+  // alternating lanes to keep fast and armoured escorts on both routes.
+  const bossAt=Math.floor(total*(i===0?.52:.24)),cross=lanes.length===2;
+  let t=.24;
+  for(let p=0;p<packs.length;p++){
+   const set=packs[p],end=Math.round(total*(p+1)/packs.length);
+   if(p)t+=.78+(p%2)*.42+(cross&&n<=4?.68:0);
+   for(let k=0;q.length<end;k++){
+    const j=q.length,boss=last&&j===bossAt;
+    const type=boss?'X':set[k%set.length];
+    const lane=!cross||(boss&&i===2)?0:(k+p+n-1)%2;
+    lanes[lane]++;
+    q.push({at:t,lane,type,pack:p+1});
+    const gap=type==='h'?.35:type==='r'?.205:.272;
+    t+=boss?.54:(cross?(k%2===0?.085:gap*1.18):gap)*(1-.14*stage);
    }
   }
-  // Give runners a head start, then release the armour behind them.
-  // Forked roads get a fast lead on both sides and alternating reserves.
-  if(n>=4)for(let j=0;j<groups.length-4;j+=12){
-   for(let k=j;k<j+(cross?2:1);k++){
-    const at=groups.indexOf('r',k+1);
-    if(at>k&&at<j+10&&groups[k]!=='X'&&groups[k]!=='r')[groups[k],groups[at]]=[groups[at],groups[k]];
-   }
-  }
-  const q=[];let t=.24;
+  // An extra body should not buy another tower. Give each wave a gear
+  // budget, then apportion it by enemy weight, preserving integer payouts.
   const price=c=>c==='X'?0:foes[c][4];
-  const payout=[...line].reduce((x,c)=>x+price(c),0)*([1.195,1.215,1.285][i]+.045*stage);
-  const scale=payout/groups.reduce((x,c)=>x+price(c),0);
-  let bank=0,paid=0;
-  for(let j=0;j<groups.length;j++){
-   const type=groups[j],lane=!cross||type==='X'&&i===2?0:(j+n-1)%2;
-   bank+=price(type)*scale;
-   const pay=type==='X'?45:Math.round(bank)-paid;
-   if(type!=='X')paid+=pay;
-   q.push({at:t,lane,type,pay});
-   // Burst, breathe, burst. Keep same-road traffic spaced apart. On two
-   // roads one wave can attack both entrances within a tenth of a second.
-   const step=type==='X'?.84:type==='h'?.53:type==='r'?.315:.44;
-   const f=j%8;
-   const gap=cross?(f%2===0?.09:step*1.39):step*(f<3?.82:1);
-   const sprint=n>=4&&j%12===(cross?1:0)&&type==='r';
-   t+=((sprint?.61:f===7?.24:0)+gap)*(1-.105*stage-.027*i);
+  const budget=Math.round((66+111*stage)*(1+.06*i)+(i===2&&n<=4?22:0));
+  const weight=q.reduce((sum,e)=>sum+price(e.type),0);
+  let used=0,paid=0;
+  for(const e of q){
+   if(e.type==='X'){e.pay=45;continue}
+   used+=price(e.type);
+   const target=Math.round(budget*used/weight);
+   e.pay=target-paid;paid=target;
   }
-  const lanes=m.paths.map((_,k)=>q.filter(v=>v.lane===k).length);
-  return {name,tip,q,last,lanes};
+  return {name,tip,q,last,lanes,packs:packs.length};
  }
  const offers={
   repair:['紧急维修','椰子号恢复 4 点耐久，再领 45 齿轮','box'],
@@ -13447,10 +13450,10 @@ const skyFort=(()=>{
   }
   finishWave(){
    if(this.wave===this.map.waves){this.end(true);return}
-   const reward=40+this.wave*2;
+   const reward=38+this.wave;
    this.cash+=reward;this.phase='prep';this.rest=10;
    this.emit('clear',reward);
-   if(this.wave===3||this.wave===6){
+   if(this.map.drops.includes(this.wave)){
     let pool=['hot','sync','pulse','sight','stun'].filter(id=>!this.loot.includes(id));
     if(!this.units.some(u=>u?.spec.buddy)&&pool.length>=3)pool=pool.filter(k=>k!=='sync');
     if(!this.units.some(u=>u?.id==='snow')&&pool.length>=3)pool=pool.filter(k=>k!=='stun');
@@ -13542,10 +13545,14 @@ const skyFort=(()=>{
   aid(u){return near(this.p,u,this.haste>0?360:215)?this.haste>0?.75:.15:0}
   spawn(type,lane,d=0,scale=1){
    const boss=type==='X',path=this.map.paths[lane];
-   const cfg=boss?[this.map.bossName,5,[3620,5700,6170][this.idx],74,45,maxHp]:foes[type];
-   const w=Math.max(0,this.wave-1),stage=w/(this.map.waves-1);
+   const cfg=boss?[this.map.bossName,5,[5410,7470,8150][this.idx],74,45,maxHp]:foes[type];
+   // Enemy strength follows campaign progress rather than raw wave count.
+   const stage=Math.max(0,this.wave-1)/(this.map.waves-1);
+   const w=stage*(7+this.idx);
    const bulk=type==='h'||type==='b'?1.055+.17*stage:1.019+.116*stage;
-   const hp=Math.round(cfg[2]*scale*(boss?1:(1+.22*w+.014*w*w)*(1+this.idx*.07)*bulk));
+   const body=mix([.91,.68,.62][this.idx],[1.34,1.34,1.21][this.idx],stage)
+    +[.10,.19,.025][this.idx]*4*stage*(1-stage);
+   const hp=Math.round(cfg[2]*scale*(boss?1:(1+.22*w+.014*w*w)*(1+this.idx*.07)*bulk*body));
    const speed=boss?[.98,.90,.69][this.idx]:[1.01,.93,.697][this.idx]*(1+.082*stage);
    const e={type,lane,no:this.count++,path,d,name:cfg[0],k:cfg[1],hp,max:hp,v:cfg[3]*speed,pay:cfg[4],cost:cfg[5],
     boss,flash:0,born:this.t,frost:0,freeze:0,net:0,tag:0,weak:0,skin:type==='b'?3:0,armor:type==='h',step:0,
@@ -13633,7 +13640,7 @@ const skyFort=(()=>{
       this.hurt(e,u.spec.dmg*(1+.66*(u.level-1))*(this.loot.includes('hot')?1.18:1),u);
       this.emit('block',a);
      }
-     a.life-=dt*(e.type==='h'?65:31)*(1+.065*this.wave);
+     a.life-=dt*(e.type==='h'?65:31)*(1+.04*this.wave);
      if(a.life<=0){a.wake=t+4.2;a.target=null;this.emit('rest',a)}
     }else if(!e)a.life=Math.min(this.maxGuard(u),a.life+dt*14);
    }
@@ -13731,7 +13738,7 @@ const skyFort=(()=>{
       // Keep the centre at full strength. Runners at the edge can survive
       // the blast, making slows, snares and a finisher worth their slots.
       const fall=lim((Math.sqrt(metric(e,f))/s.splash-.32)/.68,0,1);
-      this.hurt(f,s.dmg*(1-.34*fall),s.u,true,f===e?s:null);
+      this.hurt(f,s.dmg*(f===e?1:.86-.43*fall),s.u,true,f===e?s:null);
      }
     }else this.hurt(e,s.dmg,s.u,false,s);
    }
@@ -14429,7 +14436,7 @@ const skyUI=(()=>{
     '<div class="info"><div><strong>'+m.name+'</strong><small>'+m.style+'</small></div><span>'+m.summary+'</span><em>'+icon('play')+'守住 '+m.waves+' 波</em></div></button>').join('');
   modal('<button class="orb" id="close" aria-label="返回首页">'+icon('close')+'</button><h2 class="sr" id="dialogTitle">塔防选关</h2>'+switcher('defense')+
    '<p>5 种塔　·　'+buddies.length+' 位伙伴可重复派驻　·　局内升级</p><div class="districts">'+cards+'</div><p class="guide52" id="hint52">'+
-    (innerHeight>innerWidth?'本模式横屏游玩，开局后请将手机横过来。':'点空地建塔，拖动 Roy 为附近的防线加速。')+'</p>','stages skyPicker');
+    '横屏布阵，点顶部波次查看来敌和空投。'+'</p>','stages skyPicker');
   $('close').onclick=toMenu;
   for(const id of ['adventure','endless'])$(id).onclick=()=>{endless=id==='endless';stages()};
   document.querySelectorAll('[data-isle]').forEach(b=>b.onclick=()=>begin(+b.dataset.isle));
@@ -14572,7 +14579,7 @@ const skyUI=(()=>{
   const btn=root.querySelector('.send52'),n=g.enemies.length+g.queue.length;
   btn.classList.toggle('busy',!prep);
   const title=prep?(!g.wave?'开始防守':'提前开波'):'剩余 '+n;
-  const info=prep?(g.wave?Math.ceil(g.rest)+'s · '+g.next.q.length+' 只':'首波 '+g.next.q.length+' 只'):(top?'首领来袭':'查看敌情');
+  const info=prep?(g.wave?Math.ceil(g.rest)+'s · '+g.next.q.length+' 只':'首波 '+g.next.q.length+' 只'):(top?'首领来袭':g.queue.length?'第 '+(g.cur.q[g.cur.q.length-g.queue.length-1]?.pack||1)+'/'+g.cur.packs+' 批':'清理余敌');
   if(btn.firstChild.textContent!==title)btn.firstChild.textContent=title;
   if(btn.lastChild.textContent!==info)btn.lastChild.textContent=info;
   put('aidText52',g.haste>0?'增援 '+Math.ceil(g.haste)+'s':g.charge?'应援 '+Math.ceil(g.charge)+'s':'乘浪应援');
@@ -14589,7 +14596,7 @@ const skyUI=(()=>{
     u.level===3?u.spec.cap:u.level===2?'升至 3 级 · '+u.spec.cap:u.spec.tip):
    card?units[card].name+'  ·  '+units[card].tip+'点 ＋ 部署':pad?
    (pad.z?'高差加成 · 射程 +'+pad.z*10+'%　':'')+'点下方卡片驻防，再点塔位取消':
-   prep?(!g.wave?S.tab?'伙伴可重复派驻，点场上伙伴升级，3 级选分支':g.units.some(Boolean)?'首波前可全额撤回  ·  拖动 Roy 为附近友军加速':'先点路边 ＋ 再选塔或伙伴，守住椰子号':g.next.tip+'  ·  提前开波 +'+Math.ceil(g.rest)+' 齿轮'):'';
+   prep?(!g.wave?S.tab?'伙伴可重复派驻，点场上伙伴升级，3 级选分支':g.units.some(Boolean)?'首波前可全额撤回  ·  拖动 Roy 为附近友军加速':(g.idx===2?'岔口放冰晶，雷鸣打连锁':'先点路边 ＋ 再选塔或伙伴，守住椰子号'):g.next.tip+'  ·  提前开波 +'+Math.ceil(g.rest)+' 齿轮'):'';
   put('note52',hint);
   if(S.until&&performance.now()>=S.until){S.until=0;put('warn52','')}
   const ridge=top&&g.boss.y<218&&!hint?(g.boss.x<825?1:-1):0;
@@ -14604,17 +14611,17 @@ const skyUI=(()=>{
   const s=S,g=s.g,m=g.map;let title='',body='',foot='';
   if(kind==='pause'){
    title=m.name+' · 暂停';
-   body='<p>第 '+Math.max(1,g.wave)+' / '+m.waves+' 波　·　击杀 '+g.kills+'　·　耐久 '+g.hp+'/12</p>'+
-    report(g)+'<p>空投补给　'+(g.crates.map(k=>offers[k][0]).join(' · ')||'第 3、6 波后送达')+'</p>';
+   body='<p>第 '+(g.wave+Number(g.phase==='prep'))+' / '+m.waves+' 波　·　击杀 '+g.kills+'　·　耐久 '+g.hp+'/12</p>'+
+    report(g)+'<p>空投补给　'+(g.crates.map(k=>offers[k][0]).join(' · ')||'第 '+m.drops.join('、')+' 波后送达')+'</p>';
    foot=btn('resume','继续防守','yellow52')+btn('sound',icon(muted?'off':'on')+(muted?'声音关':'声音开'))+btn('retry','重新开始')+btn('levels','更换关卡')+btn('home','返回首页');
   }else if(kind==='help'){
    title='守住椰子号';
    body='<div class="manual52">'+[
-    ['tower','点 ＋ 布阵，也可拖卡片到 ＋ 预览射程。高处射程更远。点已建单位升级、改目标或出售，点救援站调集结旗。'],
+    ['tower','点顶部波次查看来敌，点 ＋ 布阵，也可拖卡片预览射程。高处射程更远。点已建单位升级、改目标或出售，点救援站调集结旗。'],
     ['star','伙伴不限人数，可重复派驻。每个塔位从 1 级开始，用本局齿轮升级，3 级二选一。首波前出售全退，之后退 75%。'],
     ['wave','拖动或用方向键移动 Roy，附近友军攻速 +15%。乘浪应援震退小怪，6 秒内附近攻速 +75%。'],
     ['fan','自动锁敌时点地面移动。切到手动后，拖动调整朝向，点地面瞄准。点敌人可优先射击。'],
-    ['heart','漏怪会扣耐久，首领闯入直接失败。耐久剩 7 点得两星，满耐久得三星。点顶部波次查看敌情。']
+    ['heart','漏怪会扣耐久，首领闯入直接失败。耐久剩 7 点得两星，满耐久得三星。提前开波有齿轮奖励。']
    ].map(([a,b])=>'<p>'+icon(a)+'<span>'+b+'</span></p>').join('')+'</div>';
    foot=btn('resume','知道了','yellow52');
   }else if(kind==='inspect'){
@@ -14622,10 +14629,13 @@ const skyUI=(()=>{
    const types=[...new Set(plan.q.map(x=>x.type))];
    title='第 '+(g.wave+Number(prep))+' 波 · '+plan.name;
    const lanes=plan.lanes.length===2?'上路 '+plan.lanes[0]+' 只 · 下路 '+plan.lanes[1]+' 只':'单线 '+plan.q.length+' 只';
-   body='<p><b>'+lanes+'</b>　'+plan.tip+'</p><div class="list52">'+types.map(type=>{
+   const wave=g.wave+Number(prep),drop=m.drops.includes(wave);
+   const ahead=plan.last?null:prep?D.plan(m,wave+1):g.next;
+   const forecast=ahead?'下一波 · '+ahead.name+' '+ahead.q.length+' 只':'最后一波 · 守住椰子号';
+   body='<p><b>'+lanes+'</b>　'+plan.packs+' 批'+(plan.lanes.length>1?'共 '+plan.q.length+' 只':'')+'</p><div class="list52">'+types.map(type=>{
     const e=D.foes[type],v=plan.q.filter(f=>f.type===type).length;
     return '<div><strong>'+(e?.[0]||m.bossName)+'</strong> × '+v+'</div>';
-   }).join('')+'</div><p>'+(g.next&&!prep?'下一波 · '+g.next.name+'　'+g.next.tip:'注意首领　'+m.bossName+' · '+m.bossSkill)+'</p>';
+   }).join('')+'</div><p>'+plan.tip+'</p><p><b>'+(drop?'守住有空投　':'')+forecast+'</b></p>';
    foot=btn('resume','返回战场','yellow52');
   }else if(kind==='path'){
    const u=g.units[s.site],sp=u.spec,price=sp.prices[2],ok=g.cash>=price;
