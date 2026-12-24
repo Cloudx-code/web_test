@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, maximum-scale=1">
+<meta name="theme-color" content="#08252a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308252a'/%3E%3Cpath fill='%23ffc84a' d='M9 11h16l13 21-13 21H9l14-21zm22 0h12l13 21-13 21H31l14-21z'/%3E%3C/svg%3E">
+<title>丧尸清道夫 ROY · 离岛行动 | 3D 测试版</title>
+<script>
+window.PP_CHANNEL='beta';
+window.ldGateFail=function(message){
+ const gate=document.getElementById('bootGate');
+ gate.hidden=false;gate.dataset.failed='1';
+ gate.querySelector('span').textContent=message;
+ gate.querySelector('progress').hidden=true;
+ gate.querySelector('button').hidden=false;
+};
+window.ldTimer=setTimeout(()=>ldGateFail('载入超时，请检查网络连接。'),35000);
+window.addEventListener('error',ev=>{
+ if(ev.target instanceof HTMLImageElement&&ev.target.closest('#home'))ldGateFail('封面下载失败，请检查网络。');
+ else if(ev.target instanceof HTMLScriptElement)ldGateFail('游戏程序载入失败，请检查网络。');
+ else if(ev.message)ldGateFail('游戏运行出错，'+ev.message.slice(0,95));
+},true);
+window.addEventListener('unhandledrejection',ev=>ldGateFail('游戏运行出错，'+String(ev.reason?.message||ev.reason).slice(0,95)));
+window.ldReady=()=>{
+ const gate=document.getElementById('bootGate');
+ Promise.all(Array.from(document.querySelectorAll('#home img'),im=>im.decode())).then(()=>{
+   clearTimeout(window.ldTimer);
+   if(!gate.dataset.failed){gate.hidden=true;document.getElementById('frame').inert=false}
+ },()=>ldGateFail('封面下载失败，请检查网络。'))
+};
+</script>
+<link rel="preload" as="image" href="/lidao-assets/night.054e5f3fe8bb.webp">
+<link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
+<script defer src="/pp-wallet.js"></script>
+<script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
+<script defer src="/lidao-assets/mission.01054c4d00c5.js"></script>
+<style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+:root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
+#frame{position:absolute;inset:0 auto auto 0;transform-origin:0 0;overflow:hidden;isolation:isolate;background:#09242b;--pad:1.72rem;--gap:1.12rem}
+[hidden]{display:none!important}
+section,#loading,#error,#arena,#world,#overlay,#damage,.bg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+canvas,img{display:block;-webkit-user-drag:none}
+button,.plate,.square,.lesson b,.lesson small,header,footer,.edition,.edgeTools,#pairHint,#spin,#count,#status .vitals>div:first-child,#rightbar,.guideWords .power,#ammo,#mission,#runningBuff,#goal,#badge{display:flex;align-items:center}
+button{font:inherit;font-weight:800;justify-content:center;gap:.54em;color:inherit;border:0;background:none;cursor:pointer;transition:filter .14s,transform .14s,background-color .14s;white-space:nowrap;position:relative}
+button>*{pointer-events:none}
+button:disabled{opacity:.6;pointer-events:none}
+button:active{transform:scale(.95);filter:brightness(1.24)}
+button:focus-visible{outline:.13rem solid #fff;outline-offset:.14rem}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.17);color:#fff}button.yellow:hover{color:#132224}}
+.ico{width:1.22em;height:1.22em;flex-shrink:0;stroke-width:2;vertical-align:middle;fill:none}
+h1,h2,.yellow,.plate,#weaponTitle strong,#goal,#toast{font-weight:900}
+h1{font-size:1.97rem;letter-spacing:.018em;line-height:1.19}
+h2{font-size:1.67rem;line-height:1.25}
+p{line-height:1.62;color:#cae0dc}
+b,kbd,strong{font-variant-numeric:tabular-nums}
+.yellow{background:linear-gradient(168deg,#ffe28a 1%,#ffc745 37%,#ffad28 95%);color:#192428;border-radius:.42rem;box-shadow:inset 0 .15rem #fff2b1,0 .244rem #af5f12,0 .48rem 1.65rem #08181c70}
+.yellow .ico{stroke-width:2.8}
+.plate,.square,#minimap{border:.092rem solid #cee6dc70;background:linear-gradient(150deg,#13323bec,#081d26eb);border-radius:.49rem;box-shadow:inset 0 .085rem #fff1,0 .193rem #041216d1,0 .29rem .85rem #061b2640}
+.plate{font-size:1.227rem;letter-spacing:.035em;min-height:3.37rem}
+.plate .ico{color:#eaddbc;stroke-width:1.9}
+.square{width:3.31rem;height:3.31rem;font-size:1.5rem;flex-shrink:0}
+.edgeTools{position:absolute;right:var(--pad);top:1.5rem;gap:.73rem}
+#home{background:#093b40}
+.bg{object-fit:cover;object-position:55% 45%;pointer-events:none}
+#home:after{position:absolute;inset:0;content:'';pointer-events:none;background:linear-gradient(90deg,#011c2485 0%,#06262e30 31%,transparent 55%),linear-gradient(0deg,#001a2561,transparent 24%)}
+#menu{position:absolute;z-index:1;width:min(43%,42rem);height:100%;left:1.65%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.48rem;top:-.4rem}
+.logo{width:100%;height:auto;max-height:22.2rem;object-fit:contain;filter:drop-shadow(0 .58rem .72rem #01131760);transform:rotate(-3deg);animation:reveal .49s ease-out}
+@keyframes reveal{from{opacity:.06;transform:translateY(.74rem) scale(.94) rotate(-3deg)}to{opacity:1;transform:rotate(-3deg)}}
+.homeButtons{width:79%;max-width:27.55rem;display:grid;gap:1.158rem}
+.big{font-size:2.016rem;letter-spacing:.1em;height:5.145rem;text-shadow:0 .087rem #ffe196;transform:skewX(-7deg);border-radius:.52rem}
+.big .ico{position:absolute;right:1.327rem;stroke-width:2.96;width:1.32em;height:1.32em}
+.big:before{content:"";position:absolute;width:2.56rem;left:.59rem;top:.36rem;bottom:.36rem;opacity:.27;background:repeating-linear-gradient(111deg,transparent 0,transparent .24rem,#9f5b00 .26rem,#9f5b00 .38rem);mask-image:linear-gradient(90deg,#000,transparent)}
+.big:active{transform:scale(.97) skewX(-7deg)}
+.twins{display:grid;grid-template-columns:1fr 1fr;gap:.86rem;align-items:stretch}
+.twins .plate{height:3.78rem;border-color:#9fc4b998}
+.edition{position:absolute;bottom:1.33rem;left:1.97rem;color:#bed2d0d9;letter-spacing:.084em;font-weight:620;font-size:.925rem;gap:.66rem;z-index:2}
+.edition i{width:.235rem;height:.235rem;background:#ffbf4e;border-radius:50%}
+.edition:before{content:'';display:block;height:.72rem;width:1.11rem;transform:skew(-20deg);background:repeating-linear-gradient(90deg,#ffc044 0,#ffc044 .206rem,transparent .23rem,transparent .393rem)}
+.edgeTools{z-index:2}
+#arena{background:#274347;isolation:isolate}
+#world,#overlay,#damage{pointer-events:none}
+#damage{box-shadow:inset 0 0 5.7rem #ee3227da;opacity:0}
+#status,#mission,#ammo,#runningBuff,#rightbar,.action,#toast,#onboard{position:absolute}
+#status{top:var(--gap);left:var(--pad);width:17.26rem;height:4.69rem;border-radius:.69rem;overflow:visible;display:flex;gap:.74rem;align-items:center;background:linear-gradient(110deg,#061e2bf5,#071c24dc 81%,#071c24b0);backdrop-filter:blur(6px);box-shadow:0 .21rem .72rem #091a2747;border:1px solid #ffffff2f}
+#profile{width:4.86rem;height:4.92rem;align-self:flex-end;border-radius:.55rem;background:linear-gradient(150deg,#ffdf7a,#e38834);border:.14rem solid #ffe5a7;overflow:hidden}
+.avatar{position:absolute;inset:0;display:block;background-size:304% auto;background-position:1% 0%;background-repeat:no-repeat;transform:translateY(3%) scale(1.04);filter:drop-shadow(.09rem .08rem .16rem #0004)}
+.vitals{width:10.72rem;display:grid;gap:.317rem}
+#status .vitals>div:first-child{justify-content:space-between;line-height:1}
+.vitals b,.vitals strong,#letter,#weaponTitle,.gun b,.gun em,#clock,#kills,#badge,#record,.scoreVal{font-family:'DIN Alternate','Arial Narrow','Arial',sans-serif;font-weight:900}
+.vitals b{font-size:1.44rem;letter-spacing:.045em;font-style:italic}
+.vitals strong{font-size:1.33rem;color:var(--mint)}
+.bar{height:.563rem;border-radius:.168rem;overflow:hidden;background:#fc675858}
+#hp{display:block;height:100%;width:100%;background:#55e7aa;transition:width .18s}
+#hp:after{content:'';display:block;width:10.72rem;height:100%;background:repeating-linear-gradient(90deg,transparent 0,transparent 1.017rem,#0c302f99 1.025rem,#0c302f99 1.072rem)}
+#count{font-size:.96rem;color:#e2eeeb;gap:.37rem;line-height:1}
+#count .ico{width:1.04em;height:1.04em;color:#d6e8e8}
+#count #kills{margin-right:.77rem}
+#runningBuff{left:var(--pad);top:6.3rem;font-size:1.011rem;color:#7bffd0;background:#052928e6;border-radius:.32rem;padding:.294rem .711rem;gap:.44rem;font-weight:700}
+#rightbar{right:var(--pad);top:var(--gap);gap:.71rem;align-items:flex-start}
+#rightbar .square{width:3.36rem;height:3.36rem;background:#0a202bcf}
+#minimap{overflow:hidden;width:11.17rem;height:7.69rem;background:#142f38;border-color:#d5edf7b0}
+#minimap canvas{width:100%;height:100%}
+#minimap .ico{position:absolute;right:.27rem;bottom:.29rem;color:#fff6da;width:1.07rem;height:1.07rem;filter:drop-shadow(0 0 .1rem #000)}
+#mission{top:var(--gap);left:50%;transform:translateX(-50%);padding:.559rem 1.37rem .58rem .81rem;border-radius:.48rem;gap:.94rem;background:linear-gradient(110deg,#091d25ef,#112b32da);box-shadow:0 .15rem .66rem #071e2d4b;overflow:hidden;border:1px solid #ffffff33;min-width:12.77rem}
+#mission:active{transform:translateX(-50%) scale(.97)}
+#letter{width:2.46rem;height:2.46rem;border:.17rem solid #ffda80;display:grid;place-items:center;border-radius:.39rem;font-size:1.48rem;font-style:normal;background:#e6a51831;color:#ffd06a}
+#mission span{flex:1;text-align:left;display:grid;gap:.16rem}
+#goal{font-size:1.185rem;letter-spacing:.02em}
+#remaining{color:#ffe29c;font-size:.927rem}
+#progress{position:absolute;bottom:0;left:0;background:var(--a);height:.265rem}
+#supplyNote{display:flex;align-items:center;position:absolute;bottom:calc(100% + .46rem);left:50%;transform:translateX(-50%);padding:.33em .74em;gap:.79em;font-size:max(10.7px,1.039rem);font-weight:760;line-height:1.25;color:#edfdf7;border:1px solid #8af2cd9e;background:#07282bf0;border-radius:.42em;box-shadow:0 .16rem .39rem #091a225c;white-space:nowrap;pointer-events:none}
+#supplyNote span{display:flex;align-items:center;gap:.3em}
+#supplyNote span+span{border-left:1px solid #86d7c374;padding-left:.79em}
+#supplyNote b{color:#86ffca;font-size:1.075em;font-variant-numeric:tabular-nums}
+#supplyNote .ico{height:1.11em;width:1.11em;color:#99fcd9}
+#ammo{bottom:1.3rem;left:50%;transform:translateX(-50%);align-items:flex-end;gap:.532rem}
+.gun{display:grid;align-items:center;justify-content:stretch;grid-template-columns:minmax(4rem,1fr) auto;grid-template-rows:1.5rem 1.95rem;column-gap:.45rem;row-gap:.072rem;width:11.67rem;padding:.351rem .693rem .36rem;background:#061a24d1;border:.12rem solid #ffffff61;box-shadow:0 .165rem .5rem #081c2c40;border-radius:.43rem;text-align:left;color:#edf7ed}
+.gun>i{position:absolute;bottom:0;left:0;height:.205rem;background:var(--a)}
+.gun img{width:100%;height:2.04rem;object-fit:contain;object-position:left;filter:brightness(0) invert(1);opacity:.86}
+.gun b{font-size:1.129rem;letter-spacing:.028em;grid-column:1/-1;grid-row:1;white-space:nowrap}
+.gun kbd{position:absolute;top:.39rem;right:.57rem;font-size:.762rem;padding:.04rem .277rem}
+.gun img{grid-column:1;grid-row:2}
+.gun strong{grid-row:2;grid-column:2}
+.gun strong{align-self:center;justify-self:end;display:flex;gap:.24rem;align-items:baseline}
+.gun em{font-size:1.69rem;font-style:normal;line-height:1.1}
+.gun small{font:700 .94rem 'DIN Alternate',sans-serif;color:#c1d2d5}
+.gun.on{border-color:var(--a);background:linear-gradient(110deg,#243336f2,#151d20ea);color:#ffcf60}
+.gun.on img{opacity:1}
+.gun:not(.on){transform:scale(.93);transform-origin:bottom center}
+.empty em,.critical{color:#ff806b!important}
+.joystick,.dial,.dial:before,.dial:after,.dial b,.action,.action:before,.action i{position:absolute;border-radius:50%}
+.joystick,.dial,.action{display:grid;place-items:center;touch-action:none}
+.joystick{width:11.5rem;height:11.5rem;bottom:3.22rem;cursor:grab}
+.joystick.active{cursor:grabbing}
+#moves{left:4.41rem}
+#aims{right:4.41rem}
+.dial{inset:0;border:.14rem solid #ffffff9b;background:radial-gradient(circle,#162c344f 20%,#0c1d284f 60%,#1922296e);box-shadow:0 .18rem .69rem #00152244,inset 0 .12rem .876rem #03162430}
+.dial:before{inset:7%;content:'';border:.086rem solid #ffffff4f}
+.dial:after{content:'';inset:.48rem;background:repeating-conic-gradient(from -5deg,#fff9e1be 0deg 10deg,transparent 10deg 90deg);mask-image:radial-gradient(farthest-side,transparent 0 94%,#000 94% 99%,transparent 100%)}
+.dial b{display:grid;place-items:center;width:5rem;height:5rem;font-size:2.28rem;border:.101rem solid #ffffffaf;background:linear-gradient(130deg,#f6efe5ac,#fcfdff51);box-shadow:0 .25rem .63rem #07121f52;will-change:transform}
+.dial .ico{filter:drop-shadow(0 .09rem .15rem #16353886);color:#fff}
+#aims .dial{border-color:#ffe3a6b9}
+#aims .dial b{background:linear-gradient(150deg,#ffce63ac,#ffae316a);border-color:#ffeaac}
+#aims.active .dial b{background:#ffa834db}
+.joystick>span{position:absolute;bottom:-1.68rem;font-size:.955rem;color:#fff;letter-spacing:.1em;text-shadow:0 .064rem .199rem #001828,0 .077rem .52rem #001828;font-weight:820}
+.joystick.active>span{opacity:0}
+.action{width:5.06rem;height:5.06rem;border:.14rem solid #fff9d6ba;background:#0a202aa6;box-shadow:0 .23rem .75rem #021f2952;justify-items:center;align-content:center;gap:.176rem}
+#reload{right:16.87rem;bottom:3rem}
+#pulse{right:15.14rem;bottom:9.45rem;width:5.86rem;height:5.86rem;background:conic-gradient(var(--a) var(--ready,100%),#46504eaa 0);border:.13rem solid #ffe8a7;box-shadow:0 .14rem .83rem #5b300057,inset 0 0 0 .24rem #373325c9;color:#16252b}
+.action .ico{width:2.05rem;height:2.05rem}
+.action span{font-weight:850;font-size:1rem;z-index:1}
+.action i{position:static;line-height:1;font-style:normal}
+.action kbd{position:absolute;top:-.196rem;right:-.25rem}
+#pulse i .ico{width:2.41rem;height:2.41rem;fill:currentColor;stroke-width:1.35}
+#pulse strong{display:none}
+#pulse.cool{color:#fff}
+#pulse.cool:before{content:'';inset:.26rem;background:#081e28e8}
+#pulse.cool strong{display:block;z-index:1;line-height:1.1;font-size:1.87rem}
+#pulse.cool i{display:none}
+#reload.busy{color:#ffce59;border-color:var(--a)}
+#reload.busy .ico{animation:load 1s linear infinite}
+@keyframes load{to{transform:rotate(360deg)}}
+kbd{background:#152833e8;color:#eaf3f0;padding:.11rem .333rem;border:1px solid #ffffff77;border-radius:.254rem;font:700 .8rem/1.2 Arial,sans-serif}
+#toast,#onboard{left:50%;transform:translateX(-50%);text-align:center;line-height:1.35;color:#fff6d9;background:#081f29db;border:1px solid #ffffff2f;border-radius:.33rem;white-space:nowrap;pointer-events:none;padding:.497rem 1.06rem;font-weight:750}
+#toast{top:6.147rem;font-size:1.105rem}
+#onboard{bottom:6.796rem;font-size:1.024rem}
+#onboard b{color:var(--a)}
+#frame.touch kbd{visibility:hidden}
+#frame:not(.touch)[data-state="play"] #arena{cursor:crosshair}
+
+.paper{background:radial-gradient(ellipse at 69% 0%,#23515c,transparent 67%),linear-gradient(145deg,#102d36,#06181f);padding:0 var(--pad) 1.35rem}
+.paper:before,.pausePanel:after,.endPanel:before{content:'';position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(129deg,transparent 0,transparent 1.97rem,#9dcfdd08 2.01rem,transparent 2.06rem)}
+header{height:5.71rem;gap:1.1rem;position:relative;border-bottom:1px solid var(--stroke)}
+header .apply{margin-left:auto}
+header .square{height:3.13rem;width:3.13rem}
+.apply{height:3.12rem;padding:0 1.66rem;font-size:1.22rem}
+#pairHint{color:#c7dfdf;font-size:1.052rem;gap:.43rem}
+.arsenalBody{height:calc(100% - 5.71rem);display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:34% minmax(0,1fr);gap:1.38rem;padding-top:1.06rem;position:relative}
+#inventory{display:grid;min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,minmax(0,1fr));gap:.66rem;min-width:0}
+.pick{min-height:0;border:1px solid #ffffff38;border-radius:.42rem;background:linear-gradient(159deg,#2f4a51a3,#112933);display:flex;flex-direction:column;align-items:flex-start;padding:.36rem .75rem;gap:.09rem;overflow:hidden;text-align:left;min-width:0}
+.pick img{width:100%;height:68%;object-fit:contain;filter:drop-shadow(.145rem .31rem .22rem #081e28a8)}
+.pick span{font:bold 1.13rem 'Arial Narrow','DIN Alternate',Arial,sans-serif;line-height:1.26;color:#edf3ef}
+.pick strong{position:absolute;right:0;top:0;background:#8acebe;color:#082432;font-size:.935rem;line-height:1.7;min-width:1.65rem;text-align:center;border-radius:0 .32rem 0 .44rem}
+.pick.selected{border-color:var(--a);background:linear-gradient(145deg,#8871459e,#333637);box-shadow:inset 0 0 0 .079rem #ffcf5e}
+.pick.selected span{color:#ffcf58}
+.pick.selected strong{background:var(--a)}
+#bench{display:grid;grid-template-rows:minmax(0,1fr) 4.67rem 9.82rem 3.96rem;gap:.74rem;min-height:0}
+#gunHero{position:relative;overflow:hidden;border:1px solid #b2e1dd52;border-radius:.5rem;isolation:isolate;background-color:#17343d;background-image:radial-gradient(ellipse at 50% 45%,#54818b70,transparent 71%),linear-gradient(to right,#bbefff0c 1px,transparent 1px),linear-gradient(to bottom,#bbefff0c 1px,transparent 1px);background-size:100% 100%,2.53rem 2.53rem,2.53rem 2.53rem}
+#inspect{width:100%;height:100%;display:block;cursor:grab;touch-action:none;filter:drop-shadow(.17rem .54rem .4rem #03131997)}
+#inspect:active{cursor:grabbing}
+#weaponTitle,#type,#spin,#resetGear{position:absolute;pointer-events:none}
+#weaponTitle{left:1.14rem;top:.86rem;display:flex;align-items:baseline;gap:.86rem}
+#weaponTitle strong{font-size:1.68rem;line-height:1;color:#ffe6a4;letter-spacing:.018em}
+#weaponTitle small,#type,#spin,#resetGear{color:#cfdbdb;font-size:.96rem;font-weight:610}
+#type{right:1.16rem;top:1.11rem}
+#spin{left:1.09rem;bottom:.77rem;gap:.47rem}
+#resetGear{right:.88rem;bottom:.38rem;padding:.48rem;pointer-events:auto}
+#specs{display:grid;grid-template-columns:repeat(5,1fr);gap:.71rem;padding:.34rem .87rem;align-items:center;background:#0617206b;border-radius:.37rem}
+#specs div{border-left:1px solid #d1e8e334;padding-left:1.05rem;display:grid;gap:.23rem}
+#specs div:first-child{border-left:0;padding-left:.2rem}
+#specs span{color:#c2d7d8;font-size:1.026rem}
+#specs b{font:bold 1.36rem 'DIN Alternate','Arial Narrow',sans-serif;line-height:1.1}
+#specs .changed{color:var(--mint)}
+#attachments{display:grid;grid-template-rows:repeat(3,1fr);gap:.45rem}
+.partRow{display:grid;grid-template-columns:6.03rem repeat(3,1fr);align-items:stretch;gap:.46rem}
+.partRow b{display:flex;align-items:center;gap:.49rem;font-size:1.082rem}
+.partRow b .ico{color:#a3c4c9}
+.partRow button{font-size:1.067rem;flex-direction:column;line-height:1.16;gap:.104rem;border-radius:.39rem;background:#ffffff0d;border:1px solid #c0d0d23d}
+.partRow button small{font-size:.82rem;color:#a6c5c9;font-weight:570}
+.partRow button.selected{color:#ffce64;background:#ffe5aa13;border-color:#ebbe60db}
+.partRow button.selected small{color:#f4d596}
+#loadout{display:grid;gap:.79rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+#loadout button{gap:.69rem;border-radius:.44rem;border:1px solid #87bcbdab;font-size:1.147rem;padding:.444rem;background:#16323a}
+#loadout button.active{color:#ffda78;background:#f7b94c17;border-color:#ffcb63}
+#loadout button b{display:grid;place-items:center;color:#d0ebe7;background:#061c24;border-radius:.3rem;padding:.32rem .58rem}
+#loadout button span{display:grid;gap:.079rem;text-align:left}
+#loadout button small{font-size:.88rem;color:#c1d4d2}
+.guideGrid{height:calc(100% - 5.7rem);display:grid;grid-template-columns:32% 1fr;align-items:stretch;gap:2.5rem}
+.character{position:relative;isolation:isolate;background:radial-gradient(ellipse closest-side,#5c938e61,transparent)}
+.heroimg{position:absolute;inset:2rem 0;z-index:0;margin:auto;max-width:100%;aspect-ratio:1/2;max-height:100%;background-image:var(--roy);background-size:300% 100%;background-position:center;background-repeat:no-repeat;filter:drop-shadow(.3rem .68rem .91rem #00122166)}
+.character .heroimg{inset:1.33rem 0 1.6rem}
+.nameplate{position:absolute;bottom:1.105rem;left:15%;display:flex;align-items:center;gap:.65rem;transform:skewX(-8deg);background:#09272df4;border-left:.42rem solid var(--a);padding:.59rem 1.268rem}
+.nameplate b{font:900 2.25rem/1 Impact,sans-serif;letter-spacing:.067em;color:var(--a)}
+.nameplate span{font-size:1.15rem;font-weight:800}
+.guideWords{display:grid;grid-template-rows:auto auto repeat(7,minmax(2.68rem,1fr));padding:1.94rem 2rem 1.36rem 0}
+.guideWords h2{color:#ffcb57;font-size:2.05rem}
+.guideWords p{font-size:1.17rem;margin:.73rem 0 1.08rem;max-width:45em}
+.lesson,.guideWords .lesson.power{display:grid;grid-template-columns:8.2rem 1fr 6.83rem;gap:.568rem;align-items:center;border-top:1px solid var(--stroke);font-size:1.106rem;font-weight:550;color:#d2e6e0}
+.lesson b{gap:.535rem;font-size:1.24rem;color:#fff5df}
+.lesson small{border:1px solid #ffffff4d;justify-content:center;background:#0002;font-size:.995rem;font-weight:660;padding:.22rem .47rem;border-radius:.31rem}
+.power b{color:var(--a)}
+.buff b{color:var(--mint)}
+.shade{display:grid;place-items:center;background:#00141ec4;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pausePanel,.confirmPanel,.mapPanel,.endPanel{width:min(42.64rem,94%);padding:0 2rem 1.5rem;border:1px solid #a3c2c254;border-radius:.93rem;background:linear-gradient(125deg,#163b43,#0a222c 70%);box-shadow:0 2rem 6rem #001820b8;position:relative;overflow:hidden}
+.pausePanel header{height:5.52rem;gap:.73rem}
+.pausePanel header h1{margin-right:auto}
+.pauseBody{display:grid;grid-template-columns:44% auto;gap:1.8rem;padding:1.76rem 0}
+.choices{display:grid;gap:.825rem}
+.choices button{min-height:3.495rem}
+#options{display:grid;grid-template-rows:repeat(5,1fr);align-items:center}
+#options button{height:100%;justify-content:space-between;color:#c7d7d4;font-size:1.162rem;border-bottom:1px solid var(--stroke);font-weight:650}
+#options button b{display:flex;gap:.3rem;align-items:center;color:#ffe4ab}
+#options button b .ico{width:1.11rem}
+footer{gap:1rem;justify-content:space-between;position:relative;padding-top:1.13rem;border-top:1px solid var(--stroke)}
+footer button{font-size:1.138rem;height:2.85rem}
+.confirmPanel{width:30.7rem;padding:2.19rem}
+.confirmPanel p{margin:1rem 0;font-size:1.179rem}
+.confirmPanel button{min-height:3.33rem;min-width:10rem}
+.mapPanel{width:61rem;max-width:94%;padding:0 1.66rem 1.15rem}
+.mapPanel header{height:4.28rem;border:0}
+.mapPanel #mapArea{color:#f9d488;font-size:1.213rem}
+.mapPanel .back{margin-left:auto;height:2.766rem;width:2.766rem}
+#mapLarge{width:100%;aspect-ratio:2/1;border-radius:.424rem}
+.legend{display:flex;justify-content:space-between;align-items:center;padding:.84rem .16rem;font-size:1.072rem}
+.legend span{display:flex;align-items:center;gap:.44rem}
+.legend i{width:.88rem;height:.88rem;border-radius:50%;background:#6ffcdc;border:1px solid #fff9}
+.legend span:nth-child(2) i{background:var(--a);border-radius:.094rem;transform:rotate(45deg)}
+.legend span:nth-child(3) i{background:#ff654f}
+.legend span:nth-child(4) i{background:#eb6357;box-shadow:inset 0 0 0 .199rem #fff;border-radius:.097rem}
+.legend span:nth-child(5) i{background:#bfda78;border-radius:.096rem}
+.mapPanel footer{padding-top:.84rem}
+#mapGoal{font-size:1.16rem}
+.endPanel{width:min(54rem,95%);padding:0;display:flex;justify-content:flex-end}
+.endPanel .heroimg{margin:0;inset:2.1rem auto 0 .82rem;background-position:left center;height:calc(100% - 1rem)}
+.endWords{width:66%;position:relative;padding:2.7rem 2.22rem 2.71rem 0}
+#badge{gap:.61rem;font-size:1.06rem;color:#adcfce;letter-spacing:.067em}
+#outcome{font-size:3.7rem;line-height:1.35;letter-spacing:.018em;font-style:italic;color:var(--a);margin:.27rem 0}
+#recap{font-size:1.155rem}
+#score{display:grid;grid-template-columns:repeat(3,1fr);gap:.63rem;margin:1.88rem 0 .84rem;border-top:1px solid var(--stroke);padding-top:1.57rem}
+#score span{color:var(--soft);font-size:1.074rem}
+#score b{display:block;color:#fff6e0;font-size:2.19rem;margin-top:.256rem}
+#record{font-size:1.04rem;line-height:1.51;color:#8becc8;margin:1rem 0 1.83rem}
+.endWords footer button{flex:1}
+.endWords footer button:last-child{flex:1.42}
+.loader{width:20rem;max-width:70%;display:grid;gap:1rem;font-size:1.12rem;text-align:center}
+.loader b{font-size:2.48rem;font-weight:900;letter-spacing:.16em;color:var(--lemon);font-style:italic}
+.loader i{height:.283rem;width:100%;background:linear-gradient(90deg,#acdbbe21,#ffe094,#acdbbe21);animation:loading 1s ease infinite;transform-origin:left}
+@keyframes loading{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+#frame.compact{--pad:1.04rem;--gap:1.02rem}
+.compact .bg{object-position:61% 46%}
+.compact #menu{width:46%;left:1.8%}
+.compact .homeButtons{width:88%}
+.compact #moves{left:2.39rem}.compact #aims{right:2.39rem}
+.compact #pulse{right:12.39rem;bottom:10.51rem}
+.compact #reload{right:14.48rem;bottom:4.1rem}
+.compact .guideWords{padding-right:0}
+.compact .guideGrid{grid-template-columns:28% 1fr;gap:1.1rem}
+.compact .partRow button small{font-size:.784rem}
+.compact .arsenalBody{gap:.96rem}
+.compact .gun{width:10.45rem;grid-template-columns:minmax(3rem,1fr) auto}
+.compact .gun b{font-size:1.05rem}
+.compact #weaponTitle strong{font-size:1.4rem}
+.compact .partRow{grid-template-columns:5.19rem repeat(3,minmax(0,1fr))}
+.compact #ammo{bottom:1.14rem}
+.compact .gun em{font-size:1.51rem}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+.noteField{grid-column:1/-1;grid-row:2/6;padding:1.1rem;border-top:1px solid #ffffff36;font-size:1.12rem}
+.noteField b{font-size:1.38rem;color:#ffcf63}
+.noteField p{margin-top:1rem}
+#frame[data-state=play] button{-webkit-touch-callout:none}
+
+/* Formation and loadouts */
+#squadScreen{background:radial-gradient(ellipse at 15% 10%,#285861,transparent 82%),linear-gradient(154deg,#0e3441,#071a21)}
+.countTeam,#kitOwner,.roleName,.teamEdit>div,.briefSkill,.turnHint,.teamTags,.teamTags button span,#weaponsList>span{display:flex;align-items:center}
+.countTeam{gap:.36rem;color:#97f2cd;font:bold 1.23rem Arial}
+.teamHelp{margin-left:auto;color:#e0eade;font-weight:640;font-size:1.164rem}
+.briefing{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(25rem,1fr);gap:2.25rem;height:calc(100% - 5.71rem);padding-top:1.1rem}
+.stage{position:relative;overflow:hidden;border-radius:.94rem;background:radial-gradient(ellipse at 49% 42%,#56888a,#1e4650 70%,#123039);isolation:isolate;min-width:0}
+.stage:before{content:'';position:absolute;inset:0;background:linear-gradient(108deg,#f5ce800d,transparent 42%),repeating-linear-gradient(90deg,#92ddea0d 1px,transparent 2px,transparent 3.9rem),repeating-linear-gradient(0deg,#92ddea0d 1px,transparent 2px,transparent 3.9rem);mask-image:linear-gradient(transparent,#000 30%,#000 65%,transparent)}
+.tide{position:absolute;left:-28%;bottom:-50%;height:108%;width:156%;background:linear-gradient(0deg,#397b74,transparent),linear-gradient(#cef8fa38 .053rem,transparent .055rem),linear-gradient(90deg,#cef8fa38 .053rem,transparent .055rem);background-size:100% 100%,4rem 4rem,4rem 4rem;transform:perspective(16rem) rotateX(61deg);mask-image:linear-gradient(#0000,#0008 56%)}
+.turnHint{font-size:1.08rem;font-weight:650;color:#c8e6e2;gap:.5rem;position:absolute;left:1.4rem;top:1rem}
+.dais{position:absolute;width:42%;height:14%;border-radius:50%;left:4%;top:71.5%;border:.12rem solid #95d4c986;box-shadow:inset 0 0 .75rem #7dc9c94d,0 0 .57rem #79c4ba36;background:#102d354f}
+.dais:before{content:"";position:absolute;inset:6%;border:1px dashed #cce6d586;border-radius:50%}
+.dais.twin{left:54%}
+.stage[data-lead="0"] .dais:not(.twin),.stage[data-lead="1"] .dais.twin{border-color:#ffcf67;background:#ffba3721;box-shadow:inset 0 0 .82rem #ffba4a77,0 .17rem 1.03rem #ffc04f44}
+#lineup{position:absolute;width:100%;height:91%;top:1.1%;left:0;touch-action:none;cursor:grab}
+#lineup:active{cursor:grabbing}
+.teamTags{position:absolute;bottom:1.07rem;left:0;width:100%;justify-content:space-around;gap:0}
+.teamTags button{min-width:35%;height:3.63rem;background:#0a252ee0;border:.11rem solid #c7e6dc6b;border-radius:.51rem;padding:0 .8rem;gap:1rem;color:#dcecec}
+.teamTags button b{font-size:1.56rem;letter-spacing:.02em;font-weight:900}
+.teamTags button span{font-size:1.067rem;gap:.24rem}
+.teamTags button.picked{color:#ffda75;border-color:#ffd272;box-shadow:inset 0 0 0 .06rem #ffd272}
+.teamTags button.picked span{color:#ffce61}
+.kit{display:grid;grid-template-rows:auto 1fr 1fr auto auto;gap:.97rem;min-width:0;padding:1.02rem 1.18rem .55rem 0;position:relative}
+.roleName{align-items:baseline;gap:1.16rem;padding-bottom:.9rem;border-bottom:1px solid var(--stroke)}
+.roleName h2{font:italic 900 2.9rem/1.1 "Arial Black","PingFang SC",sans-serif;color:#ffda7b;letter-spacing:.045em}
+.roleName span{font-size:1.26rem;color:#c1dacf;font-weight:720}
+.briefSkill{gap:1.155rem}
+.briefSkill i{display:grid;place-items:center;flex:none;width:3.64rem;height:3.64rem;font-size:1.78rem;transform:rotate(-6deg);background:#ffb9331f;color:#ffca58;border:.105rem solid #ffb93085;border-radius:.81rem}
+.briefSkill.trait i{color:var(--mint);background:#69e5bd19;border-color:#65e5b891}
+.briefSkill b{font-size:1.467rem}
+.briefSkill small{font-size:1rem;color:#ffcf63;margin-left:.86rem}
+.trait small{color:var(--mint)}
+.briefSkill p{font-size:1.14rem;line-height:1.43;margin-top:.43rem}
+.teamEdit{background:#113841;border-radius:.6rem;padding:.82rem 1.18rem;display:block;min-width:0;border:1px solid #e8ffff45}
+.teamEdit>div{font-size:1.18rem;justify-content:space-between}
+.teamEdit>div>span{color:#ffda68;font-size:1.06rem}
+#weaponsList{gap:1.48rem;justify-content:flex-start;margin-top:.47rem}
+#weaponsList>span{color:#d2eee4;display:grid;gap:.27rem;place-items:center;font-size:1rem;flex:1}
+#weaponsList img,#weaponsList .ico{width:100%;height:2.52rem;object-fit:contain}
+#weaponsList img{filter:brightness(1.7) drop-shadow(0 .12rem .06rem #0b1921)}
+#weaponsList .ico{width:2.14rem;color:#a8cbce}
+#deploy{font-size:1.76rem;letter-spacing:.11em;height:4.72rem}
+#deploy .ico{position:absolute;right:1.14rem}
+#kitOwner{border-radius:.43rem;border:1px solid #ffffff54;background:#0518216b;flex-shrink:0;overflow:hidden;position:relative}
+#kitOwner button{padding:0 1.36rem;font-size:1.246rem;min-height:3rem}
+#kitOwner .active{background:var(--a);color:#1c272e}
+.compact .briefing{gap:1.44rem;grid-template-columns:minmax(0,1.52fr) minmax(23rem,1fr)}
+.compact .kit{padding-right:.15rem}
+.compact .briefSkill p{font-size:1.034rem}
+.compact .teamTags button{gap:.58rem;min-width:43%}
+.compact .roleName h2{font-size:2.35rem}
+.compact .teamHelp{font-size:1.06rem}
+.compact .turnHint{top:.72rem}
+.legend span:nth-child(6) i{background:#91cfff}
+#partner{position:absolute;left:16.41rem;bottom:10.2rem;width:5.8rem;height:5.8rem;border-radius:50%;background:radial-gradient(#466e89,#0f343e);border:.17rem solid #a9e2ff;box-shadow:0 .23rem .65rem #02192773}
+#partner .avatar{inset:3%;border-radius:50%;transform:none}
+.avatar.liu{background-size:318% auto;background-position:2.7% 3%}
+#partner b{position:absolute;top:-.32rem;right:-.51rem;border-radius:50%;font-size:1.38rem;padding:.19rem;background:#9cdeff;color:#0a2535;line-height:1}
+#partner .ico{stroke-width:2.56}
+#partner span{font-size:1.017rem;font-weight:850;position:absolute;bottom:-.53rem;border-radius:.37rem;background:#0c2d3ced;color:#d6f4ff;padding:.19rem .54rem}
+#partner em{position:absolute;bottom:-.87rem;height:.27rem;width:75%;background:linear-gradient(90deg,#66f0be var(--hp),#ab5751 var(--hp));border-radius:.21rem;box-shadow:0 1px 3px #0a202bce}
+#partner kbd{position:absolute;top:0;left:-.4rem}
+#partner.fallen{border-color:#ff957f}
+#partner.fallen span,#partner.fallen b{background:#ae3027;color:#fff}
+#partner.fallen .avatar{filter:grayscale(1)}
+#melee{right:7.03rem;bottom:15.31rem;border-color:#ebf6f5eb}
+#melee.busy{background:#ffca5a77;color:white;transform:scale(.94)}
+#melee span{font-size:.985rem}
+#pulse span{font-size:.982rem}
+#frame[data-lead="1"] #pulse .ico{fill:none;stroke-width:2.35}
+#frame[data-lead="1"] #pulse span{font-size:.861rem;letter-spacing:-.02em}
+#frame[data-lead="1"] #profile{background:linear-gradient(130deg,#79d0e3,#33638f);border-color:#b6ecff}
+#frame[data-state=depart] #arena>*:not(canvas),#frame[data-state=end] #arena>*:not(canvas){display:none}
+#frame.compact #melee{right:5.24rem;bottom:15.14rem}
+#frame.compact #partner{left:13.94rem}
+#frame.compact #reload{bottom:3.48rem}
+#frame.compact #pulse{right:13.32rem;bottom:9.9rem}
+/* Input and rendering both follow the logical landscape orientation. */
+#frame.touch{
+ --inTop:env(safe-area-inset-top,0px);--inRight:env(safe-area-inset-right,0px);
+ --inBottom:env(safe-area-inset-bottom,0px);--inLeft:env(safe-area-inset-left,0px);
+ --sides:max(var(--inLeft),var(--inRight));--bottom:var(--inBottom);--top:var(--inTop);
+ --pad:max(1.45rem,var(--sides));--gap:max(1.05rem,var(--top));
+ --ammoY:max(1.26rem,calc(var(--bottom) + 2px))
+}
+@media (orientation:portrait){
+ #frame.touch{--sides:max(var(--inTop),var(--inBottom));--bottom:var(--inLeft);--top:var(--inRight)}
+}
+#frame.touch .paper{padding-bottom:max(1.35rem,calc(var(--bottom) + 2px))}
+#frame.touch #menu{left:max(1.65%,calc(var(--sides) - 1rem))}
+#frame.touch .edition{left:max(1.97rem,var(--pad));bottom:max(1.33rem,var(--bottom))}
+#frame.touch #ammo{bottom:var(--ammoY)}
+#frame.touch #moves{left:max(3.34rem,calc(var(--pad) + .64rem))}
+#frame.touch #aims{right:max(3.34rem,calc(var(--pad) + .64rem))}
+#frame.touch #partner{left:max(14.91rem,calc(var(--pad) + 12.25rem))}
+#frame.touch #melee{right:max(6.05rem,calc(var(--pad) + 3.21rem));bottom:15.66rem}
+#frame.touch #pulse{right:max(14.78rem,calc(var(--pad) + 11.94rem))}
+#frame.touch #reload{right:max(15.76rem,calc(var(--pad) + 12.92rem))}
+#frame.touch.compact #moves{left:2rem}
+#frame.touch.compact #aims{right:2rem}
+#frame.touch.compact #partner{left:13.19rem}
+#frame.touch.compact #pulse{right:13.51rem}
+#frame.touch.compact #reload{right:14.05rem}
+#frame.touch.compact #melee{right:5.1rem}
+#frame.touch .joystick>span{font-size:1.075rem}
+#frame.touch #remaining,#frame.touch #count{font-size:1.047rem}
+#frame.touch .action span{font-size:1.041rem}
+#frame.touch .gun strong small{font-size:1.06rem}
+#frame.touch .square{min-height:39px;min-width:39px}
+#frame.touch #pause{min-width:40px;min-height:40px}
+#frame.touch .gun{min-height:39px}
+#frame.touch #mission{min-height:39px}
+#frame.touch #goal{font-size:1.3rem}
+#frame.touch #pulse span{font-size:1.022rem}
+#frame.touch[data-lead="1"] #pulse span{font-size:.93rem}
+#frame.touch #onboard{font-size:1.2rem;bottom:calc(var(--ammoY) + max(5.54rem,46px))}
+#frame.touch .partRow button{font-size:1.129rem}
+#frame.touch .partRow button small{font-size:.947rem}
+#frame.touch .guideWords{padding-top:1rem}
+#frame.touch #onboard,#frame.touch .joystick span{pointer-events:none}
+
+.inspectTools{position:absolute;right:.78rem;top:.69rem;display:flex;align-items:center;gap:.42rem}
+.inspectTools .plate,.roleName button{border:.075rem solid #d6f5eb69;border-radius:.51rem;background:#0d2b35d9;min-height:max(31px,2.78rem);font-size:1.07rem;padding:.11rem .8rem}
+#otherActor{margin-left:auto;align-self:center;color:#baffea}
+.solo .teamTags,.solo .dais{display:none}
+.solo:not(.zoomed) .dais:not(.twin){display:block;left:29%;top:70.3%;border-color:#ffcf67;background:#ffba3721}
+ #demoActions,#demoAngles{position:absolute;bottom:1rem;left:5%;width:90%;border-radius:.53rem;background:#0b232eea;display:flex;overflow:hidden;border:.091rem solid #c0ece157}
+#demoActions button,#demoAngles button{flex:1;min-height:max(33px,3.08rem);font-size:1.22rem;color:#d8eae0}
+#demoActions button.chosen,#demoAngles button.chosen{background:#ffd266;color:#132533}
+.solo #lineup{top:1.5%;height:90%}
+.solo.zoomed #lineup{top:5%;height:90%}
+.solo.zoomed .turnHint{visibility:hidden}
+.compact #otherActor{font-size:.988rem;padding:.12rem .65rem}
+.teammates{position:absolute;left:0;width:34%;top:0;bottom:0;overflow:hidden;pointer-events:none}
+.endPanel .teammates .heroimg{height:86%;top:12%;left:1.5%;bottom:auto;right:auto;background-size:300% 100%;background-position:0 50%;z-index:1;transform:rotate(-3deg)}
+.endPanel .teammates .liuArt{background-image:var(--liu);left:34%;height:79%;top:17%;z-index:0;transform:rotate(4deg)}
+#frame[data-lead="1"] .teammates .liuArt{z-index:2}
+#frame[data-lead="1"] #runningBuff .ico{display:none}
+#frame.touch #partner,#frame.touch .action{min-width:42px;min-height:42px}
+
+#reference{position:absolute;top:14.6%;left:0;width:50%;height:64%;border-right:1px solid #95d4c972;display:grid;place-items:center}
+#reference b{position:absolute;bottom:-5.9%;left:0;width:100%;color:#ffdf99;text-align:center;font-size:1.125rem;letter-spacing:.063em}
+#reference b+b{left:100%;color:#91ffda}
+#painted{background-repeat:no-repeat}
+#demoAngles{width:94%;left:3%}
+.stage.comparing .dais,.stage.comparing #demoActions,.stage.comparing .turnHint{display:none!important}
+.stage.comparing:after{content:"原画对照";position:absolute;top:1.34rem;left:1.29rem;font-size:1.24rem;font-weight:800;color:#ecf8e9}
+.stage.comparing #lineup{left:50%;top:14.6%;height:64%;width:50%;pointer-events:none;cursor:default}
+.solo:not(.comparing) .turnHint{display:none}
+.inspectTools{z-index:2}
+#demoAngles button{font-size:1.133rem;min-width:0}
+#frame.touch #demoActions button,#frame.touch #demoAngles button{min-height:max(34px,3rem)}
+
+/* The search control uses the thumb space above the skill only in reach. */
+#search{z-index:2;position:absolute;right:14.24rem;bottom:16.77rem;width:max(7.1rem,57px);height:max(4.73rem,42px);border:.145rem solid #d4ffaa;border-radius:.78rem;flex-direction:column;gap:.08rem;background:#122f30f7;color:#ddffad;box-shadow:0 .22rem .59rem #0006,inset 0 0 1rem #c2edc21c;isolation:isolate}
+#search i{line-height:0}
+#search .ico{width:1.924rem;height:1.924rem}
+#search span{font-size:max(1.126rem,11px);font-weight:840}
+#search[data-kind="1"]{border-color:#ffaf99;color:#ffb69d}
+#search[data-kind="2"]{border-color:#ffcd61;color:#ffdb8c}
+#search:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--done);z-index:-1;background:#b5ffd331;border-radius:.6rem}
+#search kbd{position:absolute;top:-.35rem;right:-.36rem}
+#search.searching{border-color:#f0ffdf;color:#fff}
+#frame.touch #search{right:max(14.02rem,calc(var(--pad) + 11.18rem))}
+#frame.compact #search{right:12.8rem}
+#aids{display:flex;align-items:center;gap:.14rem;margin-left:auto;opacity:.8}
+#aids.full{opacity:1;color:#ffbda7}
+#count #aids .ico{color:inherit;width:1.23rem;height:1.23rem}
+#count #meds{font-size:1.05rem;font-style:normal}
+#count{gap:.3rem}
+#count #kills{margin-right:.18rem}
+#frame.touch #count{font-size:1rem}
+.gun.low strong small{color:#ffb49d}
+.gun.low.empty{border-color:#f1886f;color:#ffad92}
+#loadout button.ready{background:#efb62f;color:#0d2a33;border-color:#ffe19f}
+#loadout button.ready small{color:#15323b;font-weight:800}
+#loadout button.ready b{color:white}
+.legend span:nth-child(7) i{background:#ffbe4a;border-radius:.096rem}
+#lootRecap{font-size:1.058rem;color:#ffe2ad;font-weight:700;margin-top:.99rem}
+#record{margin:.316rem 0 1.33rem}
+#frame.touch #toast{font-size:max(1.117rem,11px)}
+
+#toast.danger{background:#47201dee;border-color:#f08a70;color:#ffddbe;box-shadow:0 0 1rem #ff49222e}
+
+#turnActor[aria-pressed=true]{background:#ffcf65;color:#0b2530;border-color:#ffd878}
+#caliber{margin-left:.45rem;padding-left:.86rem;border-left:1px solid #9fbcbc85;color:#fff2d6}
+
+
+#routeButtons{margin-left:auto;display:flex;gap:.41rem}
+#routeButtons button{gap:.35rem;padding:0 .88rem;font-size:1.12rem;font-weight:750;border:.09rem solid #cdecea65;border-radius:.415rem;background:#0a202ad9;height:max(32px,2.92rem);color:#ecf7f6}
+#routeButtons button[aria-pressed=true]{color:#0a242c;background:#77f1d4;border-color:#b5fff2}
+#routeButtons #taskPath[aria-pressed=true]{background:#ffcc63;border-color:#ffe3a4}
+.mapPanel #routeButtons+.back{margin-left:0}
+#mission.detour #remaining,#mapGoal.tracking{color:#80ffdb}
+#mapGoal.warning{color:#ff9f8b}
+#mapLarge{display:block;cursor:pointer}
+/* Keep both rows of map controls inside the safe area. Allow the 2:1
+   chart to shrink first in a short landscape browser window. */
+#frame.touch #mapScreen{padding:var(--top) var(--sides) var(--bottom)}
+#frame.touch .mapPanel{
+  --mh:max(49px,4.86rem);--ml:max(22px,2.85rem);--mf:max(46px,5.46rem);
+  --chart:calc(100vmin - var(--top) - var(--bottom) - var(--mh) - var(--ml) - var(--mf) - 10px);
+  width:min(61rem,calc(2 * var(--chart) + 3.32rem));padding-bottom:0
+}
+#frame.touch .mapPanel header{height:var(--mh)}
+#frame.touch .mapPanel footer{height:var(--mf);padding-top:0}
+#frame.touch #mapResume{height:max(35px,3.35rem)}
+#frame.touch .mapPanel .legend{height:var(--ml);padding-block:0}
+#frame.touch #routeButtons button{min-height:38px;font-size:max(10.5px,1.12rem)}
+@media(max-width:340px),(max-height:340px){
+  #frame.touch .mapPanel header{gap:.6rem}
+  #frame.touch #routeButtons button{padding-inline:.72rem}
+  #frame.touch #mapArea{display:none}
+}
+
+canvas {touch-action:none}
+#bootGate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:#fff5de;background:#071e27}
+#bootGate>div{display:grid;justify-items:center;gap:15px;text-align:center;padding:18px}
+#bootGate b{font-size:28px;letter-spacing:3px;font-style:italic;color:#ffe996}
+#bootGate span{font:600 15px/1.6 system-ui,sans-serif;overflow-wrap:anywhere;max-width:28em}
+#bootGate progress{width:min(70vw,280px);accent-color:#ffcc4d}
+#bootGate button,#error button{min-height:42px;padding:0 20px;font-size:16px}
+#frame.touch :is(.square,.gun,#mission,.choices button,footer button,.confirmPanel button,.teamTags button,#deploy,#start,.twins button,#kitOwner button,.inspectTools button,#routeButtons button,#profile){min-height:40px;min-width:40px}
+#frame.touch .pausePanel{max-height:96%;overflow-y:auto;touch-action:pan-y}
+#frame.touch .pausePanel header{min-height:42px}
+#frame.touch #options button{min-height:40px}
+#frame.touch .pauseBody{padding:1rem 0}
+#frame.touch .pausePanel footer{padding-top:.66rem}
+#frame.touch .pausePanel{padding-bottom:.8rem}
+#frame.touch .pausePanel button{font-size:max(11px,1.14rem)}
+@media (max-height:360px),(max-width:360px){
+ #frame.touch .pausePanel header{height:40px;min-height:40px}
+ #frame.touch .pauseBody{padding:3px 0}
+ #frame.touch .pausePanel footer{padding-top:2px}
+ #frame.touch .pausePanel{padding-bottom:3px}
+ #frame.touch .choices{gap:2px}
+}
+.ldFunds,#coinsEarned,#packOffer,#pauseBalance{color:#ffdb7b;font-size:max(12px,1.1rem);font-weight:850}
+.ldFunds{padding:.67rem 1rem;border:1px solid #ffcf6454;border-radius:.5rem;background:#071b21e0;white-space:nowrap}
+.ldFunds b{font-size:1.15em;margin-left:.44em;font-variant-numeric:tabular-nums}
+#packOffer{padding:0 .8em;min-height:40px}
+#packOffer:disabled{opacity:.72}
+#aidConfirm{position:absolute;inset:0;margin:auto;border:1px solid #b3d6c4a6;background:#0c3139;color:#fff5de;border-radius:13px;padding:1.9rem;width:min(90%,36rem);font-size:max(14px,1.21rem)}
+#aidConfirm::backdrop{background:#00151cd6}
+#aidConfirm h2{font-size:1.28em}
+#aidConfirm p{margin:1em 0}
+#aidConfirm button{flex:1;min-height:42px;font-size:1em}
+#coinsEarned{margin-left:auto;letter-spacing:0;white-space:nowrap}
+#badge{gap:.45rem}
+#soundRetry{margin-right:auto;font-size:max(11px,1rem);min-height:40px;color:var(--lemon)}
+#soundRetry:not([hidden])+#pauseBalance{display:none}
+#loading{z-index:6}
+#error{z-index:7}
+.loader span{font-size:max(14px,1.12rem)}
+#frame.touch .gun:not(.on){transform:none}
+@media(orientation:portrait){
+ #aidConfirm{transform:rotate(90deg);width:min(82vh,36rem);max-width:88vh;max-height:94vw}
+}
+</style>
+</head>
+<body>
+<div id="bootGate" role="status"><div><b>离岛行动</b><span>正在载入海港雨夜…</span><progress aria-label="游戏加载中"></progress><button class="yellow" hidden onclick="location.reload()">点我重试</button></div></div>
+<main id="frame" data-state="boot" inert>
+  <div id="arena" hidden>
+    <canvas id="world"></canvas><canvas id="overlay"></canvas>
+    <div id="damage"></div>
+    <div id="moves" class="joystick"><div class="dial"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg></b></div><span>移动</span></div>
+    <div id="aims" class="joystick"><div class="dial"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg></b></div><span>瞄准射击</span></div>
+    <button id="partner" aria-label="切换队员"><i class="avatar"></i><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg></b><em id="matehp"></em><span id="mateName">刘锅</span><kbd>F</kbd></button>
+    <button id="search" hidden aria-label="搜寻物资"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg></i><span>搜寻</span><kbd>E</kbd></button>
+    <button id="melee" class="action" aria-label="近战"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 9l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385" /> <path d="M6.66 15.66l-3.32 -3.32a1.25 1.25 0 0 1 .42 -2.044l3.24 -1.296l6 -6l3 3l-6 6l-1.296 3.24a1.25 1.25 0 0 1 -2.044 .42z" /> </svg></i><span>近战</span><kbd>V</kbd></button>
+    <button id="reload" class="action" aria-label="换弹"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg><span>换弹</span><kbd>R</kbd></button>
+    <button id="pulse" class="action" aria-label="冲击波"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg></i><strong></strong><span>冲击波</span><kbd>空格</kbd></button>
+    <div id="ammo"><div id="supplyNote" role="status" hidden></div><button id="primary" class="gun"></button><button id="secondary" class="gun"></button></div>
+    <div id="status">
+      <button id="profile" aria-label="切换镜头距离"><i class="avatar"></i></button>
+      <div class="vitals"><div><b id="heroName">ROY</b><strong id="health">100</strong></div><div class="bar"><i id="hp"></i></div>
+      <div id="count"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 4c4.418 0 8 3.358 8 7.5c0 1.901 -.755 3.637 -2 4.96l0 2.54a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-2.54c-1.245 -1.322 -2 -3.058 -2 -4.96c0 -4.142 3.582 -7.5 8 -7.5z" /> <path d="M10 17v3" /> <path d="M14 17v3" /> <path d="M9 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M15 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> </svg><span id="kills">0</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /> </svg><span id="clock">00:00</span><span id="aids" title="小队血包，生命值降至 60 自动使用"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg><b id="meds">0</b></span></div></div>
+    </div>
+    <div id="runningBuff" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M4 17l5 1l.75 -1.5" /> <path d="M15 21l0 -4l-4 -3l1 -6" /> <path d="M7 12l0 -3l5 -1l3 3l3 1" /> </svg><span></span></div>
+    <button id="mission" aria-label="打开行动地图"><i id="letter">A</i><span><b id="goal"></b><small id="remaining"></small></span><div id="progress"></div></button>
+    <div id="rightbar"><button id="minimap" aria-label="查看整张地图"><canvas id="mapSmall"></canvas><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M16 4l4 0l0 4" /> <path d="M14 10l6 -6" /> <path d="M8 20l-4 0l0 -4" /> <path d="M4 20l6 -6" /> <path d="M16 20l4 0l0 -4" /> <path d="M14 14l6 6" /> <path d="M8 4l-4 0l0 4" /> <path d="M4 4l6 6" /> </svg></button>
+    <button class="square" id="pause" aria-label="暂停游戏"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> </svg></button></div>
+    <div id="toast" hidden></div><div id="onboard" hidden></div>
+  </div>
+  <section id="home">
+    <img class="bg" alt="" src="/lidao-assets/night.054e5f3fe8bb.webp" draggable="false">
+    <div id="menu">
+      <img class="logo" alt="丧尸清道夫 ROY · 离岛行动" src="/lidao-assets/series.977d04ee485b.webp" draggable="false">
+      <div class="homeButtons">
+        <button id="start" class="big yellow"><span>开始行动</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button>
+        <div class="twins">
+          <button id="gear" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 6l8 0" /> <path d="M16 6l4 0" /> <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 12l2 0" /> <path d="M10 12l10 0" /> <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 18l11 0" /> <path d="M19 18l1 0" /> </svg>武器库</button>
+          <button id="manual" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4z" /> <path d="M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232" /> <path d="M8 9v2" /> <path d="M7 10h2" /> <path d="M14 10h2" /> </svg>作战手册</button>
+        </div>
+      </div>
+    </div>
+    <div class="edition">3D 测试版 <i></i> 海港雨夜</div>
+    <div class="edgeTools"><span class="ldFunds">测试金币<b id="betaCoins">0</b></span><button class="square music" aria-label="音效"></button><button class="square fullscreen" aria-label="全屏"></button></div>
+  </section>
+  <section id="squadScreen" class="paper" hidden>
+    <header><button class="square back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg></button><h1>行动小队</h1>
+      <span class="countTeam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /> </svg> 2 / 2</span>
+      <div class="teamHelp">点选首发队员，另一人自动跟随射击</div>
+    </header>
+    <div class="briefing">
+      <div class="stage" id="stage">
+        <div class="tide"></div>
+        <div class="turnHint"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3a7 7 0 0 1 7 7v4l-3 -3" /> <path d="M22 11l-3 3" /> <path d="M8 15.5l-5 -3l5 -3l5 3v5.5l-5 3z" /> <path d="M3 12.5v5.5l5 3" /> <path d="M8 15.545l5 -3.03" /> </svg> 拖动模型旋转</div>
+        <div class="dais"></div><div class="dais twin"></div>
+        <div id="reference" hidden><div id="painted"></div><b>原画</b><b>游戏渲染</b></div>
+        <canvas id="lineup"></canvas>
+        <div class="inspectTools">
+          <button id="turnActor" class="plate" hidden aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3a7 7 0 0 1 7 7v4l-3 -3" /> <path d="M22 11l-3 3" /> <path d="M8 15.5l-5 -3l5 -3l5 3v5.5l-5 3z" /> <path d="M3 12.5v5.5l5 3" /> <path d="M8 15.545l5 -3.03" /> </svg> 慢转</button>
+          <button id="compareActor" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg> 原画对照</button>
+          <button id="zoomActor" class="plate" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M7 10l6 0" /> <path d="M10 7l0 6" /> <path d="M21 21l-6 -6" /> </svg> 放大</button>
+          <button id="inspectActor" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M4 17l5 1l.75 -1.5" /> <path d="M15 21l0 -4l-4 -3l1 -6" /> <path d="M7 12l0 -3l5 -1l3 3l3 1" /> </svg> 看动作</button>
+        </div>
+        <div id="demoAngles" hidden><button data-angle="0">正面</button><button data-angle="1">右前</button><button data-angle="2">正侧</button><button data-angle="3">右后</button><button data-angle="4">背面</button><button data-angle="5">专注</button></div>
+        <div id="demoActions" hidden><button data-act="0">待机</button><button data-act="1">跑动</button><button data-act="2">射击</button><button data-act="3">换弹</button><button data-act="4">近战</button></div>
+        <div class="teamTags"><button id="choose0" data-fighter="0"></button><button id="choose1" data-fighter="1"></button></div>
+      </div>
+      <div class="kit">
+        <div class="roleName"><h2 id="leadName"></h2><span id="leadRole"></span><button id="otherActor" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg> 换人</button></div>
+        <div class="briefSkill power"><i id="leadIcon"></i><div><b id="activeName"></b><p id="activeText"></p></div></div>
+        <div class="briefSkill trait"><i id="passIcon"></i><div><b id="passName"></b><p id="passText"></p></div></div>
+        <button id="editTeam" class="teamEdit">
+          <div><strong>随身装备</strong><span>武器库 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 6l6 6l-6 6" /> </svg></span></div>
+          <div id="weaponsList"></div>
+        </button>
+        <button id="deploy" class="yellow">双人出发 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button>
+      </div>
+    </div>
+  </section>
+  <section id="arsenal" class="paper" hidden>
+    <header><button class="square back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg></button>
+    <h1>武器库</h1><div id="kitOwner"><button data-owner="0">ROY</button><button data-owner="1">刘锅</button></div><div id="pairHint"></div>
+    <button class="yellow apply" id="applyGear"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l5 5l10 -10" /> </svg>完成改装</button></header>
+    <div class="arsenalBody">
+      <div id="inventory"></div>
+      <div id="bench">
+        <div id="gunHero">
+          <canvas id="inspect"></canvas>
+          <div id="weaponTitle"></div><div id="type"></div>
+          <div id="spin"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3a7 7 0 0 1 7 7v4l-3 -3" /> <path d="M22 11l-3 3" /> <path d="M8 15.5l-5 -3l5 -3l5 3v5.5l-5 3z" /> <path d="M3 12.5v5.5l5 3" /> <path d="M8 15.545l5 -3.03" /> </svg>拖动查看 <span id="caliber"></span></div>
+          <button id="resetGear"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3.06 13a9 9 0 1 0 .49 -4.087" /> <path d="M3 4.001v5h5" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> </svg>恢复原厂</button>
+        </div>
+        <div id="specs"></div>
+        <div id="attachments"></div>
+        <div id="loadout"></div>
+      </div>
+    </div>
+  </section>
+  <section id="guide" class="paper" hidden>
+    <header><button class="square back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg></button><h1>作战手册</h1>
+      <button class="yellow apply" id="guidePlay">开始行动 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button></header>
+    <div class="guideGrid">
+      <div class="character"><div class="heroimg"></div><div class="nameplate"><b>ROY</b><span>丧尸清道夫</span></div></div>
+      <div class="guideWords">
+        <h2>呼叫「椰子号」</h2>
+        <p>沿金色路标点亮灯塔、发送信号，再守住停机坪。物资箱可能引来尸潮。血包全队共用，生命降到 60 自动回复 40。</p>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg>移动</b><span>左摇杆移动，离开任务圈保留进度。</span><small>W A S D</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>沿门口箭头进屋。搜寻时移动、开火或受伤会中断。</span><small>E</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg>开火</b><span>拖右摇杆射击，点换弹补充弹匣。</span><small>左键 / R</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg>换人</b><span>点队友头像接管。靠近倒地队友 2 秒可救援。</span><small>F</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg>切枪</b><span>主武器要搜弹药。手枪无限备弹，仍要换弹。</span><small>Q / 1 / 2</small></div>
+        <div class="lesson power"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 9l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385" /> <path d="M6.66 15.66l-3.32 -3.32a1.25 1.25 0 0 1 .42 -2.044l3.24 -1.296l6 -6l3 3l-6 6l-1.296 3.24a1.25 1.25 0 0 1 -2.044 .42z" /> </svg>近战</b><span>按住近战连续挥击，会中断换弹。</span><small>V</small></div>
+        <div class="lesson buff"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg>技能</b><span>ROY 震开尸群，刘锅直线贯穿。分开冷却。</span><small>空格</small></div>
+      </div>
+    </div>
+  </section>
+  <section id="mapScreen" class="shade" hidden>
+    <div class="mapPanel">
+      <header><h1>行动地图</h1><span id="mapArea"></span>
+        <div id="routeButtons" role="group" aria-label="选择路线">
+          <button id="taskPath"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /> <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /> </svg>任务路线</button>
+          <button id="findAmmo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>找弹药</button>
+          <button id="findMeds"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg>找血包</button>
+        </div><button class="square back" aria-label="关闭地图"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /> </svg></button></header>
+      <canvas id="mapLarge" aria-label="点选物资箱标记路线"></canvas>
+      <div class="legend"><span><i></i>主控</span><span><i></i>当前目标</span><span><i></i>感染者</span><span><i></i>医疗箱</span><span><i></i>弹药箱</span><span><i></i>队友</span><span><i></i>物资箱</span></div>
+      <footer><span id="mapGoal"></span><button id="mapResume" class="yellow apply">继续行动 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button></footer>
+    </div>
+  </section>
+  <section id="pauseScreen" class="shade" hidden>
+    <div class="pausePanel">
+      <header><h1>行动暂停</h1><button id="soundRetry" hidden>重试音效</button><b id="pauseBalance"></b><button class="square music" aria-label="音效"></button><button class="square fullscreen" aria-label="全屏"></button></header>
+      <div class="pauseBody">
+        <div class="choices">
+          <button id="resume" class="yellow apply"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 4v16l13 -8z" /> </svg>继续行动</button>
+          <button id="pg" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 6l8 0" /> <path d="M16 6l4 0" /> <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 12l2 0" /> <path d="M10 12l10 0" /> <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 18l11 0" /> <path d="M19 18l1 0" /> </svg>武器改装</button>
+          <button id="pm" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /> <path d="M9 4v13" /> <path d="M15 7v13" /> </svg>行动地图</button>
+          <button id="ph" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4z" /> <path d="M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232" /> <path d="M8 9v2" /> <path d="M7 10h2" /> <path d="M14 10h2" /> </svg>作战手册</button>
+        </div>
+        <div id="options"></div>
+      </div>
+      <footer><button id="returnHome"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /> </svg>返回首页</button><button id="packOffer" class="plate"><span id="packLabel"></span></button><button id="restart"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /> </svg>重新开始</button></footer>
+    </div>
+  </section>
+  <dialog id="aidConfirm" aria-labelledby="aidTitle">
+    <h2 id="aidTitle">花 60 测试金币补充一个小队血包？</h2><p id="aidInfo"></p>
+    <footer><button id="aidBack" class="plate" autofocus>取消</button><button id="aidBuy" class="yellow">确认购买</button></footer>
+  </dialog>
+  <section id="confirm" class="shade" hidden><div class="confirmPanel"><h2 id="confirmTitle"></h2>
+      <p>两位队员的武器配置都会保留。</p><footer><button class="plate back">取消</button><button id="accept" class="yellow apply">确定</button></footer></div></section>
+  <section id="result" class="shade" hidden>
+    <div class="endPanel"><div class="teammates"><div class="heroimg"></div><div class="heroimg liuArt"></div></div><div class="endWords">
+      <div id="badge"></div><h1 id="outcome"></h1><p id="recap"></p><div id="score"></div>
+      <div id="lootRecap"></div><div id="record"></div>
+      <footer><button class="plate" id="endHome"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /> </svg>首页</button>
+        <button class="plate" id="endGuns">武器库</button><button class="yellow apply" id="again"></button></footer>
+    </div></div>
+  </section>
+  <div id="loading" class="shade" hidden><div class="loader"><b>离岛行动</b><span id="loadingText">正在进入海港</span><i></i></div></div>
+  <div id="error" class="shade" hidden><div class="confirmPanel"><h2>无法载入 3D 场景</h2><p id="reason"></p><button onclick="location.reload()" class="yellow apply">重新载入</button></div></div>
+</main>
+
+</body>
+</html>
