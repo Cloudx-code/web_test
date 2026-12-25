@@ -51,7 +51,7 @@ window.ldReady=()=>{
 <link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.2402cf5ad0e1.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.d86d824af63e.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -114,7 +114,9 @@ b,kbd,strong{font-variant-numeric:tabular-nums}
 #count{font-size:.96rem;color:#e2eeeb;gap:.37rem;line-height:1}
 #count .ico{width:1.04em;height:1.04em;color:#d6e8e8}
 #count #kills{margin-right:.77rem}
-#runningBuff{left:var(--pad);top:6.3rem;font-size:1.011rem;color:#7bffd0;background:#052928e6;border-radius:.32rem;padding:.294rem .711rem;gap:.44rem;font-weight:700}
+#runningBuff{left:var(--pad);top:calc(var(--gap) + 5.12rem);font-weight:700;flex-direction:column;align-items:flex-start;gap:.24rem;pointer-events:none}
+#runningBuff span{font-size:max(10px,1.011rem);color:#7bffd0;background:#052928e6;border-radius:.32rem;padding:.294rem .61rem;line-height:1.3}
+#runningBuff #standBuff{font-variant-numeric:tabular-nums;color:#ffe1a6;background:#251f14eb;border:1px solid #ffd27a52}
 #rightbar{right:var(--pad);top:var(--gap);gap:.71rem;align-items:flex-start}
 #rightbar .square{width:3.36rem;height:3.36rem;background:#0a202bcf}
 #minimap{overflow:hidden;width:11.17rem;height:7.69rem;background:#142f38;border-color:#d5edf7b0}
@@ -256,7 +258,7 @@ header .square{height:3.13rem;width:3.13rem}
 .pauseBody{display:grid;grid-template-columns:44% auto;gap:1.8rem;padding:1.76rem 0}
 .choices{display:grid;gap:.825rem}
 .choices button{min-height:3.495rem}
-#options{display:grid;grid-template-rows:repeat(5,1fr);align-items:center}
+#options{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));align-items:center}
 #options button{height:100%;justify-content:space-between;color:#c7d7d4;font-size:1.162rem;border-bottom:1px solid var(--stroke);font-weight:650}
 #options button b{display:flex;gap:.3rem;align-items:center;color:#ffe4ab}
 #options button b .ico{width:1.11rem}
@@ -548,7 +550,6 @@ footer button{font-size:1.138rem;height:2.85rem}
 .solo.zoomed #lineup{top:5%;height:90%}
 .solo.zoomed .turnHint{visibility:hidden}
 .compact #otherActor{font-size:.988rem;padding:.12rem .65rem}
-#frame[data-lead="1"] #runningBuff .ico{display:none}
 #frame.touch #partner,#frame.touch .action{min-width:42px;min-height:42px}
 
 .solo .turnHint{display:none}
@@ -690,6 +691,12 @@ footer button{font-size:1.138rem;height:2.85rem}
 :is(#modes,#partySize) button[aria-pressed=true]{color:#0d2a2d;background:linear-gradient(155deg,#a3f3d3,#55d8b7);border-color:#c2ffdf;box-shadow:0 .18rem .4rem #021b1f42}
 #modes #realMode[aria-pressed=true]{color:#2b210e;background:linear-gradient(155deg,#ffe097,#f5b54e);border-color:#ffe7a8}
 #frame.compact .teamHelp{display:none}
+#mission.onsite{background:linear-gradient(110deg,#302811f7,#13272cee);border-color:#ffda80ad}
+#mission.onsite #remaining{font-variant-numeric:tabular-nums;white-space:nowrap}
+#mission.holding{background:linear-gradient(110deg,#0c3833f7,#0c262cee);border-color:#6ff3ceaa}
+#mission.holding #letter{border-color:#73f6cc;background:#16e8aa21;color:#99ffdf}
+#mission.holding #remaining{color:#9bffde}
+#mission.holding #progress{background:#72f7c5}
 #frame.realistic #letter{font:900 1.004rem/1 "PingFang SC",system-ui,sans-serif;letter-spacing:-.07em;min-width:max(24px,2.7rem)}
 #pauseMode{font-size:.75em;color:#a5e9cf;letter-spacing:0}
 #taskPath:disabled{opacity:.73;background:none;color:#ccece1;border-style:dashed}
@@ -715,7 +722,7 @@ footer button{font-size:1.138rem;height:2.85rem}
 #buddyHint{font-style:normal}
 #frame.compact #modes button,#frame.compact #partySize button{padding:0 .66rem;min-width:8rem}
 @media(max-width:700px) and (max-height:700px){#squadScreen #teamHelp{display:none}}
-#frame #runningBuff.desperate{font-size:max(1rem,11px);background:#3b141afa;color:#ffce78;border:1px solid #f98a65;min-height:21px;max-width:48%;white-space:normal;line-height:1.3}
+#runningBuff.desperate #standBuff{font-size:max(1rem,11px);background:#3b141afa;color:#ffce78;border-color:#f98a65;min-height:21px}
 
 /* Painted pre-deployment portraits. The motion viewer is opt-in. */
 #stage:not(.solo){border-radius:.77rem;container:casting / size}
@@ -758,6 +765,93 @@ footer button{font-size:1.138rem;height:2.85rem}
 #frame.compact #realMode{min-width:9.19rem}
 #realMode small{letter-spacing:0}
 
+#mission.boss{background:linear-gradient(114deg,#451819f7,#23171ff2);border-color:#f97a59df;min-width:max(153px,15.5rem);padding-bottom:max(.83rem,8px)}
+#mission.boss #letter{background:#ae302a70;color:#ffb887;border-color:#ff9160;font:900 max(15px,1.38rem)/1 Georgia,serif;letter-spacing:0}
+#mission.boss #remaining{white-space:nowrap;color:#ffd6ba;letter-spacing:.01em}
+#mission.boss #progress{height:max(4px,.374rem);background:linear-gradient(90deg,#fb4634,#ffad61)}
+#mission.boss:after{content:"";position:absolute;bottom:0;left:50%;height:max(4px,.374rem);width:max(2px,.175rem);background:#32191e}
+#mission.boss.opening{border-color:#77fce2;background:linear-gradient(114deg,#082d31f7,#11222cf6)}
+#mission.boss.opening #remaining{color:#7cffe1}
+#mission.boss.opening #letter{background:#165458;color:#a3ffee;border-color:#78ffe4}
+/* Subtitle shares the supply readout slot. Zero interactive surface. */
+#radioLine{display:flex;align-items:center;gap:.73em;position:absolute;bottom:calc(100% + .5rem);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(37 * var(--landH) / 45);font-size:max(13px,1.2rem);line-height:1.46;color:#fffaee;background:#07171deb;box-shadow:0 .15em .6em #04111759;padding:.35em .88em .4em .72em;border-left:3px solid #f9ba4f;pointer-events:none;text-shadow:0 1px 2px #071920;font-weight:600}
+#voiceName{flex:none;color:#ffd079;letter-spacing:.025em}
+#radioLine.distant{border-color:#87d4cb}
+#radioLine.distant #voiceName{color:#98e6e2}
+#frame.compact #radioLine{max-width:calc(.49 * var(--landH));font-size:max(12px,1.075rem)}
+#frame.shortResult #radioLine{font-size:12px;max-width:calc(.76 * var(--landH))}
+#reportHead{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
+#logEnd,#logOpen{color:#ffda8c}
+#logEnd{min-height:24px;margin:-.34rem 0;gap:.27em;font-size:max(10px,1.03rem)}
+#logOpen{min-height:32px}
+#fieldLog{background:#031217ee}
+.logPanel{position:relative;background:linear-gradient(120deg,#143740,#071d27);border:1px solid #81a5a673;width:min(54rem,88%);max-width:88%;height:86%;padding:0 2rem 1.24rem;border-radius:.65rem;display:flex;flex-direction:column;box-shadow:0 .9rem 2rem #0005}
+.logPanel header{display:flex;align-items:center;justify-content:space-between;min-height:max(52px,5.3rem);border-bottom:1px solid #79939852}
+.logPanel h1{font-size:max(18px,1.74rem)}
+#logReturn{min-height:42px;font-size:max(13px,1.1rem)}
+#radioEntries{min-height:0;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 1.1rem 1.23rem .2rem;font-size:max(13px,1.17rem);-webkit-overflow-scrolling:touch}
+#radioEntries h3{font-size:.87em;color:#ffce79;letter-spacing:.15em;margin-top:1.27em;display:flex;align-items:center;gap:.8em}
+#radioEntries h3:after{content:"";flex:1;border-top:1px solid #51717275}
+#radioEntries p{display:grid;grid-template-columns:3.72em 3.91em 1fr;align-items:baseline;line-height:1.53;padding:.51em 0 0;color:#f9f4e9}
+#radioEntries time{font:500 .86em ui-monospace,monospace;color:#91adbc}
+#radioEntries b{color:#83e3cc}
+/* The photographer is read-only. No action button is added to either thumb zone. */
+#escortStatus{font-size:max(10px,1.08rem);line-height:1.28;display:flex;position:relative;align-items:center;gap:.36em;min-width:12.65em;max-width:17.26rem;color:#fff4d6;background:#081c25ed;border:1px solid #bfa77791;border-radius:.42em;padding:.34em .61em .57em .54em;overflow:hidden;font-variant-numeric:tabular-nums}
+#escortStatus .ico{width:1.25em;height:1.25em;color:#ffd786}
+#escortStatus strong{color:#ffdea3}
+#escortStatus em{font-style:normal;display:flex;align-items:center;gap:.13em;margin-left:auto;padding-left:.51em;border-left:1px solid #fff4ce55;color:#9af7f5}
+#escortStatus em .ico{color:currentColor;width:.98em}
+#escortStatus.cool em{color:#cad6dd}
+#escortBar{height:max(2px,.202em);position:absolute;bottom:0;left:0;background:#ffc064;transition:width .2s}
+#escortStatus.hurt{background:#57222aee;border-color:#ff9469;color:#fff3d7}
+#escortStatus.hurt #escortBar{background:#ff674c}
+#escortStatus.fired{border-color:#a3edff;background:#135972}
+#frame.compact #escortStatus{max-width:unset}
+/* Wider landscape pause panel. Controls stay reachable without scrolling
+   through a nested panel on the short side of a phone. */
+#frame.touch .pausePanel{
+  width:min(91%,max(570px,55rem));height:min(94%,max(365px,36rem));max-height:94%;
+  padding:0 clamp(12px,2.64%,2.125rem);display:grid;
+  grid-template-rows:max(45px,4.72rem) 1fr max(45px,4.66rem);
+  overflow:visible;
+}
+#frame.touch .pausePanel header{height:100%;min-height:0}
+#frame.touch .pausePanel h1{font-size:max(17px,1.66rem)}
+#frame.touch .pausePanel header button{height:80%;min-height:38px;min-width:40px}
+#frame.touch .pauseBody{
+  grid-template-columns:40% 1fr;gap:max(13px,1.69rem);min-height:0;
+  padding:max(7px,1.12rem) 0
+}
+#frame.touch .pausePanel .choices{grid-template-rows:repeat(4,minmax(0,1fr));gap:max(4px,.68rem);min-height:0}
+#frame.touch .pausePanel .choices button{
+   min-height:0;height:100%;font-size:max(13px,1.31rem);padding:0 .65em;gap:.46em
+}
+#frame.touch #pauseMode{font-size:max(10px,.81em);white-space:nowrap}
+#frame.touch #options{
+  grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:0;gap:max(4px,.58rem)
+}
+#frame.touch #options button{
+  min-height:0;border:1px solid #8daad642;font-size:max(12px,1.17rem);gap:.18em;
+  border-radius:.44em;background:#051c25a3;flex-direction:column;align-items:stretch;
+  padding:0 .89em;justify-content:center;text-align:left;color:#bdd3d8
+}
+#frame.touch #options button b{justify-content:space-between;font-size:1.135em;color:#ffdf97}
+#frame.touch #options button .ico{width:1.03em;height:1.03em}
+#frame.touch #options button:active{background:#215060}
+#frame.touch .pausePanel footer{padding:0;align-items:center;gap:3px}
+#frame.touch .pausePanel footer button{font-size:max(12px,1.125rem);height:100%;min-height:0;padding:0 .41em;gap:.28em}
+#frame.touch .pausePanel footer #packOffer{height:80%;min-height:37px}
+#frame.touch .pausePanel footer .ico{height:1.3em;width:1.3em}
+#frame.touch .logPanel{width:min(90%,max(545px,54rem));max-width:90%;height:91%}
+#frame.touch #radioEntries{touch-action:none;font-size:max(13px,1.125rem)}
+#frame.touch #radioEntries p{grid-template-columns:3.59em 4.644em 1fr}
+@media(max-height:340px),(max-width:340px){
+ #frame.touch .pausePanel{height:96%;max-height:96%;grid-template-rows:42px 1fr 42px}
+ #frame.touch .pauseBody{padding:5px 0}
+ #frame.touch .pausePanel .choices{gap:4px}
+}
+
+
 canvas {touch-action:none}
 #bootGate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:#fff5de;background:#071e27}
 #bootGate>div{display:grid;justify-items:center;gap:15px;text-align:center;padding:18px}
@@ -766,20 +860,6 @@ canvas {touch-action:none}
 #bootGate progress{width:min(70vw,280px);accent-color:#ffcc4d}
 #bootGate button,#error button{min-height:42px;padding:0 20px;font-size:16px}
 #frame.touch :is(.square,.gun,#mission,.choices button,footer button,.confirmPanel button,.teamTags button,#deploy,#start,.twins button,#kitOwner button,.inspectTools button,#routeButtons button,#profile){min-height:40px;min-width:40px}
-#frame.touch .pausePanel{max-height:96%;overflow-y:auto;touch-action:pan-y}
-#frame.touch .pausePanel header{min-height:42px}
-#frame.touch #options button{min-height:40px}
-#frame.touch .pauseBody{padding:1rem 0}
-#frame.touch .pausePanel footer{padding-top:.66rem}
-#frame.touch .pausePanel{padding-bottom:.8rem}
-#frame.touch .pausePanel button{font-size:max(11px,1.14rem)}
-@media (max-height:360px),(max-width:360px){
- #frame.touch .pausePanel header{height:40px;min-height:40px}
- #frame.touch .pauseBody{padding:3px 0}
- #frame.touch .pausePanel footer{padding-top:2px}
- #frame.touch .pausePanel{padding-bottom:3px}
- #frame.touch .choices{gap:2px}
-}
 .ldFunds,#coinsEarned,#packOffer,#pauseBalance{color:#ffdb7b;font-size:max(12px,1.1rem);font-weight:850}
 .ldFunds{padding:.67rem 1rem;border:1px solid #ffcf6454;border-radius:.5rem;background:#071b21e0;white-space:nowrap}
 .ldFunds b{font-size:1.15em;margin-left:.44em;font-variant-numeric:tabular-nums}
@@ -820,14 +900,21 @@ canvas {touch-action:none}
       <button id="frag" class="throwBtn" data-throw="0" aria-label="手榴弹" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0z" /> <path d="M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1" /> <path d="M7 13a3 3 0 0 1 3 -3" /> </svg><span>手榴弹</span><b>0</b><kbd>G</kbd></button>
       <button id="firebomb" class="throwBtn" data-throw="1" aria-label="燃烧弹" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235" /> </svg><span>燃烧弹</span><b>0</b><kbd>T</kbd></button>
     </div>
-    <div id="ammo"><div id="supplyNote" role="status" hidden></div><button id="primary" class="gun"></button><button id="secondary" class="gun"></button></div>
+    <div id="ammo">
+      <div id="radioLine" role="status" aria-live="polite" aria-atomic="true" hidden><b id="voiceName"></b><span id="voiceLine"></span></div>
+      <div id="supplyNote" role="status" hidden></div><button id="primary" class="gun"></button><button id="secondary" class="gun"></button></div>
     <div id="status">
       <button id="profile" aria-label="切换镜头距离"><i class="avatar"></i></button>
       <div class="vitals"><div><b id="heroName">ROY</b><strong id="health">100</strong></div><div class="bar"><i id="hp"></i></div>
       <div id="count"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 4c4.418 0 8 3.358 8 7.5c0 1.901 -.755 3.637 -2 4.96l0 2.54a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-2.54c-1.245 -1.322 -2 -3.058 -2 -4.96c0 -4.142 3.582 -7.5 8 -7.5z" /> <path d="M10 17v3" /> <path d="M14 17v3" /> <path d="M9 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M15 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> </svg><span id="kills">0</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /> </svg><span id="clock">00:00</span><span id="aids" title="小队血包，生命值降至 60 自动使用"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg><b id="meds">0</b></span></div></div>
     </div>
-    <div id="runningBuff" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M4 17l5 1l.75 -1.5" /> <path d="M15 21l0 -4l-4 -3l1 -6" /> <path d="M7 12l0 -3l5 -1l3 3l3 1" /> </svg><span></span></div>
-    <button id="mission" aria-label="打开行动地图"><i id="letter">A</i><span><b id="goal"></b><small id="remaining"></small></span><div id="progress"></div></button>
+    <div id="runningBuff" hidden>
+      <div id="escortStatus" hidden aria-label="摄影师护送状态">
+        <svg viewBox="0 0 24 24" class="ico" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V9q0-2 2-2z"/><circle cx="12" cy="13.5" r="4"/></svg>
+        <b>菜菜</b><strong id="escortHP"></strong><i id="escortBar"></i><em><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg><b id="flashTime"></b></em>
+      </div>
+      <span id="standBuff" hidden></span><span id="skillBuff" hidden></span></div>
+    <button id="mission" aria-label="打开行动地图" aria-describedby="goal remaining"><i id="letter">A</i><span><b id="goal"></b><small id="remaining"></small></span><div id="progress"></div></button>
     <div id="rightbar"><button id="minimap" aria-label="查看整张地图"><canvas id="mapSmall"></canvas><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M16 4l4 0l0 4" /> <path d="M14 10l6 -6" /> <path d="M8 20l-4 0l0 -4" /> <path d="M4 20l6 -6" /> <path d="M16 20l4 0l0 -4" /> <path d="M14 14l6 6" /> <path d="M8 4l-4 0l0 4" /> <path d="M4 4l6 6" /> </svg></button>
     <button class="square" id="pause" aria-label="暂停游戏"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M6 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> <path d="M14 5m0 1a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1z" /> </svg></button></div>
     <div id="toast" hidden></div><div id="onboard" hidden></div>
@@ -855,7 +942,7 @@ canvas {touch-action:none}
         <button id="duoMode" aria-label="双人行动，带一名队友" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /> </svg><span>双人<small>队友跟随</small></span></button>
       </div>
       <div id="modes" role="group" aria-label="行动难度">
-        <button id="realMode" data-mode="realistic" aria-pressed="true" aria-label="写实模式，推荐，无任务标记，自行探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 16l2 -6l6 -2l-2 6l-6 2" /> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 3l0 2" /> <path d="M12 19l0 2" /> <path d="M3 12l2 0" /> <path d="M19 12l2 0" /> </svg><span>写实<em>推荐</em><small>无标记探索</small></span></button>
+        <button id="realMode" data-mode="realistic" aria-pressed="true" aria-label="写实模式，推荐，自行寻路，到场显示任务范围"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 16l2 -6l6 -2l-2 6l-6 2" /> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 3l0 2" /> <path d="M12 19l0 2" /> <path d="M3 12l2 0" /> <path d="M19 12l2 0" /> </svg><span>写实<em>推荐</em><small>自主寻路</small></span></button>
         <button id="easyMode" data-mode="easy" aria-pressed="false" aria-label="简易模式，显示任务路线"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /> <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /> </svg><span>简易<small>路线引导</small></span></button>
       </div>
     </header>
@@ -917,7 +1004,7 @@ canvas {touch-action:none}
       <div class="character"><div class="heroimg"></div><div class="nameplate"><b>ROY</b><span>侦察 · 驯犬</span></div></div>
       <div class="guideWords">
         <h2>呼叫「椰子号」</h2>
-        <p id="guideMission">简易有任务引导，写实靠地标寻路。启动主站，操作分站，再回主站。三处任务依次触发 1、2、2 波尸潮。</p>
+        <p id="guideMission">简易沿路线前进，写实自行寻路，到场后进圈停留。启动主站，操作分站，再回主站。三处任务依次触发 1、2、2 波尸潮。</p>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg>移动</b><span>左摇杆移动，点任务查看简报。离开保留进度。</span><small>W A S D</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>进屋搜弹药。惊扰哭泣者会遭致命扑击。</span><small>E</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg>开火</b><span>拖右摇杆射击，点换弹补充弹匣。</span><small>左键 / R</small></div>
@@ -953,7 +1040,13 @@ canvas {touch-action:none}
         </div>
         <div id="options"></div>
       </div>
-      <footer><button id="returnHome"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /> </svg>返回首页</button><button id="packOffer" class="plate"><span id="packLabel"></span></button><button id="restart"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /> </svg>重新开始</button></footer>
+      <footer><button id="returnHome"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /> </svg>返回首页</button><button id="logOpen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 12h4.5l1.5 -6l4 12l2 -9l1.5 3h4.5" /> </svg>通讯记录</button><button id="packOffer" class="plate"><span id="packLabel"></span></button><button id="restart"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /> </svg>重新开始</button></footer>
+    </div>
+  </section>
+  <section id="fieldLog" class="shade" aria-label="本次行动通讯记录" hidden>
+    <div class="logPanel">
+      <header><h1>通讯记录</h1><button id="logReturn" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg><span id="logReturnText"></span></button></header>
+      <div id="radioEntries" tabindex="0" aria-label="本局通讯记录"></div>
     </div>
   </section>
   <dialog id="aidConfirm" aria-labelledby="aidTitle">
@@ -975,7 +1068,7 @@ canvas {touch-action:none}
         </div>
       </div>
       <div class="endWords">
-      <div id="badge"></div><h1 id="outcome"></h1><p id="recap"></p>
+      <div id="reportHead"><div id="badge"></div><button id="logEnd"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 12h4.5l1.5 -6l4 12l2 -9l1.5 3h4.5" /> </svg>通讯记录</button></div><h1 id="outcome"></h1><p id="recap"></p>
       <div id="voices" aria-live="polite"><p id="line0"><b></b><span></span></p><p id="line1"><b></b><span></span></p></div>
       <div id="score"></div>
       <div id="lootRecap"></div><div id="record"></div>
