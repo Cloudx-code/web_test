@@ -119,6 +119,22 @@
       color: #7c88ae;
       font-size: 12px;
     }
+    .roy-showcase.with-lidao { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto auto; }
+    .with-lidao.roy-showcase .roy-feature { grid-row:auto; min-height:0; }
+    .with-lidao .lidao-poster .roy-scene { object-position:65% 45%; }
+    .with-lidao .lidao-poster .roy-title { width:54%; }
+    .with-lidao .lidao-poster b { background:#ffca54; }
+    @media (min-width:801px) {
+      .with-lidao.roy-showcase { grid-template-rows:auto auto min(22vw,230px); }
+      .with-lidao.roy-showcase .roy-feature { gap:10px; }
+    }
+    @media (min-width:361px) and (max-width:600px) {
+      .with-lidao.roy-showcase .roy-feature { aspect-ratio:16/9; }
+    }
+    @media (max-width:360px) {
+      .with-lidao.roy-showcase .roy-feature { aspect-ratio:1.6; }
+      .with-lidao.roy-showcase b { font-size:12px; padding-inline:7px; gap:5px; white-space:nowrap; }
+    }
     .roy-showcase { display: none; } /* Keep the original links usable if poster styles fail. */
   </style>
   <link rel="stylesheet" href="/roy-assets/poster.43f88a63fc.css" />
@@ -132,8 +148,14 @@
       <div class="wallet-sub">全站游戏通用：在任意小游戏里赚，在任意小游戏里花</div>
     </div>
 
-    <nav class="roy-showcase" aria-label="游戏抢先玩">
+    <nav class="roy-showcase with-lidao" aria-label="游戏抢先玩">
       <div class="roy-caption"><strong>游戏推荐</strong><span>测试版金币单独记，不影响正式版</span></div>
+      <a class="roy-feature lidao-poster" href="/lidao-beta.html">
+        <img class="roy-scene" src="/lidao-assets/night.054e5f3fe8bb.webp" width="1510" height="720" alt="" fetchpriority="high" />
+        <img class="roy-title" src="/lidao-assets/series.977d04ee485b.webp" width="872" height="436" alt="离岛行动" />
+        <span>独闯雨夜海港，或带上搭档撤离</span>
+        <b>进入测试版 <small>3D</small></b>
+      </a>
       <a class="roy-feature" href="/roy-beta.html">
         <img class="roy-scene" src="/roy-assets/cover.2d3fa94552.webp" width="960" height="540" alt="" fetchpriority="high" />
         <img class="roy-title" src="/roy-assets/logo.506fc9cb95.webp" width="590" height="328" alt="丧尸清道夫 Roy" />
@@ -250,7 +272,7 @@
       <div class="card">
         <div>
           <div class="name">🚁 离岛行动 · 3D 测试版</div>
-          <div class="summary">从 ROY、刘锅、九锅和云云中选两人，进屋搜物资，边转移边应付五波尸潮，最后登机撤离。手机建议横屏玩。</div>
+          <div class="summary">从四名队员中选一人或两人，进屋搜物资，用手榴弹和燃烧弹挡住尸潮。写实模式靠地标找路，简易模式有路线引导。手机建议横屏玩。</div>
         </div>
         <a class="btn" href="/lidao-beta.html">进入测试版</a>
       </div>

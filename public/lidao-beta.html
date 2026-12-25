@@ -51,7 +51,7 @@ window.ldReady=()=>{
 <link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.258452230941.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.2402cf5ad0e1.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -445,7 +445,9 @@ footer button{font-size:1.138rem;height:2.85rem}
 .briefSkill b{font-size:1.467rem}
 .briefSkill small{font-size:1rem;color:#ffcf63;margin-left:.86rem}
 .trait small{color:var(--mint)}
-.briefSkill p{font-size:1.14rem;line-height:1.43;margin-top:.43rem}
+.roleName #inspectActor{align-self:center;flex:none;margin-left:auto;color:#e1f4ed;background:#123943;border-color:#699b99;font-size:max(10px,1.05rem);min-height:max(33px,2.9rem)}
+.roleName:has(#inspectActor){align-items:center;gap:.8rem}
+.briefSkill p{text-wrap:balance;font-size:1.14rem;line-height:1.43;margin-top:.43rem}
 .teamEdit{background:#113841;border-radius:.6rem;padding:.82rem 1.18rem;display:block;min-width:0;border:1px solid #e8ffff45}
 .teamEdit>div{font-size:1.18rem;justify-content:space-between}
 .teamEdit>div>span{color:#ffda68;font-size:1.06rem}
@@ -649,7 +651,7 @@ footer button{font-size:1.138rem;height:2.85rem}
 #frame.touch .briefSkill b{font-size:max(13px,1.48rem)}
 #frame.touch .teamTags button{min-height:max(34px,3.47rem)}
 #frame.touch #deploy{min-height:42px}
-#frame.touch .inspectTools button{min-height:34px}
+#frame.touch .inspectTools button,#frame.touch .roleName #inspectActor{min-height:34px}
 #pulse.castingSkill{border-color:#faf0ab;box-shadow:0 0 1.04rem #ffb34096}
 #frame .action#pulse span{font-size:max(9px,.97rem);letter-spacing:-.04em}
 @media(max-height:415px),(orientation:portrait) and (max-width:415px){
@@ -677,6 +679,84 @@ footer button{font-size:1.138rem;height:2.85rem}
 #mission.wave #remaining{color:#ffb69b}
 #frame.touch #remaining{font-size:max(10px,.997rem)}
 #frame.touch #goal{font-size:max(12px,1.235rem)}
+
+/* Keep both difficulties in reach without an extra modal over the team. */
+#squadScreen .teamHelp{margin:0 0 0 .55rem;font-size:max(.984rem,10px);color:#b6d6d3}
+:is(#modes,#partySize){display:flex;flex-shrink:0;padding:.23rem;gap:.18rem;border:1px solid #85bfba59;border-radius:.73rem;background:#071d29dd;margin-left:auto}
+:is(#modes,#partySize) button{height:max(36px,3.62rem);padding:0 1.04rem;min-width:8.98rem;font-size:max(1.27rem,12px);gap:.6rem;line-height:1.05;color:#b2cbce;border-radius:.5rem;border:1px solid transparent}
+:is(#modes,#partySize) button span{text-align:left;letter-spacing:.025em}
+:is(#modes,#partySize) small{display:block;margin-top:.21rem;font-size:max(.847rem,9px);font-weight:660;letter-spacing:.025em}
+:is(#modes,#partySize) button .ico{width:1.9rem;height:1.9rem;min-width:16px;min-height:16px}
+:is(#modes,#partySize) button[aria-pressed=true]{color:#0d2a2d;background:linear-gradient(155deg,#a3f3d3,#55d8b7);border-color:#c2ffdf;box-shadow:0 .18rem .4rem #021b1f42}
+#modes #realMode[aria-pressed=true]{color:#2b210e;background:linear-gradient(155deg,#ffe097,#f5b54e);border-color:#ffe7a8}
+#frame.compact .teamHelp{display:none}
+#frame.realistic #letter{font:900 1.004rem/1 "PingFang SC",system-ui,sans-serif;letter-spacing:-.07em;min-width:max(24px,2.7rem)}
+#pauseMode{font-size:.75em;color:#a5e9cf;letter-spacing:0}
+#taskPath:disabled{opacity:.73;background:none;color:#ccece1;border-style:dashed}
+#throws{display:flex;position:absolute;right:max(5.78rem,var(--pad));bottom:max(22.45rem,calc(16.77rem + 49px));gap:max(.66rem,6px);z-index:2;pointer-events:none}
+.throwBtn{position:relative;pointer-events:auto;flex-direction:column;gap:.04rem;border-radius:1.13rem;min-width:48px;min-height:42px;width:5.47rem;height:4.44rem;color:#fff1bf;border:.13rem solid #e5c083;background:linear-gradient(145deg,#3d3a29f7,#121f25ed);box-shadow:0 .22rem .7rem #0005,inset 0 0 .42rem #fff2}
+.throwBtn .ico{height:2.12rem;width:2.12rem;min-width:18px;min-height:18px;stroke-width:2.05}
+.throwBtn span{font-size:max(1rem,10px);font-weight:850}
+.throwBtn b{position:absolute;right:-.22rem;top:-.44rem;min-width:max(1.51rem,14px);height:max(1.51rem,14px);border-radius:50%;background:#ffde7a;color:#182929;display:grid;place-items:center;font:bold max(1.03rem,10px)/1 Arial;box-shadow:0 .1rem .27rem #07171877}
+.throwBtn kbd{position:absolute;left:-.3rem;top:-.34rem}
+#firebomb{border-color:#ff9c75;color:#ffc4a7;background:linear-gradient(140deg,#583127ee,#251c20f7)}
+#firebomb b{background:#ffa780}
+#throws.cool button{filter:grayscale(.58);opacity:.64}
+#throws .castingSkill{transform:scale(1.061);box-shadow:0 0 1.1rem #ffd78086;border-color:white;color:#fff}
+#frame.compact #throws{right:4.8rem}
+@media(max-width:580px) and (max-height:580px){
+ #squadScreen .teamHelp{display:none}
+}
+
+
+#squadScreen #modes{margin-left:0}
+#squadScreen .stage.single .dais.twin{display:none}
+#squadScreen .stage.single .dais:not(.twin){left:29%;border-color:#ffcf67;background:#ffba3721}
+#buddyHint{font-style:normal}
+#frame.compact #modes button,#frame.compact #partySize button{padding:0 .66rem;min-width:8rem}
+@media(max-width:700px) and (max-height:700px){#squadScreen #teamHelp{display:none}}
+#frame #runningBuff.desperate{font-size:max(1rem,11px);background:#3b141afa;color:#ffce78;border:1px solid #f98a65;min-height:21px;max-width:48%;white-space:normal;line-height:1.3}
+
+/* Painted pre-deployment portraits. The motion viewer is opt-in. */
+#stage:not(.solo){border-radius:.77rem;container:casting / size}
+#stage:not(.solo) .turnHint,#stage:not(.solo) .dais,#stage:not(.solo) .tide{display:none}
+#stage:not(.solo) .teamTags{display:flex;inset:0;gap:max(.6rem,5px);height:100%;width:100%;background:#0a232e;justify-content:stretch}
+#stage:not(.solo) .teamTags button{height:100%;min-height:0;flex:1 1 0;min-width:0;padding:0;border:0;display:block;border-radius:.75rem;overflow:hidden;isolation:isolate;background:#0b1c26;color:#ecf3ee;box-shadow:none;transition:filter .11s ease}
+#stage .teamTags button:active{transform:none;filter:brightness(1.16)}
+#stage .teamTags button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 19%;z-index:-2}
+#stage .teamTags button[data-hero-id="0"] img{object-position:55% 26%}
+#stage .teamTags button[data-hero-id="2"] img{object-position:40% 26%}
+#stage .teamTags button[data-hero-id="3"] img{object-position:45% 21%}
+#stage .teamTags button:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#04111bf5 1%,#041826b0 12%,#06182300 40%)}
+#stage .teamTags button:after{content:"";inset:0;position:absolute;box-shadow:inset 0 0 0 max(1px,.085rem) #afd7e162;border-radius:inherit;pointer-events:none}
+#stage .teamTags button.picked:after{box-shadow:inset 0 0 0 max(2px,.21rem) #ffd16a}
+#stage .cardName{position:absolute;left:1.3rem;right:1.22rem;bottom:1.07rem;text-align:left;display:grid;grid-template-columns:1fr auto;align-items:center;line-height:1.08;row-gap:.27rem}
+#stage .cardName b{font-size:max(19px,2.15rem);font-weight:950;text-shadow:0 .13rem .6rem #000b}
+#stage [data-hero-id="0"] .cardName b{font-style:italic;letter-spacing:.038em;font-family:"Arial Black",system-ui,sans-serif}
+#stage .cardName small{grid-column:1;font-size:max(10px,1rem);color:#c6dcd9;letter-spacing:.06em;font-weight:650}
+#stage .cardName span{grid-area:1 / 2 / 3 / 3;padding:.4rem .54rem;background:#0e2936d9;color:#e8f5ff;border:1px solid #d2eff885;border-radius:.36rem;gap:.24rem;font-size:max(10px,1.02rem);letter-spacing:0}
+#stage .picked .cardName span{background:#ffd16a;border-color:#ffe8ac;color:#10212a}
+#stage .inspectTools .plate{background:#071a24e8;backdrop-filter:blur(4px);font-size:max(10px,1.06rem)}
+#stage.single:not(.solo) .teamTags button{background:linear-gradient(130deg,#1d4551,#0c2934 33%,#06151f)}
+@container casting (aspect-ratio > 1.25){
+  #stage.single .teamTags button img{inset:0 0 0 auto;width:auto;mask-image:linear-gradient(90deg,transparent,#000 20%)}
+  #stage.single .teamTags button:before{background:linear-gradient(92deg,#0516225e,transparent 62%),linear-gradient(0deg,#04121cbf,transparent 27%)}
+  #stage.single .cardName{display:flex;flex-direction:column;align-items:flex-start;left:2.4rem;bottom:19%;gap:.59rem}
+  #stage.single .cardName b{font-size:3.35rem;letter-spacing:.04em}
+  #stage.single .cardName small{font-size:max(12px,1.35rem);color:#d2ebef}
+  #stage.single .cardName span{order:-1;margin-bottom:.35rem;font-size:max(10px,1rem);padding:.46rem .75rem}
+}
+@container casting (aspect-ratio < 1.28){
+  #stage:not(.single) .cardName{left:.96rem;right:.94rem}
+  #stage:not(.single) .cardName span{font-size:1rem}
+  #stage:not(.single) .inspectTools{right:.62rem;top:.65rem}
+}
+#guide .heroimg{inset:0;background-position:51% 38%;background-size:cover;filter:none}
+
+#realMode em{display:inline-block;font-size:max(.752rem,9px);vertical-align:.13em;font-weight:850;line-height:1.36;letter-spacing:0;margin-left:.34em;padding:0 .28em;color:#ffe396;border-radius:.24rem;background:#5d3b1b;font-style:normal}
+#realMode[aria-pressed=true] em{color:#ffecaa;background:#593415}
+#frame.compact #realMode{min-width:9.19rem}
+#realMode small{letter-spacing:0}
 
 canvas {touch-action:none}
 #bootGate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:#fff5de;background:#071e27}
@@ -736,6 +816,10 @@ canvas {touch-action:none}
     <button id="melee" class="action" aria-label="近战"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 9l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385" /> <path d="M6.66 15.66l-3.32 -3.32a1.25 1.25 0 0 1 .42 -2.044l3.24 -1.296l6 -6l3 3l-6 6l-1.296 3.24a1.25 1.25 0 0 1 -2.044 .42z" /> </svg></i><span>近战</span><kbd>V</kbd></button>
     <button id="reload" class="action" aria-label="换弹"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg><span>换弹</span><kbd>R</kbd></button>
     <button id="pulse" class="action" aria-label="吠叫诱敌"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg></i><strong></strong><span>吠叫诱敌</span><kbd>空格</kbd></button>
+    <div id="throws" role="group" aria-label="小队投掷物" hidden>
+      <button id="frag" class="throwBtn" data-throw="0" aria-label="手榴弹" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0z" /> <path d="M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1" /> <path d="M7 13a3 3 0 0 1 3 -3" /> </svg><span>手榴弹</span><b>0</b><kbd>G</kbd></button>
+      <button id="firebomb" class="throwBtn" data-throw="1" aria-label="燃烧弹" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 10.941c2.333 -3.308 .167 -7.823 -1 -8.941c0 3.395 -2.235 5.299 -3.667 6.706c-1.43 1.408 -2.333 3.621 -2.333 5.588c0 3.704 3.134 6.706 7 6.706s7 -3.002 7 -6.706c0 -1.712 -1.232 -4.403 -2.333 -5.588c-2.084 3.353 -3.257 3.353 -4.667 2.235" /> </svg><span>燃烧弹</span><b>0</b><kbd>T</kbd></button>
+    </div>
     <div id="ammo"><div id="supplyNote" role="status" hidden></div><button id="primary" class="gun"></button><button id="secondary" class="gun"></button></div>
     <div id="status">
       <button id="profile" aria-label="切换镜头距离"><i class="avatar"></i></button>
@@ -765,8 +849,15 @@ canvas {touch-action:none}
   </section>
   <section id="squadScreen" class="paper" hidden>
     <header><button class="square back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg></button><h1>行动小队</h1>
-      <span class="countTeam"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /> </svg> 2 / 2</span>
-      <div class="teamHelp">点队员选首发，点候补换上场</div>
+      <div class="teamHelp" id="teamHelp">点队员选首发，点候补换上场</div>
+      <div id="partySize" role="group" aria-label="出发人数">
+        <button id="soloMode" aria-label="单人探索，倒地即失利" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> </svg><span>单人<small>独自探索</small></span></button>
+        <button id="duoMode" aria-label="双人行动，带一名队友" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /> </svg><span>双人<small>队友跟随</small></span></button>
+      </div>
+      <div id="modes" role="group" aria-label="行动难度">
+        <button id="realMode" data-mode="realistic" aria-pressed="true" aria-label="写实模式，推荐，无任务标记，自行探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 16l2 -6l6 -2l-2 6l-6 2" /> <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M12 3l0 2" /> <path d="M12 19l0 2" /> <path d="M3 12l2 0" /> <path d="M19 12l2 0" /> </svg><span>写实<em>推荐</em><small>无标记探索</small></span></button>
+        <button id="easyMode" data-mode="easy" aria-pressed="false" aria-label="简易模式，显示任务路线"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /> <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /> </svg><span>简易<small>路线引导</small></span></button>
+      </div>
     </header>
     <div class="briefing">
       <div class="casting">
@@ -775,7 +866,7 @@ canvas {touch-action:none}
         <div class="turnHint"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3a7 7 0 0 1 7 7v4l-3 -3" /> <path d="M22 11l-3 3" /> <path d="M8 15.5l-5 -3l5 -3l5 3v5.5l-5 3z" /> <path d="M3 12.5v5.5l5 3" /> <path d="M8 15.545l5 -3.03" /> </svg> 拖动模型旋转</div>
         <div class="dais"></div><div class="dais twin"></div>
 
-        <canvas id="lineup"></canvas>
+        <canvas id="lineup" hidden aria-label="拖动查看干员动作"></canvas>
         <div class="inspectTools">
           <button id="turnActor" class="plate" hidden aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3a7 7 0 0 1 7 7v4l-3 -3" /> <path d="M22 11l-3 3" /> <path d="M8 15.5l-5 -3l5 -3l5 3v5.5l-5 3z" /> <path d="M3 12.5v5.5l5 3" /> <path d="M8 15.545l5 -3.03" /> </svg> 慢转</button>
 
@@ -826,14 +917,14 @@ canvas {touch-action:none}
       <div class="character"><div class="heroimg"></div><div class="nameplate"><b>ROY</b><span>侦察 · 驯犬</span></div></div>
       <div class="guideWords">
         <h2>呼叫「椰子号」</h2>
-        <p>沿金色路标启动设备，离开主点操作分站，再返回。三处任务依次触发 1、2、2 波尸潮。生命降至 60 自动用血包回复 40。</p>
-        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg>移动</b><span>左摇杆移动，出圈保留进度，点目标查看路线。</span><small>W A S D</small></div>
-        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>进屋搜箱可能引来尸潮。移动、开火或受伤会中断。</span><small>E</small></div>
+        <p id="guideMission">简易有任务引导，写实靠地标寻路。启动主站，操作分站，再回主站。三处任务依次触发 1、2、2 波尸潮。</p>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg>移动</b><span>左摇杆移动，点任务查看简报。离开保留进度。</span><small>W A S D</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>进屋搜弹药。惊扰哭泣者会遭致命扑击。</span><small>E</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg>开火</b><span>拖右摇杆射击，点换弹补充弹匣。</span><small>左键 / R</small></div>
-        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg>换人</b><span>点头像换人。队友只打画面内的近敌，倒地后靠近 2 秒救援。</span><small>F</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg><em id="buddyHint">换人</em></b><span id="buddyHelp"></span><small id="buddyKey">F</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg>切枪</b><span>主武器要搜弹药。手枪无限备弹，仍要换弹。</span><small>Q / 1 / 2</small></div>
-        <div class="lesson power"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 9l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385" /> <path d="M6.66 15.66l-3.32 -3.32a1.25 1.25 0 0 1 .42 -2.044l3.24 -1.296l6 -6l3 3l-6 6l-1.296 3.24a1.25 1.25 0 0 1 -2.044 .42z" /> </svg>近战</b><span>按住近战连续挥击，会中断换弹。</span><small>V</small></div>
-        <div class="lesson buff"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg>技能</b><span>轻点向前释放。拖动技能瞄准，松手执行。</span><small>空格</small></div>
+        <div class="lesson power"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0z" /> <path d="M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1" /> <path d="M7 13a3 3 0 0 1 3 -3" /> </svg>投掷</b><span>弹药箱有概率开出投掷物。拖动瞄准，松手投出，回拉取消。</span><small>G / T</small></div>
+        <div class="lesson buff"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg>技能</b><span>拖动技能选点，按住近战可连击。</span><small>空格 / V</small></div>
       </div>
     </div>
   </section>
@@ -841,12 +932,12 @@ canvas {touch-action:none}
     <div class="mapPanel">
       <header><h1>行动地图</h1><span id="mapArea"></span>
         <div id="routeButtons" role="group" aria-label="选择路线">
-          <button id="taskPath"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /> <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /> </svg>任务路线</button>
+          <button id="taskPath"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /> <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /> </svg><span>任务路线</span></button>
           <button id="findAmmo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>找弹药</button>
           <button id="findMeds"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg>找血包</button>
         </div><button class="square back" aria-label="关闭地图"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /> </svg></button></header>
       <canvas id="mapLarge" aria-label="点选物资箱标记路线"></canvas>
-      <div class="legend"><span><i></i>主控</span><span><i></i>当前目标</span><span><i></i>感染者</span><span><i></i>医疗箱</span><span><i></i>弹药箱</span><span><i></i>队友</span><span><i></i>物资箱</span></div>
+      <div class="legend"><span><i></i>主控</span><span id="targetLegend"><i></i>当前目标</span><span><i></i>感染者</span><span><i></i>医疗箱</span><span><i></i>弹药箱</span><span id="mateLegend"><i></i>队友</span><span><i></i>物资箱</span></div>
       <footer><span id="mapGoal"></span><button id="mapResume" class="yellow apply">继续行动 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button></footer>
     </div>
   </section>
@@ -857,7 +948,7 @@ canvas {touch-action:none}
         <div class="choices">
           <button id="resume" class="yellow apply"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 4v16l13 -8z" /> </svg>继续行动</button>
           <button id="pg" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M14 6m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 6l8 0" /> <path d="M16 6l4 0" /> <path d="M8 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 12l2 0" /> <path d="M10 12l10 0" /> <path d="M17 18m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" /> <path d="M4 18l11 0" /> <path d="M19 18l1 0" /> </svg>武器改装</button>
-          <button id="pm" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /> <path d="M9 4v13" /> <path d="M15 7v13" /> </svg>行动地图</button>
+          <button id="pm" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /> <path d="M9 4v13" /> <path d="M15 7v13" /> </svg>行动地图<small id="pauseMode"></small></button>
           <button id="ph" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 5h3.5a5 5 0 0 1 0 10h-5.5l-4.015 4.227a2.3 2.3 0 0 1 -3.923 -2.035l1.634 -8.173a5 5 0 0 1 4.904 -4.019h3.4z" /> <path d="M14 15l4.07 4.284a2.3 2.3 0 0 0 3.925 -2.023l-1.6 -8.232" /> <path d="M8 9v2" /> <path d="M7 10h2" /> <path d="M14 10h2" /> </svg>作战手册</button>
         </div>
         <div id="options"></div>
