@@ -51,12 +51,30 @@ window.ldReady=()=>{
 <link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.41f7a868fc94.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.4c375427d951.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
 #frame{position:absolute;inset:0 auto auto 0;transform-origin:0 0;overflow:hidden;isolation:isolate;background:#09242b;--pad:1.72rem;--gap:1.12rem}
 [hidden]{display:none!important}
+#arrival{isolation:isolate;z-index:50;background:#020609;color:#fffdf6}
+#arrivalScreen,#arrivalScreen video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#arrivalScreen video{pointer-events:none}
+#arrivalWait,#arrivalCaption{position:absolute;left:50%;transform:translate(-50%,-50%);top:50%;font-size:clamp(14px,1.52rem,27px);pointer-events:none}
+#arrivalWait{letter-spacing:.15em;color:#abc3c3}
+#arrivalCaption{
+ top:auto;bottom:max(calc(var(--bottom,0px) + 7px),6.2%);transform:translateX(-50%);max-width:80%;
+ text-align:center;line-height:1.4;letter-spacing:.055em;font-weight:660;padding:.21em .82em .24em;
+ text-shadow:0 1px 3px #000,0 0 8px #00131c;background:linear-gradient(90deg,transparent,#021018a6 12% 88%,transparent)
+}
+#arrival button{position:absolute;top:max(calc(var(--top,0px) + 6px),var(--gap));display:flex;align-items:center;justify-content:center;
+ min-width:44px;height:max(44px,2.84rem);font-size:clamp(14px,1.07rem,22px);font-weight:600;
+ border:1px solid #e4f3f443;box-shadow:0 1px 7px #03111433;background:#05111794;border-radius:99px;gap:.29em}
+#arrival button:focus-visible{outline:2px solid var(--a)}
+#arrival button .ico{width:1.36em;height:1.36em}
+#arrivalSound{left:max(12px,var(--pad));width:max(44px,2.84rem)}
+#arrivalSkip{right:max(12px,var(--pad));padding:0 .92em 0 1.22em}
+#arrival #arrivalResume{top:50%;left:50%;transform:translate(-50%,-50%);height:66px;width:66px;font-size:24px}
 section,#loading,#error,#arena,#world,#overlay,#damage,.bg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 canvas,img{display:block;-webkit-user-drag:none}
 button,.plate,.square,.lesson b,.lesson small,header,footer,.edition,.edgeTools,#pairHint,#spin,#count,#status .vitals>div:first-child,#rightbar,.guideWords .power,#ammo,#mission,#runningBuff,#goal,#badge{display:flex;align-items:center}
@@ -942,6 +960,14 @@ canvas {touch-action:none}
 <body>
 <div id="bootGate" role="status"><div><b>离岛行动</b><span>正在载入海港雨夜…</span><progress aria-label="游戏加载中"></progress><button class="yellow" hidden onclick="location.reload()">点我重试</button></div></div>
 <main id="frame" data-state="boot" inert>
+  <section id="arrival" aria-label="封关之夜 · 登岛简报" hidden>
+    <div id="arrivalScreen"></div>
+    <div id="arrivalWait">正在接收行动简报</div>
+    <div id="arrivalCaption" hidden></div>
+    <button id="arrivalSound" aria-label="静音"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /> </svg></button>
+    <button id="arrivalSkip" aria-label="跳过开场">跳过 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button>
+    <button id="arrivalResume" aria-label="继续播放" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 4v16l13 -8z" /> </svg></button>
+  </section>
   <div id="arena" hidden>
     <canvas id="world"></canvas><canvas id="overlay"></canvas>
     <div id="damage"></div>
@@ -1071,7 +1097,7 @@ canvas {touch-action:none}
         <h2>呼叫「椰子号」</h2>
         <p id="guideMission">简易沿路线前进，写实自行寻路，到场后进圈停留。启动主站，操作分站，再回主站。三处任务依次触发 1、2、2 波尸潮。</p>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg>移动</b><span>左摇杆移动，点任务查看简报。离开保留进度。</span><small>W A S D</small></div>
-        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>进屋搜弹药。惊扰哭泣者会遭致命扑击。</span><small>E</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>进屋搜弹药。屋内、路口听见哭声要绕行。</span><small>E</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg>开火</b><span>拖右摇杆射击，点换弹补充弹匣。</span><small>左键 / R</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg><em id="buddyHint">换人</em></b><span id="buddyHelp"></span><small id="buddyKey">F</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg>切枪</b><span>手枪无限备弹。结算攒金币，买主武器和配件。</span><small>Q / 1 / 2</small></div>
