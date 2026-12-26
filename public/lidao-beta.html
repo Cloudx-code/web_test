@@ -51,7 +51,7 @@ window.ldReady=()=>{
 <link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.4c375427d951.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.512a5544d44a.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -75,6 +75,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action
 #arrivalSound{left:max(12px,var(--pad));width:max(44px,2.84rem)}
 #arrivalSkip{right:max(12px,var(--pad));padding:0 .92em 0 1.22em}
 #arrival #arrivalResume{top:50%;left:50%;transform:translate(-50%,-50%);height:66px;width:66px;font-size:24px}
+#arrival #arrivalResume.audioBlocked{width:auto;min-height:48px;height:auto;padding:.9em 1.45em;background:#071d26ee;border-color:#ffdb89;font-size:max(15px,1.31rem);color:#ffdb89}
+#wakeMusic{position:absolute;top:calc(1.5rem + max(46px,4rem));right:var(--pad);min-height:42px;font-size:max(13px,1.07rem);padding:0 1.13em;gap:.55em;z-index:3;background:#071c25e8;color:#ffda83;border:1px solid #ffcf706e;border-radius:.5rem}
 section,#loading,#error,#arena,#world,#overlay,#damage,.bg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
 canvas,img{display:block;-webkit-user-drag:none}
 button,.plate,.square,.lesson b,.lesson small,header,footer,.edition,.edgeTools,#pairHint,#spin,#count,#status .vitals>div:first-child,#rightbar,.guideWords .power,#ammo,#mission,#runningBuff,#goal,#badge{display:flex;align-items:center}
@@ -489,17 +491,31 @@ footer button{font-size:1.138rem;height:2.85rem}
 .compact .teamHelp{font-size:1.06rem}
 .compact .turnHint{top:.72rem}
 .legend span:nth-child(6) i{background:#91cfff}
-#partner{position:absolute;left:16.41rem;bottom:10.2rem;width:5.8rem;height:5.8rem;border-radius:50%;background:radial-gradient(#466e89,#0f343e);border:.17rem solid #a9e2ff;box-shadow:0 .23rem .65rem #02192773}
-#partner .avatar{inset:3%;border-radius:50%;transform:none}
+/* Keep the swap tap inside the squad HUD, above the entire thumb sweep. */
+#frame{--buddy-y:calc(var(--gap) + max(40px,4.69rem) + max(6px,.56rem));--buddy-h:max(44px,3.97rem)}
+#frame.touch #status{min-height:40px}
+#frame.touch #profile{min-height:40px;min-width:40px}
+#partner{position:absolute;left:var(--pad);top:var(--buddy-y);width:max(122px,17.26rem);height:var(--buddy-h);display:grid;grid-template-columns:calc(var(--buddy-h) * .83) 1fr auto max(32px,3.41rem);grid-template-rows:1fr max(4px,.42rem);gap:.38rem .57rem;padding:max(4px,.55rem) 0 max(7px,.78rem) .42rem;background:linear-gradient(101deg,#102e3bf2,#0c2635e0);color:#e1f6ff;border:1px solid #88d9fa91;border-radius:.66rem;box-shadow:0 .15rem .56rem #02192747;touch-action:none;isolation:isolate}
+#partner:active{transform:none}
+#partner .avatar{position:relative;inset:auto;grid-column:1;grid-row:1/3;width:100%;height:auto;aspect-ratio:1;transform:none;align-self:center}
 .avatar.liu{background-size:318% auto;background-position:2.7% 3%}
-#partner b{position:absolute;top:-.32rem;right:-.51rem;border-radius:50%;font-size:1.38rem;padding:.19rem;background:#9cdeff;color:#0a2535;line-height:1}
-#partner .ico{stroke-width:2.56}
-#partner span{font-size:1.017rem;font-weight:850;position:absolute;bottom:-.53rem;border-radius:.37rem;background:#0c2d3ced;color:#d6f4ff;padding:.19rem .54rem}
-#partner em{position:absolute;bottom:-.87rem;height:.27rem;width:75%;background:linear-gradient(90deg,#66f0be var(--hp),#ab5751 var(--hp));border-radius:.21rem;box-shadow:0 1px 3px #0a202bce}
-#partner kbd{position:absolute;top:0;left:-.4rem}
+#mateName{grid-column:2;text-align:left;font-size:max(11px,1.17rem);font-weight:800}
+#mateValue{grid-column:3;text-align:right;font:800 max(11px,1.14rem)/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#83eed3}
+#partner b{grid-column:4;grid-row:1/3;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.12rem;font-size:max(14px,1.45rem);color:#a8e7ff;height:var(--buddy-h);border-radius:0 .58rem .58rem 0;background:#569abe30;border-left:1px solid #a2e4ff40;position:absolute;left:0;right:0;top:calc(-1 * max(4px,.55rem) - 1px)}
+#partner b small{font-size:max(10px,.89rem);font-weight:750}
+#partner .ico{stroke-width:2.4;width:1.08em;height:1.08em}
+#partner em{grid-column:2/4;grid-row:2;height:100%;width:100%;background:linear-gradient(90deg,#66f0be var(--hp),#ab5751 var(--hp));border-radius:.21rem}
+#partner kbd{display:none}
+#frame:not(.touch) #partner kbd{display:block}
+#frame:not(.touch) #partner:not(.fallen) small,#partner.fallen kbd{display:none}
 #partner.fallen{border-color:#ff957f}
-#partner.fallen span,#partner.fallen b{background:#ae3027;color:#fff}
+#partner.fallen b{background:#ae3027;color:#fff}
 #partner.fallen .avatar{filter:grayscale(1)}
+#partner.critical #mateValue,#partner.fallen #mateValue{color:#ff967e}
+#frame:not(.unaccompanied) #runningBuff{top:calc(var(--buddy-y) + var(--buddy-h) + max(4px,.35rem))}
+#frame.unaccompanied #runningBuff{top:calc(var(--buddy-y) - 2px)}
+#frame #runningBuff #skillBuff{max-width:min(35vw,31rem);white-space:normal}
+@media (orientation:portrait){#frame #runningBuff #skillBuff{max-width:min(35vh,31rem)}}
 #melee{right:7.03rem;bottom:15.31rem;border-color:#ebf6f5eb}
 #melee.busy{background:#ffca5a77;color:white;transform:scale(.94)}
 #melee span{font-size:.985rem}
@@ -509,7 +525,6 @@ footer button{font-size:1.138rem;height:2.85rem}
 #frame[data-lead="1"] #profile{background:linear-gradient(130deg,#79d0e3,#33638f);border-color:#b6ecff}
 #frame[data-state=depart] #arena>*:not(canvas),#frame[data-state=end] #arena>*:not(canvas){display:none}
 #frame.compact #melee{right:5.24rem;bottom:15.14rem}
-#frame.compact #partner{left:13.94rem}
 #frame.compact #reload{bottom:3.48rem}
 #frame.compact #pulse{right:13.32rem;bottom:9.9rem}
 /* Input and rendering both follow the logical landscape orientation. */
@@ -527,19 +542,39 @@ footer button{font-size:1.138rem;height:2.85rem}
 #frame.touch #menu{left:max(1.65%,calc(var(--sides) - 1rem))}
 #frame.touch .edition{left:max(1.97rem,var(--pad));bottom:max(1.33rem,var(--bottom))}
 #frame.touch #ammo{bottom:var(--ammoY)}
-#frame.touch #moves{left:max(3.34rem,calc(var(--pad) + .64rem))}
-#frame.touch #aims{right:max(3.34rem,calc(var(--pad) + .64rem))}
-#frame.touch #partner{left:max(14.91rem,calc(var(--pad) + 12.25rem))}
-#frame.touch #melee{right:max(6.05rem,calc(var(--pad) + 3.21rem));bottom:15.66rem}
-#frame.touch #pulse{right:max(14.78rem,calc(var(--pad) + 11.94rem))}
-#frame.touch #reload{right:max(15.76rem,calc(var(--pad) + 12.92rem))}
-#frame.touch.compact #moves{left:2rem}
-#frame.touch.compact #aims{right:2rem}
-#frame.touch.compact #partner{left:13.19rem}
-#frame.touch.compact #pulse{right:13.51rem}
-#frame.touch.compact #reload{right:14.05rem}
-#frame.touch.compact #melee{right:5.1rem}
-#frame.touch .joystick>span{font-size:1.075rem}
+/* Use the actual safe landscape frame for both thumb circles. The buttons
+   move with the rims, so a larger target never covers reload or a skill. */
+#frame.touch {
+ --stick-limit:176px;
+ --stick-size:clamp(12.65rem,max(min(16.6rem,96px),15.5rem),var(--stick-limit));
+ --stick-edge:max(2.65rem,calc(var(--sides) + .8rem));
+ --stick-base:max(17px,2.84rem,calc(var(--bottom) + 1.98rem));
+ --stick-gap:clamp(5px,.84rem,10px);
+ --beside-stick:calc(var(--stick-edge) + var(--stick-size) + var(--stick-gap));
+ --above-stick:calc(var(--stick-base) + var(--stick-size) + var(--stick-gap));
+ --action-size:max(42px,5.06rem)
+}
+#frame.touch.compact{
+ --stick-limit:13.45rem;
+ --stick-edge:max(1.35rem,calc(var(--sides) + .36rem))
+}
+#frame.touch .joystick{width:var(--stick-size);height:var(--stick-size);bottom:var(--stick-base)}
+#frame.touch .dial b{width:44%;height:44%;font-size:calc(var(--stick-size) * .2)}
+#frame.touch #moves{left:var(--stick-edge)}
+#frame.touch #aims{right:var(--stick-edge)}
+#frame.touch #melee{right:calc(var(--stick-edge) + (var(--stick-size) - var(--action-size)) * .5);bottom:var(--above-stick)}
+#frame.touch #pulse{right:var(--beside-stick);bottom:calc(var(--stick-base) + var(--action-size) + var(--stick-gap))}
+#frame.touch #reload{right:var(--beside-stick);bottom:var(--stick-base)}
+/* Reserve the full column to the left of the fire stick. The three-item
+   receipt also fits after an orientation change or a grenade drop. */
+#frame.touch #supplyNote{
+ left:calc(50% - (var(--action-size) + var(--stick-gap)) * .5);
+ width:max-content;max-width:calc(var(--landW) - 2 * var(--beside-stick) - var(--action-size) - 2 * var(--stick-gap));
+ flex-wrap:wrap;justify-content:center;row-gap:.24em
+}
+#frame.touch.compact #supplyNote{column-gap:.48em;padding-inline:.49em}
+#frame.touch.compact #supplyNote span+span{padding-left:.48em}
+#frame.touch .joystick>span{font-size:max(10px,1.075rem);bottom:calc(-1 * max(14px,1.68rem))}
 #frame.touch #remaining,#frame.touch #count{font-size:1.047rem}
 #frame.touch .action span{font-size:1.041rem}
 #frame.touch .gun strong small{font-size:1.06rem}
@@ -585,8 +620,8 @@ footer button{font-size:1.138rem;height:2.85rem}
 #search:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--done);z-index:-1;background:#b5ffd331;border-radius:.6rem}
 #search kbd{position:absolute;top:-.35rem;right:-.36rem}
 #search.searching{border-color:#f0ffdf;color:#fff}
-#frame.touch #search{right:max(14.02rem,calc(var(--pad) + 11.18rem))}
 #frame.compact #search{right:12.8rem}
+#frame.touch #search{right:calc(var(--beside-stick) - .7rem);bottom:var(--above-stick)}
 #aids{display:flex;align-items:center;gap:.14rem;margin-left:auto;opacity:.8}
 #aids.full{opacity:1;color:#ffbda7}
 #count #aids .ico{color:inherit;width:1.23rem;height:1.23rem}
@@ -729,6 +764,7 @@ footer button{font-size:1.138rem;height:2.85rem}
 #throws.cool button{filter:grayscale(.58);opacity:.64}
 #throws .castingSkill{transform:scale(1.061);box-shadow:0 0 1.1rem #ffd78086;border-color:white;color:#fff}
 #frame.compact #throws{right:4.8rem}
+#frame.touch #throws{right:var(--stick-edge);bottom:calc(var(--above-stick) + var(--action-size) + var(--stick-gap))}
 @media(max-width:580px) and (max-height:580px){
  #squadScreen .teamHelp{display:none}
 }
@@ -800,10 +836,12 @@ footer button{font-size:1.138rem;height:2.85rem}
 #frame.shortResult #radioLine{font-size:12px;max-width:calc(.76 * var(--landH))}
 #reportHead{display:flex;align-items:center;justify-content:space-between;gap:.4rem}
 #logEnd,#logOpen{color:#ffda8c}
-#logEnd{min-height:24px;margin:-.34rem 0;gap:.27em;font-size:max(10px,1.03rem)}
+#logEnd{min-height:max(40px,2.1em);margin:-7px 0 -9px;gap:.27em;font-size:max(10px,1.03rem);padding:0 .3em;flex:none}
 #logOpen{min-height:32px}
 #fieldLog{background:#031217ee}
 .logPanel{position:relative;background:linear-gradient(120deg,#143740,#071d27);border:1px solid #81a5a673;width:min(54rem,88%);max-width:88%;height:86%;padding:0 2rem 1.24rem;border-radius:.65rem;display:flex;flex-direction:column;box-shadow:0 .9rem 2rem #0005}
+#fieldLog,#fieldTune,#prize{grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.logPanel{min-height:0;min-width:0}
 .logPanel header{display:flex;align-items:center;justify-content:space-between;min-height:max(52px,5.3rem);border-bottom:1px solid #79939852}
 .logPanel h1{font-size:max(18px,1.74rem)}
 #logReturn{min-height:42px;font-size:max(13px,1.1rem)}
@@ -861,7 +899,15 @@ footer button{font-size:1.138rem;height:2.85rem}
 #frame.touch .pausePanel footer #packOffer{height:80%;min-height:37px}
 #frame.touch .pausePanel footer .ico{height:1.3em;width:1.3em}
 #frame.touch .logPanel{width:min(90%,max(545px,54rem));max-width:90%;height:91%}
-#frame.touch #radioEntries{touch-action:none;font-size:max(13px,1.125rem)}
+#frame.touch #radioEntries{font-size:max(13px,1.125rem)}
+html.readingLog,html.readingLog body{touch-action:pan-y}
+#radioEntries{flex:1;overflow-x:hidden;overflow-y:auto;cursor:grab;touch-action:none}
+.readingLog #radioEntries{touch-action:pan-y}
+#radioEntries:active{cursor:grabbing}
+#logNav{display:flex;align-items:center;gap:.56rem;font-size:max(13px,1.05rem)}
+#logProgress{min-width:3.18em;text-align:center;color:#cde0e1;font-variant-numeric:tabular-nums}
+#logNav button{min-width:44px;min-height:42px;color:#8bf0d1}
+#logNav button:disabled{opacity:.45;cursor:default}
 #frame.touch #radioEntries p{grid-template-columns:3.59em 4.644em 1fr}
 @media(max-height:340px),(max-width:340px){
  #frame.touch .pausePanel{height:96%;max-height:96%;grid-template-rows:42px 1fr 42px}
@@ -925,6 +971,79 @@ footer button{font-size:1.138rem;height:2.85rem}
 #search[data-kind="5"],#search[data-kind="6"]{color:#ffe198;border-color:#ffe193}
 
 
+/* Action stops while the team changes fittings. Keep the active gun
+   and both alternatives visible even on a short landscape viewport. */
+#fieldTune,#prize{z-index:32;background:#001219ba}
+.fieldPanel{width:min(91%,max(548px,46rem));max-height:96%;padding:1.42rem 1.91rem 1.27rem;border:1px solid #67979985;border-top:3px solid #72e4c7;background:linear-gradient(120deg,#163942,#091d27 78%);border-radius:.54rem;box-shadow:0 1rem 3rem #0006;color:#fff5de}
+.fieldPanel header,.fieldPanel footer,.tuneHeading{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.fieldPanel header,.fieldPanel p,.fieldPanel footer small,.tuneHeading span{font-size:clamp(12px,1.1rem,24px);line-height:1.35;color:#b9d3d5}
+.fieldPanel header span,.tuneHeading span{font-weight:760;letter-spacing:.09em;color:#84efd0}
+.fieldPanel header small{font-size:.95em}
+.tuneHeading{margin:.39rem 0 .9rem}
+.tuneHeading h1{font-size:max(19px,1.91rem);line-height:1.22}
+#tuneOptions,#prizeList{display:grid;grid-template-columns:1fr 1fr;gap:.94rem}
+#tuneOptions button,#prizeList button{flex-direction:column;background:#082029bf;border:1px solid #79999aab;border-radius:.41rem;padding:1rem .6rem;font-size:clamp(12px,1.08rem,24px);gap:.32em}
+#tuneOptions button{justify-content:flex-start}
+#tuneOptions img{width:86%;height:max(36px,5.34rem);object-fit:contain;filter:brightness(1.72) drop-shadow(0 3px 3px #0006);pointer-events:none}
+#tuneOptions b{font-size:1.42em;line-height:1.41}
+#tuneOptions span,#prizeList small{color:#7df1ce;font-size:1em;font-weight:640}
+#tuneOptions small,#tuneOptions em{font-size:.98em;color:#ffcc81;font-weight:560}
+#tuneOptions em{font-style:normal;margin-left:.45em;font-size:.68em}
+#tuneOptions button:focus-visible,#prizeList [aria-pressed="true"]{border-color:#ffce6e;background:#3c4338;outline:2px solid #ffce6e;outline-offset:-2px}
+@media(hover:hover){
+ #tuneOptions button:hover,#prizeList button:hover{border-color:#ffda8a;background:#26464a}
+}
+.fieldPanel footer{margin-top:1rem}
+.fieldPanel footer button{font-size:clamp(13px,1.14rem,23px);min-height:max(40px,3.24rem);padding:0 1.38em}
+#endGuns.hasPrize{color:#ffce73;border-color:#ffce73}
+#prizeList{grid-template-columns:repeat(3,1fr);gap:.71rem;margin-top:.85rem}
+#prizeList button{padding:1rem .2rem;font-size:max(11px,1rem)}
+#prizeList b{font-size:1.28em}
+#prizeList span{font-size:.94em;font-weight:430;white-space:normal;color:#d0e0df}
+#prizeConfirm:disabled{opacity:.52;cursor:default}
+@media (max-height:360px),(max-width:360px){
+ .fieldPanel{padding:.85rem 1.4rem}
+ .fieldPanel footer{margin-top:.65rem}
+ #prizeList button{padding:.5rem .2rem}
+ #tuneOptions button{padding:.72rem .42rem}
+}
+
+/* Filter the bench independently of the two active seats. */
+#branches{display:flex;gap:.2rem;align-items:stretch;background:#051b24a6;border-radius:.54rem;padding:.18rem;flex:none}
+#branches button{flex:1;gap:.36rem;padding:0 .19rem;border-radius:.37rem;min-height:max(31px,2.94rem);font-size:max(11px,1.26rem);color:#b2d0d4;line-height:1.1;white-space:nowrap}
+#branches .ico{height:1.15em;width:1.15em}
+#branches [aria-pressed="true"]{color:#10242d;background:#94eee0;box-shadow:0 1px 2px #0003}
+#branches button:focus-visible{outline:2px solid #ffdc7d}
+#crewBar{grid-template-columns:repeat(5,minmax(0,1fr));gap:.37rem}
+#crewBar button{gap:.35rem;min-width:0;padding:.21rem .3rem}
+#crewBar .portrait{width:45%;max-width:4.32rem;border-radius:.36rem}
+#crewBar em{display:none}
+#crewBar.filtered{display:flex;flex-wrap:nowrap}
+#crewBar.filtered button{flex:1;gap:.7rem;padding:0 .8rem}
+#crewBar.filtered .portrait{width:min(25%,4.18rem)}
+#crewBar.filtered em{display:block;margin-left:auto;color:#d7f5f4;font-size:max(11px,1.15rem);font-weight:600;font-style:normal}
+/* Match the other cutout portraits and keep the exact expression of the departure card. */
+#crewBar .avatar.yue,.avatar.yue.liu{background-size:171.78% auto;background-position:62.2% 0;transform:translateY(6%);filter:none;clip-path:polygon(0% 52%,2.3% 47.1%,11.9% 41.3%,14.6% 34.9%,6.9% 35.3%,1.6% 31.3%,8.3% 33.9%,13% 30.4%,23.8% 15.8%,34.5% 9.7%,41.9% 3.9%,51.9% 2.3%,59.5% 3.9%,63.4% 7.8%,62% 11.3%,68.7% 9.8%,77.2% 15%,85.3% 23.6%,86.5% 37.1%,90.9% 40%,93.6% 43.1%,97.6% 42%,94.7% 44.5%,98.2% 50.5%,98.4% 55.3%,95.6% 49.1%,91.3% 46%,95.4% 52.7%,93.4% 58.7%,91.5% 60.5%,92.7% 55.8%,90.9% 52%,90.2% 61.2%,88% 66.4%,85.2% 69%,87.2% 63.8%,83.2% 68.3%,80.2% 70.4%,81% 67.8%,73.9% 72.3%,71.7% 73%,61.5% 80.8%,53.6% 83.5%,49.3% 82%,40.2% 76.9%,40.1% 79.4%,37.2% 77.6%,40.6% 83.2%,36.1% 83.4%,30% 80.9%,35.6% 84.7%,31.3% 83.6%,27.3% 80%,26.4% 78.7%,22.7% 82.1%,25.2% 78.6%,24.3% 76.8%,19.4% 74.3%,15.7% 69.5%,16.5% 63.6%,13.9% 68.6%,14.9% 72.8%,9.1% 67.9%,8.7% 61.3%,4.6% 61.3%,11.7% 57.2%,9% 55.7%,3.2% 54.9%,1.3% 54.2%)}
+#stage .teamTags button[data-hero-id="4"] img{object-position:59% 22%}
+#kitOwner button{padding:0 .58rem;min-width:max(35px,3.81rem)}
+#demoActions button{padding-inline:.2rem;white-space:nowrap}
+@media(max-height:430px),(max-width:760px){
+ #crewBar{gap:3px}
+ #crewBar button{padding:1px;gap:2px}
+ #kitOwner button{padding:0 .32rem}
+ #branches button{gap:.21rem}
+ #crewBar.filtered button{padding:0 .5rem}
+}
+
+
+#frame[data-hero="4"] #pulse{--a:#7ce9c9;border-color:#c8ffef}
+#frame[data-hero="4"] #pulse.treating{box-shadow:0 0 1rem #4ce9bc,inset 0 0 0 .24rem #19493e}
+#aims.medic .dial{border-color:#85f7d8d9;background:#0d756733}
+#aims.medic .dial b{border-color:#b3ffea;background:linear-gradient(140deg,#67fdd3a6,#25b8a2a8)}
+#aims.medic.active .dial b{background:#14b492d9}
+#aims.medic>span{color:#abffe1}
+
+
 canvas {touch-action:none}
 #bootGate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:#fff5de;background:#071e27}
 #bootGate>div{display:grid;justify-items:center;gap:15px;text-align:center;padding:18px}
@@ -952,6 +1071,7 @@ canvas {touch-action:none}
 .loader span{font-size:max(14px,1.12rem)}
 #frame.touch .gun:not(.on){transform:none}
 #frame.touch :is(#modes,#partySize) button,#frame.touch .roleName #inspectActor{min-height:40px}
+#frame.touch :is(#branches button,#demoActions button,#otherActor){min-height:40px;min-width:40px}
 @media(orientation:portrait){
  #aidConfirm{transform:rotate(90deg);width:min(82vh,36rem);max-width:88vh;max-height:94vw}
 }
@@ -973,7 +1093,7 @@ canvas {touch-action:none}
     <div id="damage"></div>
     <div id="moves" class="joystick"><div class="dial"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg></b></div><span>移动</span></div>
     <div id="aims" class="joystick"><div class="dial"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg></b></div><span>瞄准射击</span></div>
-    <button id="partner" aria-label="切换队员"><i class="avatar"></i><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg></b><em id="matehp"></em><span id="mateName">刘锅</span><kbd>F</kbd></button>
+    <button id="partner" aria-label="切换队员"><i class="avatar"></i><span id="mateName">刘锅</span><strong id="mateValue">100</strong><em id="matehp"></em><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg><small id="mateAction">切换</small><kbd>F</kbd></b></button>
     <button id="search" hidden aria-label="搜寻物资"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg></i><span>搜寻</span><kbd>E</kbd></button>
     <button id="melee" class="action" aria-label="近战"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 9l7.383 7.418c.823 .82 .823 2.148 0 2.967a2.11 2.11 0 0 1 -2.976 0l-7.407 -7.385" /> <path d="M6.66 15.66l-3.32 -3.32a1.25 1.25 0 0 1 .42 -2.044l3.24 -1.296l6 -6l3 3l-6 6l-1.296 3.24a1.25 1.25 0 0 1 -2.044 .42z" /> </svg></i><span>近战</span><kbd>V</kbd></button>
     <button id="reload" class="action" aria-label="换弹"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg><span>换弹</span><kbd>R</kbd></button>
@@ -1014,6 +1134,7 @@ canvas {touch-action:none}
       </div>
     </div>
     <div class="edition">3D 测试版 <i></i> 海港雨夜</div>
+    <button id="wakeMusic" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /> </svg>轻触开启音乐</button>
     <div class="edgeTools"><span class="ldFunds">测试金币<b id="betaCoins">0</b></span><button id="homeFunds" hidden aria-label="查看金币和武器库"></button><button class="square music" aria-label="音效"></button><button class="square fullscreen" aria-label="全屏"></button></div>
   </section>
   <section id="squadScreen" class="paper" hidden>
@@ -1043,9 +1164,10 @@ canvas {touch-action:none}
           <button id="inspectActor" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 4m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M4 17l5 1l.75 -1.5" /> <path d="M15 21l0 -4l-4 -3l1 -6" /> <path d="M7 12l0 -3l5 -1l3 3l3 1" /> </svg> 看动作</button>
         </div>
 
-        <div id="demoActions" hidden><button data-act="0">待机</button><button data-act="1">跑动</button><button data-act="2">射击</button><button data-act="3">换弹</button><button data-act="4">近战</button></div>
+        <div id="demoActions" hidden><button data-act="0">待机</button><button data-act="1">跑动</button><button data-act="2">射击</button><button data-act="3">换弹</button><button data-act="4">近战</button><button data-act="5" hidden>治疗</button><button data-act="6" hidden>自疗</button></div>
         <div class="teamTags"><button id="choose0" data-fighter="0"></button><button id="choose1" data-fighter="1"></button></div>
       </div>
+      <div id="branches" role="group" aria-label="按职业筛选干员"></div>
       <div id="crewBar" aria-label="选择出战队员"></div>
       </div>
       <div class="kit">
@@ -1062,7 +1184,7 @@ canvas {touch-action:none}
   </section>
   <section id="arsenal" class="paper" hidden>
     <header><button class="square back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg></button>
-    <h1>武器库</h1><div id="kitOwner"><button data-owner="0">ROY</button><button data-owner="1">刘锅</button><button data-owner="2">九锅</button><button data-owner="3">云云</button></div><div id="pairHint"></div><b id="funds" aria-live="polite"></b>
+    <h1>武器库</h1><div id="kitOwner"><button data-owner="0">ROY</button><button data-owner="1">刘锅</button><button data-owner="2">九锅</button><button data-owner="3">云云</button><button data-owner="4">玥</button></div><div id="pairHint"></div><b id="funds" aria-live="polite"></b>
     <button class="yellow apply" id="applyGear"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l5 5l10 -10" /> </svg>完成改装</button></header>
     <div class="arsenalBody">
       <div id="inventory"></div>
@@ -1097,12 +1219,12 @@ canvas {touch-action:none}
         <h2>呼叫「椰子号」</h2>
         <p id="guideMission">简易沿路线前进，写实自行寻路，到场后进圈停留。启动主站，操作分站，再回主站。三处任务依次触发 1、2、2 波尸潮。</p>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 9l3 3l-3 3" /> <path d="M15 12h6" /> <path d="M6 9l-3 3l3 3" /> <path d="M3 12h6" /> <path d="M9 18l3 3l3 -3" /> <path d="M12 15v6" /> <path d="M15 6l-3 -3l-3 3" /> <path d="M12 3v6" /> </svg>移动</b><span>左摇杆移动，点任务查看简报。离开保留进度。</span><small>W A S D</small></div>
-        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>进屋搜弹药。屋内、路口听见哭声要绕行。</span><small>E</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>搜寻</b><span>搜箱尸潮每局随机。听见哭声先绕行。</span><small>E</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <circle cx="12" cy="12" r=".5" fill="currentColor" /> <path d="M12 12m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /> <path d="M12 3l0 2" /> <path d="M3 12l2 0" /> <path d="M12 19l0 2" /> <path d="M19 12l2 0" /> </svg>开火</b><span>拖右摇杆射击，点换弹补充弹匣。</span><small>左键 / R</small></div>
         <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg><em id="buddyHint">换人</em></b><span id="buddyHelp"></span><small id="buddyKey">F</small></div>
-        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg>切枪</b><span>手枪无限备弹。结算攒金币，买主武器和配件。</span><small>Q / 1 / 2</small></div>
+        <div class="lesson"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M19.933 13.041a8 8 0 1 1 -9.925 -8.788c3.899 -1 7.935 1.007 9.425 4.747" /> <path d="M20 4v5h-5" /> </svg>切枪</b><span>绿箱补主武器弹药，手枪无限备弹。灯塔和电台可免费改装。</span><small>Q / 1 / 2</small></div>
         <div class="lesson power"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15.349 5.349l3.301 3.301a1.2 1.2 0 0 1 0 1.698l-.972 .972a7.5 7.5 0 1 1 -5 -5l.972 -.972a1.2 1.2 0 0 1 1.698 0z" /> <path d="M17 7l1.293 -1.293a2.414 2.414 0 0 0 .707 -1.707a1 1 0 0 1 1 -1h1" /> <path d="M7 13a3 3 0 0 1 3 -3" /> </svg>投掷</b><span>弹药箱有概率开出投掷物。拖动瞄准，松手投出，回拉取消。</span><small>G / T</small></div>
-        <div class="lesson buff"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg>技能</b><span>拖动技能选点，按住近战可连击。</span><small>空格 / V</small></div>
+        <div class="lesson buff"><b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11" /> </svg>技能</b><span id="skillGuide">拖动技能选点，按住近战可连击。</span><small>空格 / V</small></div>
       </div>
     </div>
   </section>
@@ -1134,9 +1256,20 @@ canvas {touch-action:none}
       <footer><button id="returnHome"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /> </svg>返回首页</button><button id="logOpen"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 12h4.5l1.5 -6l4 12l2 -9l1.5 3h4.5" /> </svg>通讯记录</button><button id="packOffer" class="plate"><span id="packLabel"></span></button><button id="restart"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M20 11a8.1 8.1 0 0 0 -15.5 -2m-.5 -4v4h4" /> <path d="M4 13a8.1 8.1 0 0 0 15.5 2m.5 4v-4h-4" /> </svg>重新开始</button></footer>
     </div>
   </section>
+  <section id="fieldTune" class="shade" role="dialog" aria-modal="true" aria-labelledby="tuneTitle" hidden>
+    <div class="fieldPanel">
+      <header><span id="tunePlace"></span><small>行动暂停</small></header>
+      <div class="tuneHeading"><h1 id="tuneTitle"></h1><p id="tuneScope"></p></div>
+      <div id="tuneOptions"><button data-tune="1"></button><button data-tune="2"></button></div>
+      <footer><small id="tuneAmmo"></small><button id="keepGear" class="plate" data-tune="0"></button></footer>
+    </div>
+  </section>
   <section id="fieldLog" class="shade" aria-label="本次行动通讯记录" hidden>
     <div class="logPanel">
-      <header><h1>通讯记录</h1><button id="logReturn" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg><span id="logReturnText"></span></button></header>
+      <header><h1>通讯记录</h1>
+        <div id="logNav" hidden><button id="logFirst">开头</button><span id="logProgress"></span><button id="logLast">最新</button></div>
+        <button id="logReturn" class="plate"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg><span id="logReturnText"></span></button>
+      </header>
       <div id="radioEntries" tabindex="0" aria-label="本局通讯记录"></div>
     </div>
   </section>
@@ -1145,7 +1278,7 @@ canvas {touch-action:none}
     <footer><button id="aidBack" class="plate" autofocus>取消</button><button id="aidBuy" class="yellow">确认购买</button></footer>
   </dialog>
   <section id="confirm" class="shade" hidden><div class="confirmPanel"><h2 id="confirmTitle"></h2>
-      <p>两位队员的武器配置都会保留。</p><footer><button class="plate back">取消</button><button id="accept" class="yellow apply">确定</button></footer></div></section>
+      <p>保留永久装备。本局改装和检查点将清除，本次进度不结算。</p><footer><button class="plate back">取消</button><button id="accept" class="yellow apply">确定</button></footer></div></section>
   <section id="result" class="shade" hidden>
     <div class="endPanel">
       <div class="film">
@@ -1166,6 +1299,13 @@ canvas {touch-action:none}
       <footer><button class="plate" id="endHome"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l-2 0l9 -9l9 9l-2 0" /> <path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-7" /> <path d="M9 21v-6a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v6" /> </svg>首页</button>
         <button class="plate" id="endGuns">武器库</button><button class="yellow apply" id="again"></button></footer>
     </div></div>
+  </section>
+  <section id="prize" class="shade" role="dialog" aria-modal="true" aria-labelledby="prizeTitle" hidden>
+    <div class="fieldPanel">
+      <div class="tuneHeading"><h1 id="prizeTitle">带走一件配件</h1><span>首次撤离 · 免费</span></div>
+      <p id="prizeNote"></p><div id="prizeList"></div>
+      <footer><button class="plate" id="prizeLater">稍后再选</button><button class="yellow apply" id="prizeConfirm" disabled>永久保留并安装</button></footer>
+    </div>
   </section>
   <div id="loading" class="shade" hidden><div class="loader"><b>离岛行动</b><span id="loadingText">正在进入海港</span><i></i></div></div>
   <div id="error" class="shade" hidden><div class="confirmPanel"><h2>无法载入 3D 场景</h2><p id="reason"></p><button onclick="location.reload()" class="yellow apply">重新载入</button></div></div>
