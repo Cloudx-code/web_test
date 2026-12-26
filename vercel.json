@@ -18,7 +18,7 @@
   },
   "headers": [
     {
-      "source": "/(hotpot|marble|jiuguo|meow|isle|big-cat|paw-parry|sea|syrup)-assets/(.*)",
+      "source": "/(hotpot|marble|jiuguo|meow|isle|big-cat|paw-parry|sea|syrup|harvest)-assets/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
