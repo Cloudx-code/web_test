@@ -51,7 +51,7 @@ window.ldReady=()=>{
 <link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.e8f81ce8ff3a.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.f0fd4def5c08.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -633,6 +633,10 @@ footer button{font-size:1.138rem;height:2.85rem}
 #aids.ready{color:#fff6ed;border-color:#ffc4a1;background:linear-gradient(145deg,#b94430eb,#662622f5)}
 #aids .ico{width:max(17px,1.81rem);height:max(17px,1.81rem)}
 #aids span{font-size:max(10px,.94rem);font-weight:750}
+#aids #aidKind{font-style:normal}
+#search.food,#aids.food{color:#ffe198;border-color:#edb769;background:linear-gradient(156deg,#6b4824f7,#241e16fa)}
+#aids.food.ready{background:linear-gradient(140deg,#9d5b20,#663716)}
+#aids.food span{display:flex;gap:.15em;white-space:nowrap;font-size:max(9px,.88rem)}
 #aids #meds{font-size:1.1em;font-variant-numeric:tabular-nums}
 #aids kbd{position:absolute;right:-.28rem;top:-.3rem}
 #frame.touch #aids kbd{display:none}
@@ -1239,10 +1243,19 @@ html.readingLog,html.readingLog body{touch-action:pan-y}
 #frame:not(.crossingShot) #wharfLine{
   bottom:6.42rem;left:50%;transform:translateX(-50%);width:max-content;max-width:55%;
   border:1px solid #fff3c53b;border-radius:.35em;gap:.58em;
-  font-size:clamp(12px,1.27rem,21px);line-height:1.28;background:#0a1826e8;
+  font-size:clamp(13px,1.4rem,22px);line-height:1.45;background:#071624f0;
+  border-left:3px solid #e39d54;text-align:left;white-space:pre-line;
   box-shadow:0 2px 5px #0004;padding:.44em .69em
 }
 #wharfLine b{flex:none}
+/* Keep both lines between the moving thumb and the full skill column. */
+#frame.touch:not(.crossingShot) #wharfLine{
+  bottom:calc(var(--ammoY) + max(5.54rem,46px));
+  left:calc(50% - (var(--action-size) + var(--stick-gap)) * .5);
+  max-width:calc(var(--landW) - 2 * var(--beside-stick) - var(--action-size) - var(--stick-gap));
+  font-size:clamp(12px,min(1.45rem,calc((var(--landW) - 2 * var(--beside-stick) - var(--action-size) - var(--stick-gap)) / 20)),22px);
+  gap:.36em;padding-inline:.42em
+}
 #frame:not(.crossingShot) #parting:not([hidden])~* #radioLine{visibility:hidden}
 
 
@@ -1324,7 +1337,7 @@ canvas {touch-action:none}
       <button id="profile" aria-label="切换镜头距离"><i class="avatar"></i></button>
       <div class="vitals"><div><b id="heroName">ROY</b><strong id="health">100</strong></div><div class="bar"><i id="hp"></i></div>
       <div id="count"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 4c4.418 0 8 3.358 8 7.5c0 1.901 -.755 3.637 -2 4.96l0 2.54a1 1 0 0 1 -1 1h-10a1 1 0 0 1 -1 -1v-2.54c-1.245 -1.322 -2 -3.058 -2 -4.96c0 -4.142 3.582 -7.5 8 -7.5z" /> <path d="M10 17v3" /> <path d="M14 17v3" /> <path d="M9 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M15 11m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> </svg><span id="kills">0</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 12a9 9 0 1 0 18 0a9 9 0 0 0 -18 0" /> <path d="M12 7v5l3 3" /> </svg><span id="clock">00:00</span></div></div>
-      <button id="aids" type="button" title="给当前干员使用血包（H），最多恢复 40 点。小队生命值降至 60 时自动使用" aria-label="使用小队血包"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg><span>血包 <b id="meds">0</b></span><kbd>H</kbd></button>
+      <button id="aids" type="button" title="使用随身补给（H），最多回复 40 点。生命值降至 60 时自动使用" aria-label="使用小队补给"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg><span><i id="aidKind">血包</i> <b id="meds">0</b></span><kbd>H</kbd></button>
     </div>
     <div id="runningBuff" hidden>
       <div id="escortStatus" hidden aria-label="摄影师护送状态">
@@ -1472,10 +1485,10 @@ canvas {touch-action:none}
         <div id="routeButtons" role="group" aria-label="选择路线">
           <button id="taskPath"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 19a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M19 7a2 2 0 1 0 0 -4a2 2 0 0 0 0 4z" /> <path d="M11 19h5.5a3.5 3.5 0 0 0 0 -7h-8a3.5 3.5 0 0 1 0 -7h4.5" /> </svg><span>任务路线</span></button>
           <button id="findAmmo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /> <path d="M12 12l8 -4.5" /> <path d="M12 12l0 9" /> <path d="M12 12l-8 -4.5" /> </svg>找弹药</button>
-          <button id="findMeds"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg>找血包</button>
+          <button id="findMeds"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 8v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M4 8m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z" /> <path d="M10 14h4" /> <path d="M12 12v4" /> </svg>找回血补给</button>
         </div><button class="square back" aria-label="关闭地图"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M18 6l-12 12" /> <path d="M6 6l12 12" /> </svg></button></header>
       <canvas id="mapLarge" aria-label="双指缩放，拖动地图，点选物资箱标记路线"></canvas>
-      <div class="legend"><span><i></i>主控</span><span id="targetLegend"><i></i>当前目标</span><span><i></i>感染者</span><span><i></i>医疗箱</span><span><i></i>弹药箱</span><span id="mateLegend"><i></i>队友</span><span><i></i>物资箱</span></div>
+      <div class="legend"><span><i></i>主控</span><span id="targetLegend"><i></i>当前目标</span><span><i></i>感染者</span><span><i></i>回血补给</span><span><i></i>弹药箱</span><span id="mateLegend"><i></i>队友</span><span><i></i>物资箱</span></div>
       <footer><div class="mapBrief"><span id="mapGoal"></span><span id="mapEvent" hidden></span></div><button id="mapResume" class="yellow apply">继续行动 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button></footer>
     </div>
     <div id="fieldGlass" role="group" aria-label="缩放行动地图">
