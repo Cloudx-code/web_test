@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308252a'/%3E%3Cpath fill='%23ffc84a' d='M9 11h16l13 21-13 21H9l14-21zm22 0h12l13 21-13 21H31l14-21z'/%3E%3C/svg%3E">
-<title>丧尸清道夫 ROY · 离岛行动 | 3D 测试版</title>
+<title>丧尸清道夫 ROY · 离岛行动 | 08 · 生人勿近 · 3D 测试版</title>
 <script>
 window.PP_CHANNEL='beta';
 window.ldGateFail=function(message){
@@ -41,17 +41,17 @@ window.addEventListener('DOMContentLoaded',()=>{
 },{once:true});
 window.ldReady=()=>{
  const gate=document.getElementById('bootGate');
- Promise.all(Array.from(document.querySelectorAll('#home img'),im=>im.decode())).then(()=>{
+ Promise.all(Array.from(document.querySelectorAll('#cqPane img'),im=>im.decode())).then(()=>{
    clearTimeout(window.ldTimer);
    if(!gate.dataset.failed){gate.hidden=true;document.getElementById('frame').inert=false}
  },()=>ldGateFail('封面下载失败，请检查网络。'))
 };
 </script>
-<link rel="preload" as="image" href="/lidao-assets/night.054e5f3fe8bb.webp">
-<link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
+<link rel="preload" as="image" href="/lidao-assets/cq-02.63e9e837b623.webp">
+
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.19731e13f144.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.6f1e136bb6e4.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -1251,14 +1251,148 @@ html.readingLog,html.readingLog body{touch-action:pan-y}
 #wharfLine b{flex:none}
 /* Keep both lines between the moving thumb and the full skill column. */
 #frame.touch:not(.crossingShot) #wharfLine{
+  --call-space:calc(var(--landW) - 2 * var(--beside-stick) - var(--action-size) - 2 * var(--stick-gap));
   bottom:calc(var(--ammoY) + max(5.54rem,46px));
   left:calc(50% - (var(--action-size) + var(--stick-gap)) * .5);
-  max-width:calc(var(--landW) - 2 * var(--beside-stick) - var(--action-size) - var(--stick-gap));
-  font-size:clamp(12px,min(1.45rem,calc((var(--landW) - 2 * var(--beside-stick) - var(--action-size) - var(--stick-gap)) / 20)),22px);
-  gap:.36em;padding-inline:.42em
+  max-width:var(--call-space);
+  font-size:clamp(12px,min(1.45rem,calc(var(--call-space) / 21)),22px);
+  gap:.32em;padding-inline:.32em
 }
-#frame:not(.crossingShot) #parting:not([hidden])~* #radioLine{visibility:hidden}
+#frame.touch:not(.crossingShot) #wharfLine span{letter-spacing:-.022em}
+#frame:not(.crossingShot) #parting:not([hidden])~#onboard,
+#frame:not(.crossingShot) #parting:not([hidden])~* :is(#radioLine,#supplyNote){visibility:hidden}
 
+
+/* Reuse the existing two-line roster labels, including the six-seat and
+   profession-filtered layouts. Leave the face visible behind the padlock. */
+#crewBar button.needsRecruit{
+  border-color:#edc47599;background:linear-gradient(118deg,#294451,#152c36)
+}
+#crewBar .needsRecruit .avatar{filter:saturate(.67)}
+#crewBar .needsRecruit small{color:#ffda7c;font-weight:800}
+#crewBar .needsRecruit .portrait:before,#crewBar .needsRecruit .portrait:after{
+  content:"";position:absolute;z-index:1;right:4%;bottom:3%;width:39%;height:30%;
+  border-radius:17%;background:#ffda7c;box-shadow:0 1px 3px #06131d
+}
+#crewBar .needsRecruit .portrait:before{
+  right:10%;bottom:23%;width:27%;height:25%;border-radius:50% 50% 0 0;
+  box-sizing:border-box;border:max(1px,.12rem) solid #ffda7c;background:#122d36
+}
+#crewBar button.hasTrial small,#stage .hasTrial .cardName small:after{color:#86ffda}
+#stage .hasTrial .cardName small:after{content:" · 试用";letter-spacing:0;white-space:nowrap}
+
+#recruitLayer{
+  position:absolute;inset:0;z-index:34;display:grid;place-items:center;
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
+  padding:max(.95rem,var(--top,0px)) max(.95rem,var(--sides,0px)) max(.95rem,var(--bottom,0px));
+  background:rgba(2,14,21,.83);color:#f4f6ec;
+}
+.recruitSheet{
+  display:grid;grid-template-columns:39% minmax(0,1fr);width:min(100%,max(480px,53.4rem));
+  max-height:100%;border:1px solid #84bac380;border-radius:max(9px,.97rem);
+  box-shadow:0 1.25rem 5rem #0008;background:linear-gradient(136deg,#1a4c53,#071e29 87%);
+  overflow:hidden
+}
+.recruitPortrait{position:relative;overflow:hidden;isolation:isolate;background:#0d2a34}
+.recruitPortrait img{
+  position:absolute;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:59% 22%
+}
+#recruitLayer[data-hero-id="5"] .recruitPortrait img{object-position:48% 12%}
+.recruitPortrait:after{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(0deg,#051723 0%,#071c29cf 18%,transparent 55%);border-right:1px solid #b9eaed40
+}
+.recruitCaption{position:absolute;bottom:1.8rem;left:1.7rem;display:grid;gap:.31rem}
+#recruitName{
+  color:#fff9e8;font-size:max(26px,3.35rem);font-weight:950;letter-spacing:.055em;
+  text-shadow:0 2px 7px #07141edd
+}
+#recruitRole{font-size:max(13px,1.41rem);font-weight:780;color:#a4f2e0}
+#recruitScope{font-size:max(11px,1.07rem);color:#d4e6e4;margin-top:.38rem}
+.recruitDetails{
+  display:grid;align-content:start;gap:max(8px,1.07rem);padding:1.55rem 1.88rem 1.36rem;
+  min-height:0;overflow:auto;touch-action:pan-y;font-size:max(12px,1.12rem);
+  font-variant-numeric:tabular-nums
+}
+.recruitTop,.recruitAbilities>div,.recruitFunds,#recruitBalance{
+  display:flex;align-items:center;gap:.85rem
+}
+#recruitHeading{font-size:max(18px,1.92rem);color:#ffdc80;font-style:italic;letter-spacing:.035em}
+#recruitSim{color:#a1f5e5;font-size:max(11px,1.03rem);letter-spacing:.035em}
+#recruitBack{
+  min-height:max(40px,3.04rem);min-width:4.79rem;margin-left:auto;
+  padding-inline:.96em;font-size:max(13px,1.1rem)
+}
+.recruitAbilities{
+  display:grid;gap:1.02rem;border-block:1px solid #a5e0e436;padding-block:1.24rem
+}
+.recruitAbilities i{
+  display:grid;place-items:center;flex:none;width:2.26em;height:2.26em;font-size:1.26em;
+  border-radius:.52em;color:#ffce72;border:1px solid #ffd27870;background:#ffba4417
+}
+.recruitAbilities #recruitTrait{color:#7af1d0;border-color:#77f7d267;background:#60ecbf15}
+.recruitAbilities b{display:block;font-size:1.145em;font-weight:820}
+.recruitAbilities p{font-size:.97em;line-height:1.42;margin-top:.27em;color:#cfe3e1}
+.recruitFunds{justify-content:space-between;color:#c1dcdd;white-space:nowrap}
+#recruitBalance{color:#ffdc80;gap:.38em}
+#recruitBalance:before{
+  content:"";width:.86em;height:.86em;background:radial-gradient(circle,#e9ae38 38%,#af7216 41%,#facd65 57%);
+  border-radius:50%;box-shadow:inset 0 0 0 1px #ffdf8d
+}
+#recruitBuy,#recruitTrial{font-size:max(14px,1.32rem);min-height:max(42px,3.7rem);letter-spacing:.018em}
+#recruitBuy:disabled{
+  background:#344a4d;color:#d7ddd4;opacity:1;
+  border:1px solid #d1d1b338;box-shadow:inset 0 1px #fff1,0 2px #041a23
+}
+#recruitTrial{background:#114443;border-color:#73e7c6a6;color:#9bfade}
+#recruitTrial:before{
+  content:"";width:0;height:0;border:.375em solid transparent;
+  border-left:.6em solid currentColor;border-right:0
+}
+#recruitStatus{text-align:center;color:#c1d9db;font-size:max(11px,1.04rem);line-height:1.3}
+#recruitStatus.warning{color:#ffda96}
+#recruitLayer button:focus-visible{outline:2px solid #f0fff9;outline-offset:2px}
+@media (max-height:460px),(max-width:460px){
+  .recruitSheet{grid-template-columns:37% minmax(0,1fr)}
+  .recruitDetails{padding:9px 13px;gap:7px}
+  .recruitAbilities{gap:7px;padding-block:8px}
+  .recruitAbilities p{font-size:11.5px;line-height:1.32;margin-top:2px}
+  .recruitAbilities b{font-size:13px}
+}
+@media (max-height:346px),(max-width:346px){
+  .recruitDetails{gap:6px;padding:6px 11px}
+  .recruitAbilities{padding-block:4px;gap:5px}
+  .recruitAbilities p{font-size:11px}
+  .recruitAbilities i{display:none}
+  .recruitAbilities b,.recruitAbilities p{display:inline}
+  .recruitAbilities b{margin-right:.6em;font-size:12px}
+  #recruitTrial,#recruitBuy{min-height:40px}
+}
+
+#reviveOffer{display:flex;align-items:center;justify-content:space-between;gap:.45rem;margin:.56rem 0 .87rem;padding:.52rem .78rem;border-radius:.5rem;background:linear-gradient(110deg,#103a44,#092734);border:1px solid #75dfc347}
+#reviveTitle,#reviveNote{display:block;white-space:nowrap}
+#reviveTitle{font-size:max(11px,1.2rem);color:#acf5df;line-height:1.35}
+#reviveNote{font-size:max(10px,1rem);color:#c4d8de;margin-top:.16em}
+#reviveWatch{font-size:max(11px,1.18rem);min-height:max(40px,3.05rem);padding:0 .96em;background:#104940;color:#a8ffdf;border-color:#70e6caa0;letter-spacing:0}
+#reviveWatch::before{content:"";width:0;height:0;border:.38em solid transparent;border-left:.6em solid currentColor;border-right:0}
+#result.reviveAvailable .endWords{padding-block:1.22rem}
+#result.reviveAvailable #outcome{font-size:3.08rem;margin:.55rem 0 .24rem}
+#result.reviveAvailable #voices{margin:.54rem 0;padding-block:.42rem}
+#result.reviveAvailable #record{margin-bottom:0}
+#result.reviveAvailable #score{margin:.56rem 0;padding-bottom:.56rem}
+@media (max-height:440px),(max-width:440px){
+  #result.reviveAvailable .endWords{padding-block:8px}
+  #result.reviveAvailable #record,#result.reviveAvailable #lootRecap{font-size:10px;margin:2px 0}
+  #result.reviveAvailable #voices{margin:4px 0;padding-block:3px}
+  #result.reviveAvailable #voices p{line-height:1.4}
+  #reviveOffer{padding:2px 5px;margin:4px 0 7px}
+  #reviveWatch{padding:0 .65em}
+}
+#frame.shortResult #result.reviveAvailable .endWords{padding-block:6px}
+#frame.shortResult #result.reviveAvailable #score{margin:3px 0;padding-bottom:2px}
+#frame.shortResult #result.reviveAvailable #voices p{line-height:1.28}
+#frame.shortResult #result.reviveAvailable #outcome{margin:2px 0;font-size:2.9rem}
+#frame.shortResult #result.reviveAvailable #record{display:none}
 
 canvas {touch-action:none}
 #bootGate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;color:#fff5de;background:#071e27}
@@ -1301,10 +1435,264 @@ canvas {touch-action:none}
 @media(orientation:portrait){
  :is(#aidConfirm,#ldOverwrite){transform:rotate(90deg);width:min(82vh,36rem);max-width:88vh;max-height:94vw}
 }
+#mistHome,#mistSquad{background:#0a2932f2;color:#edfff5;border:1px solid #a9d8cf75;z-index:4;line-height:1.2}
+#mistHome{display:flex;gap:.76em;align-items:center;text-align:left;position:absolute;right:var(--pad);bottom:max(64px,6.2rem);padding:.39em 1em .39em .39em;font-size:max(13px,1.3rem);border-radius:10px;box-shadow:0 6px 24px #0018206b}
+#mistHome small{display:block;font-size:.8em;font-weight:550;letter-spacing:.12em;color:#91f6df;margin-bottom:.26em}
+#mistHome img{width:3.12em;height:3.12em;border-radius:6px;object-fit:cover}
+#mistSquad{padding:0 1em;height:3rem;min-height:32px;font-size:max(12px,1.1rem);white-space:nowrap;border-radius:6px;color:#8bf8dc}
+#mistHome:hover,#mistSquad:hover{background:#144552}
+#mistPanel{position:absolute;z-index:39;inset:0;background:#04131ad9;display:grid;place-items:center;color:#f9f5ec;font:600 max(13px,1.2rem)/1.42 "PingFang SC","Microsoft YaHei",sans-serif;container-type:size}
+#mistPanel button{color:inherit;font:inherit;min-height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #afded42f;border-radius:6px;background:#183740;box-shadow:none;cursor:pointer;letter-spacing:.015em;line-height:1.3;padding:.45em .8em}
+#mistPanel button:disabled{opacity:.66;cursor:default}
+#mistPanel button:focus-visible,#mistPanel button:hover:not(:disabled){outline:2px solid #9fe1d5;outline-offset:1px}
+#mistPanel [aria-pressed=true]{background:#215051;color:#9dfde4;border-color:#70e9c4}
+#mistPanel button.yellow{background:linear-gradient(#fed06d,#ffb741);color:#252112;border:0;text-shadow:none;font-weight:840}
+#mistPanel .msBoard{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(94%,172cqh,1300px);height:min(89%,83cqh,633px);background:#0b242d;overflow:hidden;box-shadow:0 28px 100px #0205087d;border:1px solid #9dbab45c;border-radius:14px}
+#mistPanel .msArt{height:100%;min-width:0;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 53% 47%,#48777b,#1c3c48 52%,#0c242c 93%)}
+#mistCard,#mistView,#mistPanel .msEcho{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 37%;touch-action:none}
+#mistView{cursor:grab}
+#mistView:active{cursor:grabbing}
+#mistPanel .msEcho{color:#7addde0e;font:800 67cqh/.99 serif;text-align:center}
+#mistPanel .msTabs{position:absolute;bottom:3%;display:flex;left:50%;transform:translateX(-50%);gap:3px;white-space:nowrap;padding:4px;border-radius:9px;background:#071a22ed;box-shadow:0 5px 25px #01152260}
+#mistPanel .msTabs button{padding:.42em .98em;background:transparent;border-color:transparent}
+#mistPanel .msTabs [aria-pressed=true]{background:#d2f8ea;color:#08262f}
+#mistDrag{position:absolute;right:3%;top:4%;display:grid;gap:.3em;text-align:center}
+#mistDrag span{font-size:.84em;color:#c2dfdd}
+#mistPanel .msInfo{display:flex;min-width:0;min-height:0;flex-direction:column;justify-content:space-between;gap:.66em;padding:3.1cqh 4.1cqh;background:linear-gradient(120deg,#122f39,#0a1d26 83%)}
+#mistPanel header,#mistPanel footer,#mistOpt,#mistPanel .msActs,#mistPanel .msPick{display:flex;align-items:center;justify-content:space-between;gap:.62em;flex-wrap:nowrap;position:static;height:auto;min-height:0;padding:0;background:none;border:0}
+#mistPanel header span{font-size:.89em;letter-spacing:.13em;color:#b1cbc9}
+#mistPanel .msTitle>span{font-size:1.09em;color:#8de0cf;letter-spacing:.055em}
+#mistPanel h1{font:860 min(5.4cqh,3.1em)/1.14 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.034em;color:#fff3d5;margin:.15em 0 0}
+#mistPanel .msPick button{display:flex;flex:1 1 0;gap:.72em;text-align:left;justify-content:flex-start;background:#092029;min-width:0;padding:.5em;color:#efebdf}
+#mistPanel .msPick button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #8decd9;background:#163c44}
+#mistPanel .msPick img{height:min(7.5cqh,5.1em);aspect-ratio:1;border-radius:4px}
+#mistPanel .msPick small{display:block;margin:.25em 0 0;color:#85d9c3;font-size:.83em}
+#mistPanel .msBottom{display:grid;gap:1.15cqh}
+#mistMsg{min-height:2.9em;line-height:1.45;color:#d3dfdc;font-weight:500;font-size:.97em}
+#mistOpt{font-size:.93em;justify-content:flex-start}
+#mistOpt span{margin-right:auto;color:#8bd4c6}
+#mistOpt button{min-height:30px;padding:.32em .69em}
+#mistPanel .msActs button{flex:1.05;min-height:42px;padding:.56em .42em;white-space:nowrap}
+#mistPanel .msActs button.yellow{flex:1.55}
+#mistPanel footer{font-size:.83em;color:#9cb8ba;min-height:2em;font-weight:500}
+#mistPanel #mistClear{font-weight:500;border:none;background:none;font-size:inherit;min-height:26px;margin:0;padding:.22em .15em;color:#aac7c6}
+#mistPanel .msTitle,#mistPanel .msBottom{flex-shrink:0}
+#frame.compact #mistHome{bottom:53px;font-size:12px}
+#frame.compact #mistHome img{width:2.75em;height:2.75em}
+#frame.compact #mistSquad{padding:0 .65em}
+@container (max-height:545px){
+ #mistPanel .msBoard{width:min(96%,188cqh);height:94%;border-radius:9px}
+ #mistPanel .msInfo{padding:2.5cqh 3.1cqh;gap:1cqh;font-size:clamp(11px,3.21cqh,15px)}
+ #mistPanel .msTitle>span{font-size:.94em}
+ #mistPanel .msTitle{display:flex;align-items:center;gap:1em}
+ #mistPanel h1{font-size:5.5cqh;margin:0}
+ #mistPanel .msPick button{padding:.31em .51em}
+ #mistPanel .msPick img{height:10cqh}
+ #mistPanel .msBottom{gap:1cqh}
+ #mistPanel .msActs button{min-height:34px}
+ #mistPanel button{min-height:29px;padding:.38em .65em}
+ #mistPanel .msTabs button{padding:.4em .71em}
+ #mistPanel .msTabs{gap:1px;padding:3px;bottom:2%;font-size:.89em}
+ #mistPanel #mistClear,#mistPanel footer{min-height:20px}
+}
+@container (max-height:345px){
+ #mistPanel .msInfo {gap:.7cqh;padding:1.9cqh 2.8cqh}
+ #mistPanel header{min-height:26px}
+ #mistPanel .msBottom{gap:.61cqh}
+ #mistPanel .msActs button{min-height:31px}
+ #mistPanel .msTabs button{padding:.35em .5em}
+}
+#frame:not(.compact) #squadScreen .teamHelp{flex-shrink:1;font-size:1.01rem}
+#frame.compact #squadScreen .teamHelp{display:none}
+
+/* The operator tip shares a line with three sets of controls. Keep it to two lines. */
+#squadScreen>header {container:formation / inline-size;gap:.78rem}
+#frame #squadScreen>header #chapterPick{white-space:nowrap;flex:none}
+#squadScreen #mistSquad{flex:none;padding:0 .87em;font-weight:720;font-size:max(12px,1.12rem);min-height:36px;height:3.5rem}
+#squadScreen #mistSquad[data-worn="true"]{color:#b1ffec;background:#15423f;border-color:#6bcfae}
+#frame:not(.compact) #squadScreen #teamHelp{flex:1 1 auto;min-width:0;margin:0;line-height:1.35;font-size:max(10px,1rem);text-align:center;text-wrap:balance}
+#squadScreen :is(#modes,#partySize) button{min-width:8.15rem;padding:0 .74rem;gap:.5rem}
+@container formation (max-width:62rem){#frame #squadScreen #teamHelp{display:none}}
+@container formation (max-width:780px){
+ #frame #squadScreen #mistSquad{padding:0 .65em}
+ #frame #squadScreen :is(#modes,#partySize) button{padding:0 .52rem;min-width:7.4rem}
+}
+@container formation (max-width:630px){
+ #frame #squadScreen :is(#modes,#partySize) button .ico{display:none}
+ #frame #squadScreen :is(#modes,#partySize) button{min-width:5.65rem;padding:0 .34rem}
+ #frame #squadScreen :is(#modes,#partySize) button span{text-align:center}
+ #frame #squadScreen #chapterPick{font-size:13px;padding:0 .47rem}
+ #frame #squadScreen #teamHelp{display:none}
+}
+
+/* Separate styling for Chapter 4 inside the existing rotating game frame. */
+#fourBar{position:absolute;inset:0;z-index:16;pointer-events:none}
+#fourBar .cqSide{position:absolute;left:var(--pad);top:calc(var(--gap) + max(4.69rem,40px) + .55rem);display:flex;gap:.42rem;align-items:center}
+.fog4:not(.unaccompanied) #fourBar .cqSide{top:calc(var(--buddy-y) + var(--buddy-h) + .4rem)}
+#fourBar button,#cqPane button,#cqChapter,#cqHome{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:.53em;line-height:1.2;min-height:max(34px,2.7rem);padding:.64rem 1.03rem;font-size:max(12px,1rem);font-weight:680;color:#f6efe3;background:linear-gradient(135deg,#19323cee,#0e2029f0);border:1px solid #a7ccc957;box-shadow:none;border-radius:.42rem;transition:background-color .1s,border-color .1s}
+#fourBar button{padding:.3rem .72rem;color:#c7e5df}
+#fourBar button.glint{border-color:#ffc661;color:#ffcf80}
+#fourBar kbd{font-size:.76em;border:1px solid #acbab4;padding:.14em .39em;color:#d5e5e1;border-radius:.24em}
+#frame.touch #fourBar kbd{display:none}
+#frame.touch #fourBar button{min-height:max(35px,3.47rem);padding:.32rem .97rem;font-size:max(12px,1.22rem)}
+#fourBar #near4,#fourBar #throw4{z-index:17;position:absolute;top:61%;left:61%;transform:translateX(-30%);background:#152525f5;color:#ffdb9c;border-color:#fcd095bd;padding:.72rem 1.04rem;min-height:max(40px,3.26rem)}
+#fourBar #throw4{top:calc(61% - max(46px,3.8rem));background:#ffbd4c;color:#281f1b}
+#fourBar #throw4 kbd{color:inherit;border-color:#633a14}
+.fog4 #mapScreen .legend{visibility:hidden;height:.4rem}
+#cqHome{z-index:7;position:absolute;right:var(--pad);top:max(72px,6.3rem);border-color:#eab182;color:#ffce8a}
+#cqChapter{flex:none;margin-left:.55rem;color:#ffdc9c}
+#cqPane{z-index:211;position:absolute;inset:0;display:grid;isolation:isolate;place-items:center;pointer-events:auto;background:#091a21;color:#fff6df;font-family:"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+#cqPane header,#cqPane footer{border:0;padding:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:1.15rem}
+#cqPane img{display:block;pointer-events:none;user-select:none;object-fit:cover}
+#cqPane small,#cqPane p{text-align:left;line-height:1.63}
+#cqPane small{font-size:max(11px,.95rem);font-weight:600;color:#b2c7cd;letter-spacing:.045em}
+#cqPane p{color:#cee1dd;font-size:max(13px,1.145rem);margin:0}
+#cqPane button.primary4{background:#ffbe57;color:#251f1a;font-weight:850;border-color:#ffcf84}
+#cqPane button:focus-visible,#cqPane button:hover,#fourBar button:hover,#cqChapter:hover,#cqHome:hover{border-color:#ffe1ae;filter:brightness(1.15)}
+#cqPane button:active,#fourBar button:active{filter:brightness(.87)}
+#cqPane button:disabled{opacity:.4}
+#cqPane .lobbyArt,#cqPane .lobbyShade{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+#cqPane .lobbyArt{left:15.5%;width:88%;object-position:28% center}
+#cqPane .lobbyShade{z-index:-2;background:linear-gradient(90deg,#081921 0%,#07151df5 22%,#081822d9 37%,#08182225 60%,#05132304 85%),linear-gradient(0deg,#03131ed9,transparent 24%,transparent 85%,#041724ab)}
+#cqPane .cqBrand,#cqPane .head4,#cqPane .foot4,#cqPane .event4,#cqPane .deploy4{position:absolute}
+#cqPane .cqBrand,#cqPane .head4{top:1.34rem;display:flex;align-items:center;height:2.7rem;gap:1.2rem}
+#cqPane .cqBrand{left:4.6%;font-size:1.39rem;font-weight:870;letter-spacing:.11em}
+#cqPane .cqBrand span,#cqPane .event4 span{color:#ffb856}
+#cqPane .head4{right:3.56%;gap:.65rem}
+#cqPane .head4 button,#cqPane .foot4 button{background:#091e2ac4}
+#cqPane .deploy4{top:49.8%;transform:translateY(-50%);left:4.6%;width:min(42%,33.48rem);display:flex;flex-direction:column;gap:.97rem}
+#cqPane .redBar{width:3.56rem;height:.275rem;background:#e25a35;transform:skewX(-24deg);margin-left:.19rem}
+#cqPane h1{font-size:4.33rem;letter-spacing:.1em;font-weight:930;line-height:1.1;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;text-shadow:0 .12em .45em #030910b3}
+#cqPane .deploy4>p{font-size:max(12px,1.14rem);line-height:1.67}
+#assigned4,#roster4,#cqPane .start4{display:grid;gap:.58rem}
+#assigned4{grid-template-columns:1fr 1fr}
+#cqPane .post4{width:100%;padding:.45rem .53rem;text-align:left;justify-content:flex-start;gap:.72rem}
+#cqPane .post4 img{width:3.34rem;height:3.34rem;border-radius:.22rem}
+#cqPane .post4 small{display:block;font-size:max(10px,.84rem);letter-spacing:0;line-height:1.34}
+#cqPane .post4 b{font-size:1.27rem;display:block;margin-top:.13rem}
+#cqPane .post4 em{margin-left:auto;font-style:normal;font-size:1.24rem;color:#c2d1cc}
+#roster4{grid-template-columns:repeat(6,1fr)}
+#cqPane .op4{display:block;padding:0;width:100%;overflow:hidden;background:#132730f5}
+#cqPane .op4 img{width:100%;height:3.18rem;object-position:50% 36%}
+#cqPane .op4 span{display:block;font-size:max(10px,.86rem);padding:.32em .1rem}
+#cqPane .active4,#cqPane .active4 small{color:#ffe09f}
+#cqPane button.active4{border-color:#ffc067;box-shadow:inset 0 0 0 .041rem #ffbc62;background:#513b29}
+#cqPane #pickedHint{color:#afd2ce;font-size:max(11px,.96rem);line-height:1.24}
+#cqPane .start4{grid-template-columns:1.5fr 1fr}
+#cqPane .start4 button{height:3.89rem;font-size:max(14px,1.3rem)}
+#cqPane button.resume4{align-self:flex-start;font-size:max(11px,1rem);padding:.27em .14em;min-height:0;color:#a4e5db;background:transparent;border:none}
+#cqPane .event4{right:3.56%;bottom:13%;display:grid;justify-items:end;gap:.22rem;font-size:1.72rem;text-shadow:0 1px 6px #03101a}
+#cqPane .event4 small{color:#f2d5bb;font-size:1.05rem}
+#cqPane .foot4{bottom:1.17rem;left:4.6%;right:3.56%;display:flex;justify-content:space-between;align-items:center;gap:1.36rem;color:#92acab;font-size:max(10px,.93rem)}
+#cqPane .foot4 button{font-size:max(11px,.96rem)}
+#cqPane.cq-book,#cqPane.cq-join,#cqPane.cq-prompt{background:radial-gradient(ellipse at 44% 17%,#1a3942,#051219f7 83%)}
+#cqPane.cq-book{grid-template: minmax(0,1fr) / minmax(0,1fr)}
+#cqPane .book4panel{min-width:0;min-height:0;width:min(91%,65.32rem);height:min(91%,39rem);padding:1.5rem 2rem;border:1px solid #67848778;border-radius:.87rem;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.9rem;background:#0c2028;box-shadow:0 1.1rem 5rem #030c13ad}
+#cqPane .book4panel header,#cqPane .book4panel footer{height:auto}
+#cqPane .book4panel header button,#cqPane .book4panel footer .primary4{margin-left:auto}
+#cqPane .book4panel .tab4{display:flex;gap:.56rem}
+#cqPane .book4panel .tab4 button{padding:.45rem 1.07rem;min-height:max(30px,2.31rem)}
+#cqPane .bookBody,#cqPane .dialogue4,#cqPane .leaves nav,#cqPane .notePaper{min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
+#cqPane .bookBody{border-block:1px solid #5a787885;padding:.95rem 0}
+#cqPane .notesGrid{display:grid;grid-template-columns:1.82fr 1fr;gap:3rem}
+#cqPane h2{font-size:max(17px,1.76rem);line-height:1.32;font-weight:800}
+#cqPane .notesGrid h2{margin:.52rem 0 1rem}
+#cqPane .section4 p{margin:.62rem 0;font-size:max(12px,1.125rem);line-height:1.53}
+#cqPane .section4 button{margin-top:.3rem;color:#f4ba85}
+#cqPane .status4{display:grid;gap:.36rem;color:#bbcfce;font-size:max(12px,1.087rem)}
+#cqPane .done4{color:#8ee0bf}
+#cqPane .status4 p,#cqPane .how4{color:#8ca7ae;font-size:max(11px,.97rem);line-height:1.47}
+#cqPane .how4{margin-top:.8rem}
+#cqPane .leaves{display:grid;height:100%;grid-template-columns:31% 1fr;gap:1.6rem}
+#cqPane .leaves nav{display:flex;flex-direction:column;gap:.45rem}
+#cqPane .leaves nav button{justify-content:flex-start;text-align:left;padding:.61rem .9rem;flex:none;line-height:1.49}
+#cqPane .notePaper{border-radius:.26rem;background:linear-gradient(115deg,#f7e5c0,#dbc295);padding:1.71rem 2.05rem;color:#44321c}
+#cqPane .notePaper h2{font-family:"Songti SC","STSong",serif;margin:.41rem 0 1.4rem;padding-bottom:.83rem;border-bottom:1px solid #9e7447aa}
+#cqPane .notePaper small{color:#855632}
+#cqPane .notePaper b{font-size:max(13px,1.21rem);color:#932e1c}
+#cqPane .notePaper p{color:#4b3522;font-weight:550;line-height:1.85;font-size:max(13px,1.19rem);margin-top:.8em}
+#cqPane .runes4{float:right;width:6.66rem;margin:0 0 .84rem 1.3rem;display:grid;gap:.35rem;align-items:center;padding:.86rem;border:1px solid #90593870}
+#cqPane .runes4 i{display:block;height:.54rem;background:#7c4121}
+#cqPane .runes4 .bar0{background:linear-gradient(90deg,#7c4121 41%,transparent 41% 59%,#7c4121 59%)}
+#cqPane .runes4 i:nth-child(4){margin-top:.58rem}
+#cqPane .dialogue4{height:100%;display:flex;flex-direction:column;gap:.43rem}
+#cqPane .dialogue4 p{flex:none;display:grid;grid-template-columns:max(90px,9.5rem) 1fr;align-items:center;gap:.76rem;padding:.82rem 1.18rem;background:#102e37;border-radius:.26rem;line-height:1.5}
+#cqPane .dialogue4 b{color:#ffba88;display:flex;gap:.68em;align-items:baseline}
+#cqPane .dialogue4 b small{font-size:.78em;letter-spacing:.01em;color:#9fbdbf}
+#cqPane .dialogue4{scrollbar-gutter:stable}
+#cqPane .dialogue4,#cqPane .leaves nav,#cqPane .notePaper,#cqPane .bookBody{scrollbar-color:#617f83 transparent;scrollbar-width:thin;touch-action:none}
+#cqPane .leaves{grid-template-rows:minmax(0,1fr)}
+#cqPane .empty4{padding:2.72rem;color:#c8dfd5;line-height:2}
+#cqPane .cqQuestion{max-width:min(83%,38.63rem);background:#102d35;border:1px solid #577479;padding:2rem;border-radius:.77rem;display:grid;gap:1.31rem}
+#cqPane .cqQuestion>div,#cqPane .line4{display:flex;justify-content:space-between;gap:.84rem;align-items:center}
+#cqPane.cq-end{display:grid;grid-template-columns:minmax(0,1.87fr) 1fr;gap:0;background:#061015}
+#cqPane .resultArt{width:100%;height:100%;position:relative}
+#cqPane .resultArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#cqPane.cq-end article{display:flex;flex-direction:column;justify-content:center;align-self:stretch;gap:1.6rem;background:#0e212b;padding:2.29rem;width:100%}
+#cqPane.cq-end b{color:#ffce8d}
+#cqPane.cq-end{grid-template-columns:1.25fr 1fr}
+#cqPane.cq-end h1{font-size:2.69rem}
+#cqPane .totals4{display:flex;justify-content:space-between;color:#b5d6cf;font-size:1.06rem}
+#cqPane .totals4 b{display:block;font-size:1.69rem}
+#frame.touch #cqPane .deploy4{gap:.75rem}
+#frame.touch #cqPane .cqBrand,#frame.touch #cqPane .head4{top:1rem}
+#frame.touch #cqPane .post4{gap:.44rem}
+#frame.touch #cqPane .book4panel{width:95%;height:94%;padding:1.05rem 1.28rem;gap:.65rem}
+#frame.touch #cqPane .book4panel footer{gap:.54rem}
+#frame.touch #cqPane .leaves{gap:.96rem}
+#frame.touch #cqPane .notePaper{padding:1.26rem}
+#frame.touch #cqPane .notePaper p{line-height:1.61}
+#frame.touch #cqPane .notesGrid{gap:1.34rem}
+#frame.shortResult #cqPane .deploy4{gap:.46rem}
+#frame.shortResult #cqPane h1{font-size:3.42rem}
+#frame.shortResult #cqPane .cqBrand small{display:none}
+#frame.shortResult #cqPane .start4 button{height:3.31rem}
+#frame.shortResult #cqPane button{min-height:max(27px,2.7rem)}
+#frame.shortResult #cqPane .op4 img{height:2.65rem}
+
+
+#mark4{position:absolute;top:calc(var(--gap) + max(4.69rem,40px) + max(3.6rem,43px));left:var(--pad);border:1px solid #d1ac6d50;border-left:.19rem solid #d6aa6e;background:linear-gradient(110deg,#182b31f0,#0b1b2370);color:#e3d6b9;border-radius:.28rem;padding:.73em .95em;font-size:max(11px,1.02rem);line-height:1.4;display:grid;gap:.39em;min-width:10.36em}
+#mark4>strong{color:#ffe199;font-size:1.06em}
+#mark4>div{display:flex;align-items:center;justify-content:space-between;gap:1.2em}
+#mark4 b{display:grid;gap:.18em}
+#mark4 i{height:.34em;width:3.82em;background:#efd093}
+#mark4 b i{height:.255em;width:2.35em}
+#mark4 .line0{background:linear-gradient(90deg,#efd093 40%,transparent 40% 60%,#efd093 60%)}
+#mark4 .lineX{height:.23em;background:repeating-linear-gradient(90deg,#617073 0,#617073 .27em,transparent .27em,transparent .49em)}
+#frame.touch #mark4{font-size:max(10px,1.1rem)}
+#frame.shortResult #mark4{top:calc(var(--gap) + 83px);padding:.4em .68em;gap:.2em}
+
+
+#cqPane.cq-cinema{background:#02070b}
+#cqPane #clip4{width:100%;height:100%;inset:0;position:absolute;object-fit:contain}
+#cqPane #sound4,#cqPane #skip4,#cqPane .clipBadge,#cqPane #resumeFilm4{position:absolute;top:var(--gap);min-height:max(34px,2.75rem);background:#07191fcc;z-index:2}
+#cqPane #sound4{left:var(--pad);top:auto;bottom:var(--gap)}
+#cqPane .clipBadge{left:50%;transform:translateX(-50%);color:#fff6df;display:none;align-items:center;justify-content:center;font-size:max(11px,.96rem);padding:.36em 1em;border-radius:1.99em}
+#cqPane #skip4{right:var(--pad)}
+#cqPane #resumeFilm4{top:50%;left:50%;transform:translate(-50%,-50%);border-radius:2em}
+#cqPane #filmSwitch[aria-pressed=true]{color:#9ee5cb}
+
+
+#mark4 .bellSeq{justify-content:flex-start;gap:.4em}
+#mark4 .bellSeq span{background:#ffffff0d;border:1px solid #baced12c;border-radius:.25em;display:grid;place-items:center;height:1.88em;width:1.88em;color:#acc3c4}
+#mark4 .bellSeq .confirmed{color:#bbffeb;background:#145043;border-color:#73d5b8}
+#mark4 small{font-weight:600;color:#b4d3d2;font-size:.9em}
+#frame.touch #cqPane button,#frame.touch #fourBar button,#frame.touch #cqHome,#frame.touch #cqChapter{min-height:40px}
+#frame.touch #cqPane .head4{top:max(4px,1rem);height:max(40px,2.7rem)}
+#frame.touch #cqPane .deploy4{min-width:min(262px,49%);gap:.58rem}
+#frame.touch #cqPane .deploy4>p{line-height:1.38}
+#frame.touch.shortResult #cqPane .deploy4{gap:3px}
+#frame.touch.shortResult #cqPane .redBar{display:none}
+#frame.touch #cqPane .foot4{left:auto}
+#frame.touch #cqPane .event4{bottom:max(60px,14%)}
+#frame.touch #cqPane .op4{min-width:40px}
+
+#mistPanel{z-index:230}
+.fog4 #packOffer{display:none}
 </style>
 </head>
 <body>
-<div id="bootGate" role="status"><div><b>离岛行动</b><span>正在载入海港雨夜…</span><progress aria-label="游戏加载中"></progress><button class="yellow" hidden onclick="location.reload()">点我重试</button></div></div>
+<div id="bootGate" role="status"><div><b>离岛行动</b><span>正在载入雾城…</span><progress aria-label="游戏加载中"></progress><button class="yellow" hidden onclick="location.reload()">点我重试</button></div></div>
 <main id="frame" data-state="boot" inert>
   <section id="arrival" aria-label="封关之夜 · 登岛简报" hidden>
     <div id="arrivalScreen"></div>
@@ -1352,9 +1740,9 @@ canvas {touch-action:none}
     <div id="toast" hidden></div><div id="onboard" hidden></div>
   </div>
   <section id="home">
-    <img class="bg" alt="" src="/lidao-assets/night.054e5f3fe8bb.webp" draggable="false">
+    <img class="bg" alt="" data-classic="/lidao-assets/night.054e5f3fe8bb.webp" draggable="false">
     <div id="menu">
-      <img class="logo" alt="丧尸清道夫 ROY · 离岛行动" src="/lidao-assets/series.977d04ee485b.webp" draggable="false">
+      <img class="logo" alt="丧尸清道夫 ROY · 离岛行动" data-classic="/lidao-assets/series.977d04ee485b.webp" draggable="false">
       <div class="homeButtons">
         <button id="chapterOpen" class="plate" aria-label="选择行动章节"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /> <path d="M9 4v13" /> <path d="M15 7v13" /> </svg></i><span><small id="chapterNo"></small><b id="chapterLabel"></b></span><em>章节 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 6l6 6l-6 6" /> </svg></em></button>
         <button id="ldContinue" class="big yellow" hidden><span>继续上次行动<small id="ldSummary"></small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 4v16l13 -8z" /> </svg></button>
@@ -1392,7 +1780,7 @@ canvas {touch-action:none}
   <section id="squadScreen" class="paper" hidden>
     <header><button class="square back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg></button><button id="chapterPick" aria-label="更换行动章节"><b>离岛行动</b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M6 9l6 6l6 -6" /> </svg></button>
       <div class="teamHelp" id="teamHelp">点队员选首发，点候补换上场</div>
-      <div id="partySize" role="group" aria-label="出发人数">
+      <button id="mistSquad" class="plate">玥的外观</button><div id="partySize" role="group" aria-label="出发人数">
         <button id="soloMode" aria-label="单人探索，倒地即失利" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> </svg><span>单人<small>独自探索</small></span></button>
         <button id="duoMode" aria-label="双人行动，带一名队友" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /> </svg><span>双人<small>队友跟随</small></span></button>
       </div>
@@ -1538,6 +1926,39 @@ canvas {touch-action:none}
     <h2 id="aidTitle">花 60 测试金币补充一个小队血包？</h2><p id="aidInfo"></p>
     <footer><button id="aidBack" class="plate" autofocus>取消</button><button id="aidBuy" class="yellow">确认购买</button></footer>
   </dialog>
+<div id="mistPanel" role="dialog" aria-modal="true" aria-labelledby="mistH1" hidden>
+ <div class="msBoard">
+  <div class="msArt"><div class="msEcho" aria-hidden="true">玥</div>
+   <img id="mistCard" alt="玥的出发卡" draggable="false">
+   <canvas id="mistView" aria-label="玥的三维模型，可左右拖动旋转" hidden></canvas>
+   <div class="msTabs" role="group" aria-label="预览内容">
+    <button data-pane="0" aria-pressed="true">入场卡</button><button data-pane="1">模型</button><button data-pane="2">奔跑</button><button data-pane="3">治疗</button>
+   </div>
+   <div id="mistDrag" hidden><button id="mistZoom">放大</button><span>拖动旋转</span></div>
+  </div>
+  <div class="msInfo">
+   <header><span>离岛行动　/　干员外观</span><button id="mistBack" aria-label="关闭外观">返回</button></header>
+   <div class="msTitle"><span>玥　·　医疗干员</span><h1 id="mistH1">雾蓝急救</h1></div>
+   <div class="msPick" role="group" aria-label="选择皮肤"><button data-mist="0"><img alt=""><span>原装<small></small></span></button><button data-mist="1"><img alt=""><span>雾蓝急救<small></small></span></button></div>
+   <div class="msBottom">
+    <p id="mistMsg" role="status" aria-live="polite"></p>
+    
+    <div class="msActs"><button class="yellow" id="mistApply">换上</button></div>
+    <footer><span id="mistFoot">只换外观，属性和技能不变</span></footer>
+   </div>
+  </div>
+ </div>
+</div>
+<div id="fourBar" hidden>
+ <div class="cqSide">
+  <button id="fourSwitch"><kbd>F</kbd><span>换人</span></button>
+  <button id="book4"><kbd>N</kbd><span>笔记</span></button>
+ </div>
+ <aside id="mark4" aria-label="手电照见的爻纹" hidden></aside>
+ <button id="near4" hidden><kbd>E</kbd><span>互动</span></button>
+ <button id="throw4" hidden><kbd>B</kbd><span>投气罐</span></button>
+</div>
+<section id="cqPane" hidden aria-label="第四章 生人勿近"></section>
   <section id="confirm" class="shade" hidden><div class="confirmPanel"><h2 id="confirmTitle"></h2>
       <p id="ldExitText"></p><footer><button class="plate back">取消</button><button id="accept" class="yellow apply">确定</button></footer></div></section>
   <section id="result" class="shade" hidden>
