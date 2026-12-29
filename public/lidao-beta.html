@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308252a'/%3E%3Cpath fill='%23ffc84a' d='M9 11h16l13 21-13 21H9l14-21zm22 0h12l13 21-13 21H31l14-21z'/%3E%3C/svg%3E">
-<title>丧尸清道夫 ROY · 离岛行动 | 08 · 生人勿近 · 3D 测试版</title>
+<title>丧尸清道夫 ROY · 离岛行动 | 09 · 四章网页试玩</title>
 <script>
 window.PP_CHANNEL='beta';
 window.ldGateFail=function(message){
@@ -41,17 +41,17 @@ window.addEventListener('DOMContentLoaded',()=>{
 },{once:true});
 window.ldReady=()=>{
  const gate=document.getElementById('bootGate');
- Promise.all(Array.from(document.querySelectorAll('#cqPane img'),im=>im.decode())).then(()=>{
+ Promise.all(Array.from(document.querySelectorAll('#home img'),im=>im.decode())).then(()=>{
    clearTimeout(window.ldTimer);
    if(!gate.dataset.failed){gate.hidden=true;document.getElementById('frame').inert=false}
  },()=>ldGateFail('封面下载失败，请检查网络。'))
 };
 </script>
-<link rel="preload" as="image" href="/lidao-assets/cq-02.63e9e837b623.webp">
 
+<link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.6f1e136bb6e4.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.ac67e186dfcb.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -1524,134 +1524,34 @@ canvas {touch-action:none}
  #frame #squadScreen #chapterPick{font-size:13px;padding:0 .47rem}
  #frame #squadScreen #teamHelp{display:none}
 }
-
-/* Separate styling for Chapter 4 inside the existing rotating game frame. */
-#fourBar{position:absolute;inset:0;z-index:16;pointer-events:none}
-#fourBar .cqSide{position:absolute;left:var(--pad);top:calc(var(--gap) + max(4.69rem,40px) + .55rem);display:flex;gap:.42rem;align-items:center}
-.fog4:not(.unaccompanied) #fourBar .cqSide{top:calc(var(--buddy-y) + var(--buddy-h) + .4rem)}
-#fourBar button,#cqPane button,#cqChapter,#cqHome{pointer-events:auto;display:inline-flex;align-items:center;justify-content:center;gap:.53em;line-height:1.2;min-height:max(34px,2.7rem);padding:.64rem 1.03rem;font-size:max(12px,1rem);font-weight:680;color:#f6efe3;background:linear-gradient(135deg,#19323cee,#0e2029f0);border:1px solid #a7ccc957;box-shadow:none;border-radius:.42rem;transition:background-color .1s,border-color .1s}
-#fourBar button{padding:.3rem .72rem;color:#c7e5df}
-#fourBar button.glint{border-color:#ffc661;color:#ffcf80}
-#fourBar kbd{font-size:.76em;border:1px solid #acbab4;padding:.14em .39em;color:#d5e5e1;border-radius:.24em}
-#frame.touch #fourBar kbd{display:none}
-#frame.touch #fourBar button{min-height:max(35px,3.47rem);padding:.32rem .97rem;font-size:max(12px,1.22rem)}
-#fourBar #near4,#fourBar #throw4{z-index:17;position:absolute;top:61%;left:61%;transform:translateX(-30%);background:#152525f5;color:#ffdb9c;border-color:#fcd095bd;padding:.72rem 1.04rem;min-height:max(40px,3.26rem)}
-#fourBar #throw4{top:calc(61% - max(46px,3.8rem));background:#ffbd4c;color:#281f1b}
-#fourBar #throw4 kbd{color:inherit;border-color:#633a14}
-.fog4 #mapScreen .legend{visibility:hidden;height:.4rem}
-#cqHome{z-index:7;position:absolute;right:var(--pad);top:max(72px,6.3rem);border-color:#eab182;color:#ffce8a}
-#cqChapter{flex:none;margin-left:.55rem;color:#ffdc9c}
-#cqPane{z-index:211;position:absolute;inset:0;display:grid;isolation:isolate;place-items:center;pointer-events:auto;background:#091a21;color:#fff6df;font-family:"PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
-#cqPane header,#cqPane footer{border:0;padding:0;background:none;display:flex;align-items:center;justify-content:space-between;gap:1.15rem}
-#cqPane img{display:block;pointer-events:none;user-select:none;object-fit:cover}
-#cqPane small,#cqPane p{text-align:left;line-height:1.63}
-#cqPane small{font-size:max(11px,.95rem);font-weight:600;color:#b2c7cd;letter-spacing:.045em}
-#cqPane p{color:#cee1dd;font-size:max(13px,1.145rem);margin:0}
-#cqPane button.primary4{background:#ffbe57;color:#251f1a;font-weight:850;border-color:#ffcf84}
-#cqPane button:focus-visible,#cqPane button:hover,#fourBar button:hover,#cqChapter:hover,#cqHome:hover{border-color:#ffe1ae;filter:brightness(1.15)}
-#cqPane button:active,#fourBar button:active{filter:brightness(.87)}
-#cqPane button:disabled{opacity:.4}
-#cqPane .lobbyArt,#cqPane .lobbyShade{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
-#cqPane .lobbyArt{left:15.5%;width:88%;object-position:28% center}
-#cqPane .lobbyShade{z-index:-2;background:linear-gradient(90deg,#081921 0%,#07151df5 22%,#081822d9 37%,#08182225 60%,#05132304 85%),linear-gradient(0deg,#03131ed9,transparent 24%,transparent 85%,#041724ab)}
-#cqPane .cqBrand,#cqPane .head4,#cqPane .foot4,#cqPane .event4,#cqPane .deploy4{position:absolute}
-#cqPane .cqBrand,#cqPane .head4{top:1.34rem;display:flex;align-items:center;height:2.7rem;gap:1.2rem}
-#cqPane .cqBrand{left:4.6%;font-size:1.39rem;font-weight:870;letter-spacing:.11em}
-#cqPane .cqBrand span,#cqPane .event4 span{color:#ffb856}
-#cqPane .head4{right:3.56%;gap:.65rem}
-#cqPane .head4 button,#cqPane .foot4 button{background:#091e2ac4}
-#cqPane .deploy4{top:49.8%;transform:translateY(-50%);left:4.6%;width:min(42%,33.48rem);display:flex;flex-direction:column;gap:.97rem}
-#cqPane .redBar{width:3.56rem;height:.275rem;background:#e25a35;transform:skewX(-24deg);margin-left:.19rem}
-#cqPane h1{font-size:4.33rem;letter-spacing:.1em;font-weight:930;line-height:1.1;font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;text-shadow:0 .12em .45em #030910b3}
-#cqPane .deploy4>p{font-size:max(12px,1.14rem);line-height:1.67}
-#assigned4,#roster4,#cqPane .start4{display:grid;gap:.58rem}
-#assigned4{grid-template-columns:1fr 1fr}
-#cqPane .post4{width:100%;padding:.45rem .53rem;text-align:left;justify-content:flex-start;gap:.72rem}
-#cqPane .post4 img{width:3.34rem;height:3.34rem;border-radius:.22rem}
-#cqPane .post4 small{display:block;font-size:max(10px,.84rem);letter-spacing:0;line-height:1.34}
-#cqPane .post4 b{font-size:1.27rem;display:block;margin-top:.13rem}
-#cqPane .post4 em{margin-left:auto;font-style:normal;font-size:1.24rem;color:#c2d1cc}
-#roster4{grid-template-columns:repeat(6,1fr)}
-#cqPane .op4{display:block;padding:0;width:100%;overflow:hidden;background:#132730f5}
-#cqPane .op4 img{width:100%;height:3.18rem;object-position:50% 36%}
-#cqPane .op4 span{display:block;font-size:max(10px,.86rem);padding:.32em .1rem}
-#cqPane .active4,#cqPane .active4 small{color:#ffe09f}
-#cqPane button.active4{border-color:#ffc067;box-shadow:inset 0 0 0 .041rem #ffbc62;background:#513b29}
-#cqPane #pickedHint{color:#afd2ce;font-size:max(11px,.96rem);line-height:1.24}
-#cqPane .start4{grid-template-columns:1.5fr 1fr}
-#cqPane .start4 button{height:3.89rem;font-size:max(14px,1.3rem)}
-#cqPane button.resume4{align-self:flex-start;font-size:max(11px,1rem);padding:.27em .14em;min-height:0;color:#a4e5db;background:transparent;border:none}
-#cqPane .event4{right:3.56%;bottom:13%;display:grid;justify-items:end;gap:.22rem;font-size:1.72rem;text-shadow:0 1px 6px #03101a}
-#cqPane .event4 small{color:#f2d5bb;font-size:1.05rem}
-#cqPane .foot4{bottom:1.17rem;left:4.6%;right:3.56%;display:flex;justify-content:space-between;align-items:center;gap:1.36rem;color:#92acab;font-size:max(10px,.93rem)}
-#cqPane .foot4 button{font-size:max(11px,.96rem)}
-#cqPane.cq-book,#cqPane.cq-join,#cqPane.cq-prompt{background:radial-gradient(ellipse at 44% 17%,#1a3942,#051219f7 83%)}
-#cqPane.cq-book{grid-template: minmax(0,1fr) / minmax(0,1fr)}
-#cqPane .book4panel{min-width:0;min-height:0;width:min(91%,65.32rem);height:min(91%,39rem);padding:1.5rem 2rem;border:1px solid #67848778;border-radius:.87rem;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:.9rem;background:#0c2028;box-shadow:0 1.1rem 5rem #030c13ad}
-#cqPane .book4panel header,#cqPane .book4panel footer{height:auto}
-#cqPane .book4panel header button,#cqPane .book4panel footer .primary4{margin-left:auto}
-#cqPane .book4panel .tab4{display:flex;gap:.56rem}
-#cqPane .book4panel .tab4 button{padding:.45rem 1.07rem;min-height:max(30px,2.31rem)}
-#cqPane .bookBody,#cqPane .dialogue4,#cqPane .leaves nav,#cqPane .notePaper{min-height:0;overflow:auto;touch-action:pan-y;overscroll-behavior:contain}
-#cqPane .bookBody{border-block:1px solid #5a787885;padding:.95rem 0}
-#cqPane .notesGrid{display:grid;grid-template-columns:1.82fr 1fr;gap:3rem}
-#cqPane h2{font-size:max(17px,1.76rem);line-height:1.32;font-weight:800}
-#cqPane .notesGrid h2{margin:.52rem 0 1rem}
-#cqPane .section4 p{margin:.62rem 0;font-size:max(12px,1.125rem);line-height:1.53}
-#cqPane .section4 button{margin-top:.3rem;color:#f4ba85}
-#cqPane .status4{display:grid;gap:.36rem;color:#bbcfce;font-size:max(12px,1.087rem)}
-#cqPane .done4{color:#8ee0bf}
-#cqPane .status4 p,#cqPane .how4{color:#8ca7ae;font-size:max(11px,.97rem);line-height:1.47}
-#cqPane .how4{margin-top:.8rem}
-#cqPane .leaves{display:grid;height:100%;grid-template-columns:31% 1fr;gap:1.6rem}
-#cqPane .leaves nav{display:flex;flex-direction:column;gap:.45rem}
-#cqPane .leaves nav button{justify-content:flex-start;text-align:left;padding:.61rem .9rem;flex:none;line-height:1.49}
-#cqPane .notePaper{border-radius:.26rem;background:linear-gradient(115deg,#f7e5c0,#dbc295);padding:1.71rem 2.05rem;color:#44321c}
-#cqPane .notePaper h2{font-family:"Songti SC","STSong",serif;margin:.41rem 0 1.4rem;padding-bottom:.83rem;border-bottom:1px solid #9e7447aa}
-#cqPane .notePaper small{color:#855632}
-#cqPane .notePaper b{font-size:max(13px,1.21rem);color:#932e1c}
-#cqPane .notePaper p{color:#4b3522;font-weight:550;line-height:1.85;font-size:max(13px,1.19rem);margin-top:.8em}
-#cqPane .runes4{float:right;width:6.66rem;margin:0 0 .84rem 1.3rem;display:grid;gap:.35rem;align-items:center;padding:.86rem;border:1px solid #90593870}
-#cqPane .runes4 i{display:block;height:.54rem;background:#7c4121}
-#cqPane .runes4 .bar0{background:linear-gradient(90deg,#7c4121 41%,transparent 41% 59%,#7c4121 59%)}
-#cqPane .runes4 i:nth-child(4){margin-top:.58rem}
-#cqPane .dialogue4{height:100%;display:flex;flex-direction:column;gap:.43rem}
-#cqPane .dialogue4 p{flex:none;display:grid;grid-template-columns:max(90px,9.5rem) 1fr;align-items:center;gap:.76rem;padding:.82rem 1.18rem;background:#102e37;border-radius:.26rem;line-height:1.5}
-#cqPane .dialogue4 b{color:#ffba88;display:flex;gap:.68em;align-items:baseline}
-#cqPane .dialogue4 b small{font-size:.78em;letter-spacing:.01em;color:#9fbdbf}
-#cqPane .dialogue4{scrollbar-gutter:stable}
-#cqPane .dialogue4,#cqPane .leaves nav,#cqPane .notePaper,#cqPane .bookBody{scrollbar-color:#617f83 transparent;scrollbar-width:thin;touch-action:none}
-#cqPane .leaves{grid-template-rows:minmax(0,1fr)}
-#cqPane .empty4{padding:2.72rem;color:#c8dfd5;line-height:2}
-#cqPane .cqQuestion{max-width:min(83%,38.63rem);background:#102d35;border:1px solid #577479;padding:2rem;border-radius:.77rem;display:grid;gap:1.31rem}
-#cqPane .cqQuestion>div,#cqPane .line4{display:flex;justify-content:space-between;gap:.84rem;align-items:center}
-#cqPane.cq-end{display:grid;grid-template-columns:minmax(0,1.87fr) 1fr;gap:0;background:#061015}
-#cqPane .resultArt{width:100%;height:100%;position:relative}
-#cqPane .resultArt img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-#cqPane.cq-end article{display:flex;flex-direction:column;justify-content:center;align-self:stretch;gap:1.6rem;background:#0e212b;padding:2.29rem;width:100%}
-#cqPane.cq-end b{color:#ffce8d}
-#cqPane.cq-end{grid-template-columns:1.25fr 1fr}
-#cqPane.cq-end h1{font-size:2.69rem}
-#cqPane .totals4{display:flex;justify-content:space-between;color:#b5d6cf;font-size:1.06rem}
-#cqPane .totals4 b{display:block;font-size:1.69rem}
-#frame.touch #cqPane .deploy4{gap:.75rem}
-#frame.touch #cqPane .cqBrand,#frame.touch #cqPane .head4{top:1rem}
-#frame.touch #cqPane .post4{gap:.44rem}
-#frame.touch #cqPane .book4panel{width:95%;height:94%;padding:1.05rem 1.28rem;gap:.65rem}
-#frame.touch #cqPane .book4panel footer{gap:.54rem}
-#frame.touch #cqPane .leaves{gap:.96rem}
-#frame.touch #cqPane .notePaper{padding:1.26rem}
-#frame.touch #cqPane .notePaper p{line-height:1.61}
-#frame.touch #cqPane .notesGrid{gap:1.34rem}
-#frame.shortResult #cqPane .deploy4{gap:.46rem}
-#frame.shortResult #cqPane h1{font-size:3.42rem}
-#frame.shortResult #cqPane .cqBrand small{display:none}
-#frame.shortResult #cqPane .start4 button{height:3.31rem}
-#frame.shortResult #cqPane button{min-height:max(27px,2.7rem)}
-#frame.shortResult #cqPane .op4 img{height:2.65rem}
-
-
-#mark4{position:absolute;top:calc(var(--gap) + max(4.69rem,40px) + max(3.6rem,43px));left:var(--pad);border:1px solid #d1ac6d50;border-left:.19rem solid #d6aa6e;background:linear-gradient(110deg,#182b31f0,#0b1b2370);color:#e3d6b9;border-radius:.28rem;padding:.73em .95em;font-size:max(11px,1.02rem);line-height:1.4;display:grid;gap:.39em;min-width:10.36em}
+/* Same cards, portrait sheets, radio history, interaction and fork as the original campaign. */
+#chapterList{grid-template-columns:repeat(4,minmax(0,1fr))}
+.actCard[data-act="4"] img{object-position:47% 50%}
+#chapterList .actTitle span{min-height:4.7em}
+@media(max-height:490px),(max-width:980px){
+ #chapterList .actFoot{padding:0 .87rem;font-size:max(10px,1rem)}
+ #chapterList .actFoot b{font-size:max(11px,1.12rem)}
+ #chapterList .actTab{padding:.97rem .9rem 0}
+ #chapterList .actTitle{margin-left:.9rem;margin-right:.9rem}
+ #chapterList .actTitle small{letter-spacing:0;white-space:normal}
+ #chapterList .actTitle span{min-height:4.05em}
+}
+#frame.compact #chapterList .actFoot>span{display:none}
+#frame.compact #chapterList .actTitle span{font-size:max(10px,1rem);line-height:1.36;min-height:4.08em}
+#frame.compact #chapterList .actFoot{justify-content:center}
+#frame.fog4 #search span{letter-spacing:0}
+#frame.fog4 .logPanel #noteVoice{margin-left:auto;flex:none}
+#frame.fog4 .logPanel #noteVoice,#frame.fog4 .logPanel #noteGuide{min-height:36px;font-size:max(11px,1rem);padding:.57rem .82rem}
+#frame.fog4 #radioEntries b{font-size:.92em}
+#frame.fog4 #radioEntries p.page4 span{color:#ffe6ac;white-space:pre-line}
+#frame.fog4 #radioEntries p.page4{padding-block:.72em}
+#frame:not(.fog4) :is(#noteVoice,#noteGuide){display:none}
+#frame.fog4 #mission.boss:after{display:none}
+#frame.fog4 #search{min-width:max(65px,7.1rem)}
+#frame.fog4 #partner{min-width:137px}
+#frame.shortResult.fog4 #partner{grid-template-columns:32px 1fr auto 30px}
+#frame.fog4 #search[data-state^="cq"]:after{max-width:100%}
+#mark4{position:absolute;top:calc(var(--buddy-y) + var(--buddy-h) + max(5px,.6rem));left:var(--pad);border:1px solid #d1ac6d50;border-left:.19rem solid #d6aa6e;background:linear-gradient(110deg,#182b31f0,#0b1b2370);color:#e3d6b9;border-radius:.28rem;padding:.73em .95em;font-size:max(11px,1.02rem);line-height:1.4;display:grid;gap:.39em;min-width:10.36em}
 #mark4>strong{color:#ffe199;font-size:1.06em}
 #mark4>div{display:flex;align-items:center;justify-content:space-between;gap:1.2em}
 #mark4 b{display:grid;gap:.18em}
@@ -1660,39 +1560,28 @@ canvas {touch-action:none}
 #mark4 .line0{background:linear-gradient(90deg,#efd093 40%,transparent 40% 60%,#efd093 60%)}
 #mark4 .lineX{height:.23em;background:repeating-linear-gradient(90deg,#617073 0,#617073 .27em,transparent .27em,transparent .49em)}
 #frame.touch #mark4{font-size:max(10px,1.1rem)}
-#frame.shortResult #mark4{top:calc(var(--gap) + 83px);padding:.4em .68em;gap:.2em}
-
-
-#cqPane.cq-cinema{background:#02070b}
-#cqPane #clip4{width:100%;height:100%;inset:0;position:absolute;object-fit:contain}
-#cqPane #sound4,#cqPane #skip4,#cqPane .clipBadge,#cqPane #resumeFilm4{position:absolute;top:var(--gap);min-height:max(34px,2.75rem);background:#07191fcc;z-index:2}
-#cqPane #sound4{left:var(--pad);top:auto;bottom:var(--gap)}
-#cqPane .clipBadge{left:50%;transform:translateX(-50%);color:#fff6df;display:none;align-items:center;justify-content:center;font-size:max(11px,.96rem);padding:.36em 1em;border-radius:1.99em}
-#cqPane #skip4{right:var(--pad)}
-#cqPane #resumeFilm4{top:50%;left:50%;transform:translate(-50%,-50%);border-radius:2em}
-#cqPane #filmSwitch[aria-pressed=true]{color:#9ee5cb}
+#frame.shortResult #mark4{padding:.4em .68em;gap:.2em}
+#frame.unaccompanied #mark4{top:var(--buddy-y)}
+#frame.fog4 #mark4{pointer-events:none}
+#frame.fog4 #radioLine .voiceText,#frame.fog4 #voiceLine{text-wrap:pretty}
 
 
 #mark4 .bellSeq{justify-content:flex-start;gap:.4em}
 #mark4 .bellSeq span{background:#ffffff0d;border:1px solid #baced12c;border-radius:.25em;display:grid;place-items:center;height:1.88em;width:1.88em;color:#acc3c4}
 #mark4 .bellSeq .confirmed{color:#bbffeb;background:#145043;border-color:#73d5b8}
 #mark4 small{font-weight:600;color:#b4d3d2;font-size:.9em}
-#frame.touch #cqPane button,#frame.touch #fourBar button,#frame.touch #cqHome,#frame.touch #cqChapter{min-height:40px}
-#frame.touch #cqPane .head4{top:max(4px,1rem);height:max(40px,2.7rem)}
-#frame.touch #cqPane .deploy4{min-width:min(262px,49%);gap:.58rem}
-#frame.touch #cqPane .deploy4>p{line-height:1.38}
-#frame.touch.shortResult #cqPane .deploy4{gap:3px}
-#frame.touch.shortResult #cqPane .redBar{display:none}
-#frame.touch #cqPane .foot4{left:auto}
-#frame.touch #cqPane .event4{bottom:max(60px,14%)}
-#frame.touch #cqPane .op4{min-width:40px}
-
 #mistPanel{z-index:230}
 .fog4 #packOffer{display:none}
+#frame #squadScreen #mistSquad,#frame.fog4 .logPanel :is(#noteVoice,#noteGuide),#frame #mistHome{min-height:40px}
+#continue4{position:absolute;right:var(--pad);bottom:max(128px,12.7rem);z-index:4;padding:.62em 1em;min-height:44px;max-width:36%;text-align:right;line-height:1.36;font-size:max(13px,1.25rem);color:#ffd575;background:#092632ed;border:1px solid #edc16f9e}
+#continue4 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:max(11px,1.03rem);color:#f2f4ee}
+#frame.compact #continue4{bottom:106px}
+#frame.shortResult #home.ldSaved .edition{display:none}
+
 </style>
 </head>
 <body>
-<div id="bootGate" role="status"><div><b>离岛行动</b><span>正在载入雾城…</span><progress aria-label="游戏加载中"></progress><button class="yellow" hidden onclick="location.reload()">点我重试</button></div></div>
+<div id="bootGate" role="status"><div><b>离岛行动</b><span>正在载入海港雨夜…</span><progress aria-label="游戏加载中"></progress><button class="yellow" hidden onclick="location.reload()">点我重试</button></div></div>
 <main id="frame" data-state="boot" inert>
   <section id="arrival" aria-label="封关之夜 · 登岛简报" hidden>
     <div id="arrivalScreen"></div>
@@ -1740,9 +1629,11 @@ canvas {touch-action:none}
     <div id="toast" hidden></div><div id="onboard" hidden></div>
   </div>
   <section id="home">
-    <img class="bg" alt="" data-classic="/lidao-assets/night.054e5f3fe8bb.webp" draggable="false">
+    <img class="bg" alt="" data-cover="/lidao-assets/night.054e5f3fe8bb.webp" draggable="false">
+    <button id="continue4" class="plate" hidden>继续第四章 ›<small id="resumePlace"></small></button>
+    <button id="mistHome"><img alt="" src="/lidao-assets/cq-medic-small.1b31d8ab66fb.webp"><span><small>玥 · 外观</small>雾蓝急救</span></button>
     <div id="menu">
-      <img class="logo" alt="丧尸清道夫 ROY · 离岛行动" data-classic="/lidao-assets/series.977d04ee485b.webp" draggable="false">
+      <img class="logo" alt="丧尸清道夫 ROY · 离岛行动" src="/lidao-assets/series.977d04ee485b.webp" draggable="false">
       <div class="homeButtons">
         <button id="chapterOpen" class="plate" aria-label="选择行动章节"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /> <path d="M9 4v13" /> <path d="M15 7v13" /> </svg></i><span><small id="chapterNo"></small><b id="chapterLabel"></b></span><em>章节 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 6l6 6l-6 6" /> </svg></em></button>
         <button id="ldContinue" class="big yellow" hidden><span>继续上次行动<small id="ldSummary"></small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 4v16l13 -8z" /> </svg></button>
@@ -1754,7 +1645,7 @@ canvas {touch-action:none}
         </div>
       </div>
     </div>
-    <div class="edition">3D 测试版 <i></i> <span id="editionName">海港雨夜</span></div>
+    <div class="edition">09 网页试玩 <i></i> <span id="editionName">海港雨夜</span></div>
     <button id="wakeMusic" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /> </svg>轻触开启音乐</button>
     <div class="edgeTools"><span class="ldFunds">测试金币<b id="betaCoins">0</b></span><button id="homeFunds" hidden aria-label="查看金币和武器库"></button><button class="square music" aria-label="音效"></button><button class="square fullscreen" aria-label="全屏"></button></div>
   </section>
@@ -1919,7 +1810,7 @@ canvas {touch-action:none}
     </div>
   </section>
   <dialog id="ldOverwrite" aria-labelledby="ldQuestion">
-    <h2 id="ldQuestion">要覆盖上次行动吗？</h2><p>本机只保留一局。新行动开始后，之前的进度将被替换，已解锁的章节和装备会保留。</p>
+    <h2 id="ldQuestion">要覆盖上次行动吗？</h2><p>前三章共用一个存档，第四章单独保存。新行动开始后，之前的进度将被替换，已解锁的章节和装备会保留。</p>
     <footer><button id="ldCancel" class="plate" autofocus>取消</button><button id="ldReplace" class="yellow">开始新行动</button></footer>
   </dialog>
   <dialog id="aidConfirm" aria-labelledby="aidTitle">
@@ -1949,16 +1840,7 @@ canvas {touch-action:none}
   </div>
  </div>
 </div>
-<div id="fourBar" hidden>
- <div class="cqSide">
-  <button id="fourSwitch"><kbd>F</kbd><span>换人</span></button>
-  <button id="book4"><kbd>N</kbd><span>笔记</span></button>
- </div>
- <aside id="mark4" aria-label="手电照见的爻纹" hidden></aside>
- <button id="near4" hidden><kbd>E</kbd><span>互动</span></button>
- <button id="throw4" hidden><kbd>B</kbd><span>投气罐</span></button>
-</div>
-<section id="cqPane" hidden aria-label="第四章 生人勿近"></section>
+<aside id="mark4" aria-label="照见的爻纹" hidden></aside>
   <section id="confirm" class="shade" hidden><div class="confirmPanel"><h2 id="confirmTitle"></h2>
       <p id="ldExitText"></p><footer><button class="plate back">取消</button><button id="accept" class="yellow apply">确定</button></footer></div></section>
   <section id="result" class="shade" hidden>
