@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308252a'/%3E%3Cpath fill='%23ffc84a' d='M9 11h16l13 21-13 21H9l14-21zm22 0h12l13 21-13 21H31l14-21z'/%3E%3C/svg%3E">
-<title>丧尸清道夫 ROY · 离岛行动 | 13 · 并肩突围 · 网页试玩</title>
+<title>丧尸清道夫 ROY · 离岛行动 | 13.1 · 并肩突围 · 网页试玩</title>
 <script>
 window.PP_CHANNEL='beta';
 window.ldGateFail=function(message){
@@ -52,7 +52,7 @@ window.ldReady=()=>{
 <link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.e5007dd4328d.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.faac6fdf9803.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -1418,7 +1418,10 @@ canvas {touch-action:none}
 #home.ldSaved #menu{gap:1rem}
 #home.ldSaved .logo{max-height:34%}
 #home.ldSaved .homeButtons{gap:max(6px,.85rem)}
-#ldContinue{min-height:48px;font-size:max(15px,1.65rem);letter-spacing:.04em}
+#ldContinue>span{min-width:0;max-width:100%}
+#ldContinue .ico{top:.34em;width:1.06em;height:1.06em}
+#ldContinue #ldSummary{white-space:normal;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere;line-height:1.22;letter-spacing:0}
+#ldContinue{height:auto;min-height:max(50px,5.145rem);padding:.32em .75em;line-height:1.12;font-size:max(15px,1.65rem);letter-spacing:.04em}
 #ldSummary{display:block;font-size:max(11px,.98rem);font-weight:650;letter-spacing:.04em;margin-top:.14em;font-variant-numeric:tabular-nums}
 #home.ldSaved #start{min-height:40px;height:3.54rem;font-size:max(14px,1.22rem);transform:none;background:#0c2631e8;color:#fff5de;text-shadow:none;border:1px solid #cee6dc70;box-shadow:none}
 #home.ldSaved #start:before{display:none}
@@ -1603,14 +1606,14 @@ canvas {touch-action:none}
     <div id="toast" hidden></div><div id="onboard" hidden></div>
   </div>
   <section id="home">
-    <img class="bg" alt="" data-cover="/lidao-assets/night.054e5f3fe8bb.webp" draggable="false">
-    <div id="ldQuickActions"><button id="continue4" class="plate" hidden>继续第四章 ›<small id="resumePlace"></small></button>
+    <img class="bg" alt="" data-cover="/lidao-assets/night.58aaf3e6340e.webp" draggable="false">
+    <div id="ldQuickActions"><button id="continue4" class="plate" hidden>恢复旧版行动<small id="resumePlace"></small></button>
     <button id="rehearseTeam" class="plate" aria-label="全章演练，临时开放四章和玥，进入干员整备"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>全章演练</button></div>
     <div id="menu">
       <img class="logo" alt="丧尸清道夫 ROY · 离岛行动" src="/lidao-assets/series.977d04ee485b.webp" draggable="false">
       <div class="homeButtons">
         <button id="chapterOpen" class="plate" aria-label="选择行动章节"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M3 7l6 -3l6 3l6 -3v13l-6 3l-6 -3l-6 3v-13" /> <path d="M9 4v13" /> <path d="M15 7v13" /> </svg></i><span><small id="chapterNo"></small><b id="chapterLabel"></b></span><em>章节 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 6l6 6l-6 6" /> </svg></em></button>
-        <button id="ldContinue" class="big yellow" hidden><span>继续上次行动<small id="ldSummary"></small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 4v16l13 -8z" /> </svg></button>
+        <button id="ldContinue" class="big yellow" hidden><span>继续行动<small id="ldSummary"></small></span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 4v16l13 -8z" /> </svg></button>
         <small id="ldMessage" role="status" hidden></small>
         <button id="start" class="big yellow"><span id="ldStart">开始行动</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 7l5 5l-5 5" /> <path d="M13 7l5 5l-5 5" /> </svg></button>
         <div class="twins">
@@ -1619,7 +1622,7 @@ canvas {touch-action:none}
         </div>
       </div>
     </div>
-    <div class="edition">13 网页试玩 <i></i> <span id="editionName">海港雨夜</span></div>
+    <div class="edition">13.1 网页试玩 <i></i> <span id="editionName">海港雨夜</span></div>
     <button id="wakeMusic" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /> </svg>轻触开启音乐</button>
     <div class="edgeTools"><span class="ldFunds">测试金币<b id="betaCoins">0</b></span><button id="homeFunds" hidden aria-label="查看金币和武器库"></button><button class="square music" aria-label="音效"></button><button class="square fullscreen" aria-label="全屏"></button></div>
   </section>
@@ -1792,7 +1795,7 @@ canvas {touch-action:none}
     </div>
   </section>
   <dialog id="ldOverwrite" aria-labelledby="ldQuestion">
-    <h2 id="ldQuestion">要覆盖上次行动吗？</h2><p>前三章共用一个存档，第四章单独保存。新行动开始后，之前的进度将被替换，已解锁的章节和装备会保留。</p>
+    <h2 id="ldQuestion">要覆盖上次行动吗？</h2><p id="ldWarning13"></p>
     <footer><button id="ldCancel" class="plate" autofocus>取消</button><button id="ldReplace" class="yellow">开始新行动</button></footer>
   </dialog>
   <dialog id="aidConfirm" aria-labelledby="aidTitle">
