@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308252a'/%3E%3Cpath fill='%23ffc84a' d='M9 11h16l13 21-13 21H9l14-21zm22 0h12l13 21-13 21H31l14-21z'/%3E%3C/svg%3E">
-<title>丧尸清道夫 ROY · 离岛行动 | 10 · 长江索道与八门 · 网页试玩</title>
+<title>丧尸清道夫 ROY · 离岛行动 | 12 · 山城街巷与跨江夜行 · 网页试玩</title>
 <script>
 window.PP_CHANNEL='beta';
 window.ldGateFail=function(message){
@@ -22,6 +22,7 @@ window.ldGateFail=function(message){
 };
 window.ldTimer=setTimeout(()=>ldGateFail('载入超时，请检查网络连接。'),35000);
 window.addEventListener('error',ev=>{
+ if(ev.target?.dataset?.ldScene)return;
  if(ev.target instanceof HTMLImageElement&&ev.target.closest('#home'))ldGateFail('封面下载失败，请检查网络。');
  else if(ev.target instanceof HTMLScriptElement)ldGateFail('游戏程序载入失败，请检查网络。');
  else if(ev.message)ldGateFail('游戏运行出错，'+ev.message.slice(0,95));
@@ -51,7 +52,7 @@ window.ldReady=()=>{
 <link rel="preload" as="image" href="/lidao-assets/series.977d04ee485b.webp">
 <script defer src="/pp-wallet.js"></script>
 <script defer src="/lidao-assets/three.5ed3d4c18aa7.js"></script>
-<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.698c21846c0f.js">
+<link id="ldProgram" rel="preload" as="script" href="/lidao-assets/mission.4db8fdfd60ae.js">
 <style>*{box-sizing:border-box;margin:0;padding:0;outline:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
 :root{color-scheme:dark;--a:#ffbf39;--lemon:#ffe996;--mint:#60ecbf;--ink:#092029;--deep:#071a22;--soft:#b0c8cb;--stroke:#ffffff38;--panel:rgba(7,26,33,.94);font:16px/1.2 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}
 html,body{width:100%;height:100%;overflow:hidden;background:#071a22;touch-action:none;overscroll-behavior:none;color:#fff5de}
@@ -1435,94 +1436,70 @@ canvas {touch-action:none}
 @media(orientation:portrait){
  :is(#aidConfirm,#ldOverwrite){transform:rotate(90deg);width:min(82vh,36rem);max-width:88vh;max-height:94vw}
 }
-#mistHome,#mistSquad{background:#0a2932f2;color:#edfff5;border:1px solid #a9d8cf75;z-index:4;line-height:1.2}
-#mistHome{display:flex;gap:.76em;align-items:center;text-align:left;position:absolute;right:var(--pad);bottom:max(64px,6.2rem);padding:.39em 1em .39em .39em;font-size:max(13px,1.3rem);border-radius:10px;box-shadow:0 6px 24px #0018206b}
-#mistHome small{display:block;font-size:.8em;font-weight:550;letter-spacing:.12em;color:#91f6df;margin-bottom:.26em}
-#mistHome img{width:3.12em;height:3.12em;border-radius:6px;object-fit:cover}
-#mistSquad{padding:0 1em;height:3rem;min-height:32px;font-size:max(12px,1.1rem);white-space:nowrap;border-radius:6px;color:#8bf8dc}
-#mistHome:hover,#mistSquad:hover{background:#144552}
-#mistPanel{position:absolute;z-index:39;inset:0;background:#04131ad9;display:grid;place-items:center;color:#f9f5ec;font:600 max(13px,1.2rem)/1.42 "PingFang SC","Microsoft YaHei",sans-serif;container-type:size}
-#mistPanel button{color:inherit;font:inherit;min-height:36px;display:flex;align-items:center;justify-content:center;border:1px solid #afded42f;border-radius:6px;background:#183740;box-shadow:none;cursor:pointer;letter-spacing:.015em;line-height:1.3;padding:.45em .8em}
-#mistPanel button:disabled{opacity:.66;cursor:default}
-#mistPanel button:focus-visible,#mistPanel button:hover:not(:disabled){outline:2px solid #9fe1d5;outline-offset:1px}
-#mistPanel [aria-pressed=true]{background:#215051;color:#9dfde4;border-color:#70e9c4}
-#mistPanel button.yellow{background:linear-gradient(#fed06d,#ffb741);color:#252112;border:0;text-shadow:none;font-weight:840}
-#mistPanel .msBoard{position:relative;display:grid;grid-template-columns:1fr 1fr;width:min(94%,172cqh,1300px);height:min(89%,83cqh,633px);background:#0b242d;overflow:hidden;box-shadow:0 28px 100px #0205087d;border:1px solid #9dbab45c;border-radius:14px}
-#mistPanel .msArt{height:100%;min-width:0;min-height:0;position:relative;overflow:hidden;background:radial-gradient(ellipse at 53% 47%,#48777b,#1c3c48 52%,#0c242c 93%)}
-#mistCard,#mistView,#mistPanel .msEcho{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 37%;touch-action:none}
+/* The outfit view uses the same two-column briefing as the ordinary kit. */
+#ldQuickActions{position:absolute;right:var(--pad);bottom:calc(max(var(--bottom,0px) + 5px,1.55rem) + max(54px,4.38rem));width:36%;z-index:4;display:flex;flex-direction:column;align-items:flex-end;gap:max(10px,1rem)}
+#rehearseTeam{display:flex;align-items:center;gap:.47em;font-size:max(13px,1.2rem);background:#082531ed;min-height:42px;padding:0 1em;border-color:#a5d9df99;color:#dbfffa;z-index:3}
+#rehearseTeam .ico{color:#88efda;width:1.23em;height:1.23em}
+#frame .skinTab,#wearPreview{position:absolute;z-index:6;top:max(7px,.9rem);left:max(7px,.9rem);display:flex;align-items:center;gap:.36em;padding:.36em .69em;border-radius:.51rem;border:1px solid #bce7d9a3;box-shadow:0 .17em .56em #05162240;color:#e4fff6;background:#0b2634eb;min-height:max(32px,3.04rem);font-size:max(12px,1.12rem);font-weight:740;line-height:1.2}
+#frame .skinTab .ico{width:1.17em;height:1.17em;color:#93f1d8}
+#stage[data-outfit-slot="1"] #mistSquad,#stage[data-outfit-slot="1"] #wearPreview[data-full=false]{left:calc(50% + max(10px,1.2rem))}
+#frame #mistSquad[data-worn="true"]{border-color:#89ffdd;background:#13413eed}
+#frame .skinTab:hover,#rehearseTeam:hover{background:#154653}
+#stage.solo:has(#mistSquad:not([hidden])) .turnHint{display:none}
+#wearPreview{pointer-events:none;min-height:0;padding:.47em .74em;color:#b9ffea;font-size:max(10px,1rem)}
+#mistArt{position:absolute;inset:0;z-index:5;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#44757e,#1f444f 52%,#102d36 96%);container-type:size}
+#mistCard,#mistView,#mistArt .msEcho{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;touch-action:none}
+#mistCard{width:auto;left:auto;max-width:100%;object-position:right center;mask-image:linear-gradient(90deg,transparent,#000 15%)}
 #mistView{cursor:grab}
 #mistView:active{cursor:grabbing}
-#mistPanel .msEcho{color:#7addde0e;font:800 67cqh/.99 serif;text-align:center}
-#mistPanel .msTabs{position:absolute;bottom:3%;display:flex;left:50%;transform:translateX(-50%);gap:3px;white-space:nowrap;padding:4px;border-radius:9px;background:#071a22ed;box-shadow:0 5px 25px #01152260}
-#mistPanel .msTabs button{padding:.42em .98em;background:transparent;border-color:transparent}
-#mistPanel .msTabs [aria-pressed=true]{background:#d2f8ea;color:#08262f}
-#mistDrag{position:absolute;right:3%;top:4%;display:grid;gap:.3em;text-align:center}
-#mistDrag span{font-size:.84em;color:#c2dfdd}
-#mistPanel .msInfo{display:flex;min-width:0;min-height:0;flex-direction:column;justify-content:space-between;gap:.66em;padding:3.1cqh 4.1cqh;background:linear-gradient(120deg,#122f39,#0a1d26 83%)}
-#mistPanel header,#mistPanel footer,#mistOpt,#mistPanel .msActs,#mistPanel .msPick{display:flex;align-items:center;justify-content:space-between;gap:.62em;flex-wrap:nowrap;position:static;height:auto;min-height:0;padding:0;background:none;border:0}
-#mistPanel header span{font-size:.89em;letter-spacing:.13em;color:#b1cbc9}
-#mistPanel .msTitle>span{font-size:1.09em;color:#8de0cf;letter-spacing:.055em}
-#mistPanel h1{font:860 min(5.4cqh,3.1em)/1.14 "PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:.034em;color:#fff3d5;margin:.15em 0 0}
-#mistPanel .msPick button{display:flex;flex:1 1 0;gap:.72em;text-align:left;justify-content:flex-start;background:#092029;min-width:0;padding:.5em;color:#efebdf}
-#mistPanel .msPick button[aria-pressed=true]{box-shadow:inset 0 0 0 1px #8decd9;background:#163c44}
-#mistPanel .msPick img{height:min(7.5cqh,5.1em);aspect-ratio:1;border-radius:4px}
-#mistPanel .msPick small{display:block;margin:.25em 0 0;color:#85d9c3;font-size:.83em}
-#mistPanel .msBottom{display:grid;gap:1.15cqh}
-#mistMsg{min-height:2.9em;line-height:1.45;color:#d3dfdc;font-weight:500;font-size:.97em}
-#mistOpt{font-size:.93em;justify-content:flex-start}
-#mistOpt span{margin-right:auto;color:#8bd4c6}
-#mistOpt button{min-height:30px;padding:.32em .69em}
-#mistPanel .msActs button{flex:1.05;min-height:42px;padding:.56em .42em;white-space:nowrap}
-#mistPanel .msActs button.yellow{flex:1.55}
-#mistPanel footer{font-size:.83em;color:#9cb8ba;min-height:2em;font-weight:500}
-#mistPanel #mistClear{font-weight:500;border:none;background:none;font-size:inherit;min-height:26px;margin:0;padding:.22em .15em;color:#aac7c6}
-#mistPanel .msTitle,#mistPanel .msBottom{flex-shrink:0}
-#frame.compact #mistHome{bottom:53px;font-size:12px}
-#frame.compact #mistHome img{width:2.75em;height:2.75em}
-#frame.compact #mistSquad{padding:0 .65em}
-@container (max-height:545px){
- #mistPanel .msBoard{width:min(96%,188cqh);height:94%;border-radius:9px}
- #mistPanel .msInfo{padding:2.5cqh 3.1cqh;gap:1cqh;font-size:clamp(11px,3.21cqh,15px)}
- #mistPanel .msTitle>span{font-size:.94em}
- #mistPanel .msTitle{display:flex;align-items:center;gap:1em}
- #mistPanel h1{font-size:5.5cqh;margin:0}
- #mistPanel .msPick button{padding:.31em .51em}
- #mistPanel .msPick img{height:10cqh}
- #mistPanel .msBottom{gap:1cqh}
- #mistPanel .msActs button{min-height:34px}
- #mistPanel button{min-height:29px;padding:.38em .65em}
- #mistPanel .msTabs button{padding:.4em .71em}
- #mistPanel .msTabs{gap:1px;padding:3px;bottom:2%;font-size:.89em}
- #mistPanel #mistClear,#mistPanel footer{min-height:20px}
+#mistArt .msEcho{color:#80e1e114;font:900 83cqh/1.2 serif;text-align:left;padding-left:.15em}
+#mistDrag{position:absolute;right:.83rem;top:.88rem;display:grid;text-align:center;gap:.42em;font-size:max(11px,1.09rem);color:#c4e4e2}
+#mistZoom{min-height:32px;background:#0b2936dd;padding:0 1em}
+#mistPanel{position:relative;min-height:0;min-width:0;container:outfit / size}
+.msInfo{position:absolute;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;row-gap:2.1cqh;padding:1.4cqh 1.18rem .55rem 0;line-height:1.3;color:#ecfbf5;font-size:clamp(12px,min(3cqh,4.05cqw),21px)}
+#mistPanel .roleName{padding-bottom:1.6cqh;gap:.68em;white-space:nowrap}
+#mistPanel #mistH1{font-size:1em}
+#mistBack{margin-left:auto;flex:none;font-size:.94em;padding:0 .8em;color:#d6f7ee}
+#mistBack:before{content:'';width:.53em;height:.53em;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg)}
+.msPick,.msTabs{display:grid;grid-template-columns:1fr 1fr;gap:.73em;min-height:0}
+.msPick button{position:relative;min-width:0;min-height:0;border:0;isolation:isolate;border-radius:.7rem;overflow:hidden;display:flex;align-items:end;justify-content:start;text-align:left;padding:.65em .79em;color:#f4fff9;background:#102534;font-size:1.08em}
+.msPick img,.msPick button:before,.msPick button:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:57% 21%;z-index:-2}
+.msPick button:before,.msPick button:after{content:"";z-index:-1}
+.msPick button:before{background:linear-gradient(0deg,#03121cf7 0%,#03121ca8 18%,transparent 46%)}
+.msPick button:after{box-shadow:inset 0 0 0 1px #a9d3dd66;border-radius:inherit}
+.msPick button[aria-pressed=true]:after{box-shadow:inset 0 0 0 max(2px,.2rem) #ffd675}
+.msPick small{position:absolute;top:.7em;left:.7em;font-size:.72em;font-weight:720;color:#f6fcfb;background:#061c27db;padding:.3em .53em;border-radius:.34em}
+.msPick .worn small{background:#abf6e3;color:#0c3a36}
+.msPick .worn small:before{content:'✓ ';font-weight:900}
+.msPick [aria-pressed=true] span{color:#ffdd8b}
+.msTabs{grid-template-columns:repeat(4,1fr);gap:.28em;border-radius:.62rem;padding:.25em;background:#08212b;border:1px solid #86abac52}
+.msTabs button{background:transparent;color:#cadddc;min-height:max(30px,6cqh);border-radius:.41rem;font-weight:740;font-size:1em;padding:0 .3em;border:0;box-shadow:none}
+.msTabs [aria-pressed=true]{color:#123636;background:#98eada}
+.msNotes{display:grid;gap:1cqh;font-weight:600;align-content:start}
+#mistMsg{font-size:.96em;margin:0;text-wrap:pretty;line-height:1.45;color:#f3f5e7}
+#mistNote{display:flex;align-items:center;gap:.44em;color:#afd0d1;font-size:.89em}
+#mistNote{justify-content:space-between}
+#mistApply{min-height:max(38px,12cqh);font-size:1.28em;font-weight:870}
+#mistApply:disabled{opacity:.66}
+#mistPanel button:focus-visible,.skinTab:focus-visible{outline:2px solid #96f7de;outline-offset:1px}
+@container outfit (max-height:422px){
+ .msInfo{padding:.32cqh .15rem 0 0;row-gap:1.44cqh;font-size:clamp(10.5px,3.89cqh,14px)}
+ #mistPanel .roleName{padding-bottom:.93cqh}
+ #mistPanel #mistBack{min-height:29px}
+ .msTabs{padding:.16em}
+ .msPick button{padding:.49em .7em}
+ .msTabs button{min-height:27px}
+ .msNotes{gap:.54cqh}
+ #mistApply{min-height:max(34px,12cqh)}
+ #mistMsg{font-size:.9em;line-height:1.22}
 }
-@container (max-height:345px){
- #mistPanel .msInfo {gap:.7cqh;padding:1.9cqh 2.8cqh}
- #mistPanel header{min-height:26px}
- #mistPanel .msBottom{gap:.61cqh}
- #mistPanel .msActs button{min-height:31px}
- #mistPanel .msTabs button{padding:.35em .5em}
-}
-#frame:not(.compact) #squadScreen .teamHelp{flex-shrink:1;font-size:1.01rem}
-#frame.compact #squadScreen .teamHelp{display:none}
-
-/* The operator tip shares a line with three sets of controls. Keep it to two lines. */
-#squadScreen>header {container:formation / inline-size;gap:.78rem}
-#frame #squadScreen>header #chapterPick{white-space:nowrap;flex:none}
-#squadScreen #mistSquad{flex:none;padding:0 .87em;font-weight:720;font-size:max(12px,1.12rem);min-height:36px;height:3.5rem}
-#squadScreen #mistSquad[data-worn="true"]{color:#b1ffec;background:#15423f;border-color:#6bcfae}
-#frame:not(.compact) #squadScreen #teamHelp{flex:1 1 auto;min-width:0;margin:0;line-height:1.35;font-size:max(10px,1rem);text-align:center;text-wrap:balance}
-#squadScreen :is(#modes,#partySize) button{min-width:8.15rem;padding:0 .74rem;gap:.5rem}
-@container formation (max-width:62rem){#frame #squadScreen #teamHelp{display:none}}
-@container formation (max-width:780px){
- #frame #squadScreen #mistSquad{padding:0 .65em}
- #frame #squadScreen :is(#modes,#partySize) button{padding:0 .52rem;min-width:7.4rem}
-}
-@container formation (max-width:630px){
- #frame #squadScreen :is(#modes,#partySize) button .ico{display:none}
- #frame #squadScreen :is(#modes,#partySize) button{min-width:5.65rem;padding:0 .34rem}
- #frame #squadScreen :is(#modes,#partySize) button span{text-align:center}
- #frame #squadScreen #chapterPick{font-size:13px;padding:0 .47rem}
- #frame #squadScreen #teamHelp{display:none}
+@container outfit (max-height:290px){
+ .msInfo{row-gap:1.16cqh}
+ #mistPanel .roleName h2{font-size:2em}
+ .msPick img{object-position:56% 28%}
+ .msPick small{top:.4em;left:.45em;font-size:.81em}
+ .msPick button:before{background:linear-gradient(12deg,#021820e0,transparent 45%)}
+ #mistPanel #mistH1{font-size:.94em}
 }
 /* Same cards, portrait sheets, radio history, interaction and fork as the original campaign. */
 #chapterList{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -1579,10 +1556,10 @@ canvas {touch-action:none}
 #frame.fog4 #mapScreen.travel10 .legend span{visibility:hidden}
 #mistPanel{z-index:230}
 .fog4 #packOffer{display:none}
-#frame #squadScreen #mistSquad,#frame.fog4 .logPanel :is(#noteVoice,#noteGuide),#frame #mistHome{min-height:40px}
-#continue4{position:absolute;right:var(--pad);bottom:max(128px,12.7rem);z-index:4;padding:.62em 1em;min-height:44px;max-width:36%;text-align:right;line-height:1.36;font-size:max(13px,1.25rem);color:#ffd575;background:#092632ed;border:1px solid #edc16f9e}
+#frame #squadScreen #mistSquad,#frame.fog4 .logPanel :is(#noteVoice,#noteGuide),#frame #rehearseTeam{min-height:40px}
+#continue4{padding:.62em 1em;min-height:44px;max-width:100%;text-align:right;line-height:1.36;font-size:max(13px,1.25rem);color:#ffd575;background:#092632ed;border:1px solid #edc16f9e}
 #continue4 small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:max(11px,1.03rem);color:#f2f4ee}
-#frame.compact #continue4{bottom:106px}
+
 #frame.shortResult #home.ldSaved .edition{display:none}
 
 </style>
@@ -1637,8 +1614,8 @@ canvas {touch-action:none}
   </div>
   <section id="home">
     <img class="bg" alt="" data-cover="/lidao-assets/night.054e5f3fe8bb.webp" draggable="false">
-    <button id="continue4" class="plate" hidden>继续第四章 ›<small id="resumePlace"></small></button>
-    <button id="mistHome"><img alt="" src="/lidao-assets/cq-medic-small.1b31d8ab66fb.webp"><span><small>玥 · 外观</small>雾蓝急救</span></button>
+    <div id="ldQuickActions"><button id="continue4" class="plate" hidden>继续第四章 ›<small id="resumePlace"></small></button>
+    <button id="rehearseTeam" class="plate" aria-label="全章演练，临时开放四章和玥，进入干员整备"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 7 9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4"/></svg>全章演练</button></div>
     <div id="menu">
       <img class="logo" alt="丧尸清道夫 ROY · 离岛行动" src="/lidao-assets/series.977d04ee485b.webp" draggable="false">
       <div class="homeButtons">
@@ -1652,7 +1629,7 @@ canvas {touch-action:none}
         </div>
       </div>
     </div>
-    <div class="edition">10 网页试玩 <i></i> <span id="editionName">海港雨夜</span></div>
+    <div class="edition">12 网页试玩 <i></i> <span id="editionName">海港雨夜</span></div>
     <button id="wakeMusic" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M15 8a5 5 0 0 1 0 8" /> <path d="M17.7 5a9 9 0 0 1 0 14" /> <path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5" /> </svg>轻触开启音乐</button>
     <div class="edgeTools"><span class="ldFunds">测试金币<b id="betaCoins">0</b></span><button id="homeFunds" hidden aria-label="查看金币和武器库"></button><button class="square music" aria-label="音效"></button><button class="square fullscreen" aria-label="全屏"></button></div>
   </section>
@@ -1678,7 +1655,7 @@ canvas {touch-action:none}
   <section id="squadScreen" class="paper" hidden>
     <header><button class="square back" aria-label="返回"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /> </svg></button><button id="chapterPick" aria-label="更换行动章节"><b>离岛行动</b><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M6 9l6 6l6 -6" /> </svg></button>
       <div class="teamHelp" id="teamHelp">点队员选首发，点候补换上场</div>
-      <button id="mistSquad" class="plate">玥的外观</button><div id="partySize" role="group" aria-label="出发人数">
+      <div id="partySize" role="group" aria-label="出发人数">
         <button id="soloMode" aria-label="单人探索，倒地即失利" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /> <path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> </svg><span>单人<small>独自探索</small></span></button>
         <button id="duoMode" aria-label="双人行动，带一名队友" aria-pressed="true"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M9 7m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" /> <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /> <path d="M16 3.13a4 4 0 0 1 0 7.75" /> <path d="M21 21v-2a4 4 0 0 0 -3 -3.85" /> </svg><span>双人<small>队友跟随</small></span></button>
       </div>
@@ -1703,12 +1680,37 @@ canvas {touch-action:none}
         </div>
 
         <div id="demoActions" hidden><button data-act="0">待机</button><button data-act="1">跑动</button><button data-act="2">射击</button><button data-act="3">换弹</button><button data-act="4">近战</button><button data-act="5" hidden>治疗</button><button data-act="6" hidden>自疗</button></div>
-        <div class="teamTags"><button id="choose0" data-fighter="0"></button><button id="choose1" data-fighter="1"></button></div>
+        <button type="button" class="skinTab plate" id="mistSquad" aria-controls="mistPanel" aria-label="选择玥的皮肤"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 2 6l1.7 5L6 10v10h12V10l2.3 1L22 6l-6-3a4 4 0 0 1-8 0Z"/></svg>皮肤</button><div id="mistArt" hidden>
+  <div class="msEcho" aria-hidden="true">玥</div>
+  <img id="mistCard" alt="玥的出发卡" draggable="false">
+  <canvas id="mistView" aria-label="玥的三维模型，可左右拖动旋转" hidden></canvas>
+  <div id="mistDrag" hidden><button id="mistZoom" class="plate">放大</button><span>拖动旋转</span></div>
+</div>
+<span id="wearPreview" hidden></span>
+<div class="teamTags"><button id="choose0" data-fighter="0"></button><button id="choose1" data-fighter="1"></button></div>
       </div>
       <div id="branches" role="group" aria-label="按职业筛选干员"></div>
       <div id="crewBar" aria-label="选择出战队员"></div>
       </div>
-      <div class="kit">
+      <div id="mistPanel" role="region" aria-labelledby="mistH1" hidden>
+ <div class="msInfo">
+  <div class="roleName"><h2>玥</h2><span id="mistH1">干员皮肤</span><button id="mistBack" class="plate" aria-label="结束试穿，返回整备">返回整备</button></div>
+  <div class="msPick" role="group" aria-label="选择玥的皮肤">
+   <button data-mist="0"><img alt="" draggable="false"><span>原装</span><small></small></button>
+   <button data-mist="1"><img alt="" draggable="false"><span>雾蓝急救</span><small></small></button>
+  </div>
+  <div class="msTabs" role="group" aria-label="预览内容">
+   <button data-pane="0" aria-pressed="true">出发卡</button><button data-pane="1">模型</button><button data-pane="2">奔跑</button><button data-pane="3">治疗</button>
+  </div>
+  <div class="msNotes">
+   <p id="mistMsg" role="status" aria-live="polite"></p>
+   
+   <div id="mistNote"><span id="mistFoot"></span></div>
+  </div>
+  <button class="yellow" id="mistApply">换上</button>
+ </div>
+</div>
+<div class="kit">
         <div class="roleName"><h2 id="leadName"></h2><span id="leadRole"></span><button id="otherActor" hidden><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ico" >  <path d="M7 10h14l-4 -4" /> <path d="M17 14h-14l4 4" /> </svg> 换人</button></div>
         <div class="briefSkill power"><i id="leadIcon"></i><div><b id="activeName"></b><p id="activeText"></p></div></div>
         <div class="briefSkill trait"><i id="passIcon"></i><div><b id="passName"></b><p id="passText"></p></div></div>
@@ -1824,29 +1826,6 @@ canvas {touch-action:none}
     <h2 id="aidTitle">花 60 测试金币补充一个小队血包？</h2><p id="aidInfo"></p>
     <footer><button id="aidBack" class="plate" autofocus>取消</button><button id="aidBuy" class="yellow">确认购买</button></footer>
   </dialog>
-<div id="mistPanel" role="dialog" aria-modal="true" aria-labelledby="mistH1" hidden>
- <div class="msBoard">
-  <div class="msArt"><div class="msEcho" aria-hidden="true">玥</div>
-   <img id="mistCard" alt="玥的出发卡" draggable="false">
-   <canvas id="mistView" aria-label="玥的三维模型，可左右拖动旋转" hidden></canvas>
-   <div class="msTabs" role="group" aria-label="预览内容">
-    <button data-pane="0" aria-pressed="true">入场卡</button><button data-pane="1">模型</button><button data-pane="2">奔跑</button><button data-pane="3">治疗</button>
-   </div>
-   <div id="mistDrag" hidden><button id="mistZoom">放大</button><span>拖动旋转</span></div>
-  </div>
-  <div class="msInfo">
-   <header><span>离岛行动　/　干员外观</span><button id="mistBack" aria-label="关闭外观">返回</button></header>
-   <div class="msTitle"><span>玥　·　医疗干员</span><h1 id="mistH1">雾蓝急救</h1></div>
-   <div class="msPick" role="group" aria-label="选择皮肤"><button data-mist="0"><img alt=""><span>原装<small></small></span></button><button data-mist="1"><img alt=""><span>雾蓝急救<small></small></span></button></div>
-   <div class="msBottom">
-    <p id="mistMsg" role="status" aria-live="polite"></p>
-    
-    <div class="msActs"><button class="yellow" id="mistApply">换上</button></div>
-    <footer><span id="mistFoot">只换外观，属性和技能不变</span></footer>
-   </div>
-  </div>
- </div>
-</div>
 <aside id="mark4" aria-label="照见的爻纹" hidden></aside>
   <section id="confirm" class="shade" hidden><div class="confirmPanel"><h2 id="confirmTitle"></h2>
       <p id="ldExitText"></p><footer><button class="plate back">取消</button><button id="accept" class="yellow apply">确定</button></footer></div></section>
